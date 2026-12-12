@@ -10,6 +10,22 @@
   font-display: swap;
 }
 
+/* Boot curtain: hide the stock interface until Amberfin has dressed the
+   first page, so it never flashes. The animation is a safety net that
+   reveals the page after 2.5 s even if the script never runs. */
+html:not(.amb-ready) {
+  background: #141414;
+}
+html:not(.amb-ready) body {
+  opacity: 0;
+  animation: amb-boot-reveal 0s linear 2.5s forwards;
+}
+@keyframes amb-boot-reveal {
+  to {
+    opacity: 1;
+  }
+}
+
 /* =========================================================================
    1. Design tokens
    ========================================================================= */

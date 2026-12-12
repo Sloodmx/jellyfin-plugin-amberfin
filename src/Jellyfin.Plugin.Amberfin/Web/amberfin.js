@@ -106,6 +106,8 @@
 
   applyConfig();
 
+  var cfgLoaded = false;
+
   fetch(base + 'Amberfin/Config', { credentials: 'same-origin' })
     .then(function (r) {
       return r.ok ? r.json() : {};
@@ -113,10 +115,13 @@
     .then(function (data) {
       cfg = Object.assign({}, defaults, data || {});
       applyConfig();
+      cfgLoaded = true;
       schedule();
     })
     .catch(function () {
       /* keep defaults */
+      cfgLoaded = true;
+      schedule();
     });
 
   function api() {
@@ -2100,7 +2105,28 @@
       }
     }
     runModules(changedRoute);
+    lift();
   }
+
+  /* Lift the boot curtain once the first page is dressed: settings are in,
+     a page is visible and, on skinned routes, our header exists. */
+  function lift() {
+    if (root.classList.contains('amb-ready') || !cfgLoaded) {
+      return;
+    }
+    var page = document.querySelector('.page:not(.hide)');
+    if (!page) {
+      return;
+    }
+    var skinned = /^\/(home|details|movies|tv|list|search|mypreferences)/.test(route());
+    if (skinned && api() && !document.querySelector('.nf-brand')) {
+      return;
+    }
+    root.classList.add('amb-ready');
+  }
+  setTimeout(function () {
+    root.classList.add('amb-ready');
+  }, 2500);
 
   document.addEventListener('viewshow', schedule, true);
   window.addEventListener('hashchange', schedule);

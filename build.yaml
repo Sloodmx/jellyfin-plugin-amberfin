@@ -1,7 +1,7 @@
 ---
 name: "Amberfin"
 guid: "4f3b7a52-8f0e-4c7a-9a8e-5b1d2c3e4f60"
-version: "1.0.0.0"
+version: "1.1.0.0"
 targetAbi: "12.4.0.0"
 framework: "net10.0"
 overview: "Streaming-style skin for the Jellyfin web client, adapted from StreamFlix"
@@ -16,5 +16,5 @@ owner: "Sloodmx"
 artifacts:
   - "Jellyfin.Plugin.Amberfin.dll"
 changelog: >
-  1.0.0.0: Netflix-style redesign, branding settings (name and logo),
+  1.1.0.0: Boot curtain, collection timeline, working audio and subtitle pickers, visual fixes.
   regrouped settings page. See CHANGELOG.md.

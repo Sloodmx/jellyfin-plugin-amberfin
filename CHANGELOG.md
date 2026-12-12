@@ -2,6 +2,24 @@
 
 All notable changes to Amberfin. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
+## [1.1.0.0] - 2026-12-12
+
+### Added
+- Boot curtain: the stock interface no longer flashes before the skin is applied.
+- Collection pages: summary (film count, total runtime, watched progress) and a chronological timeline of the films.
+- Audio and subtitle pickers on the details page now drive the real track selection used by Play.
+- Details layout for episodes (badges, tech badges, track pickers).
+
+### Fixed
+- Scrolled header is fully opaque, row titles no longer show through it.
+- Billboard: no duplicated genres or age rating, paging arrows clear of the first row, readable on phones and TV.
+- Top 10 numerals are no longer clipped.
+- Library and search grids: plain posters with captions below, aligned to the page gutter.
+- Hover card: the Play button is a readable pill.
+- Player: stronger bottom scrim, settings group aligned to the right.
+- French strings: "Continuer à regarder", "Réalisation", season counts in lower case.
+- Season cards hidden when the episode list with the season picker is shown.
+
 ## [1.0.0.0] - unreleased
 
 Netflix-style redesign of the whole web client, retuned to the StreamFlix visual language (badge row, text titles, inline progress, outlined Top 10 numerals) without its glass and motion effects.

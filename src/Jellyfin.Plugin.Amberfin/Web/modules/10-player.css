@@ -703,3 +703,26 @@ html.amberfin.amb-player-skin.amb-osd-up .videoSubtitles {
   transform: translateY(-120px);
   transition: transform 0.2s ease-out;
 }
+
+/* =========================================================================
+   Visual fixes (pass 1)
+   ========================================================================= */
+/* A taller, darker scrim so the controls stay readable on bright frames. */
+html.amberfin.amb-player-skin .videoOsdBottom {
+  background: none !important;
+}
+html.amberfin.amb-player-skin .videoOsdBottom::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 240px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.9) 100%);
+}
+/* StreamFlix layout: playback controls left, settings group right. */
+html.amberfin.amb-player-skin .videoOsdBottom .buttons .btnVideoOsdSettings {
+  margin-left: auto !important;
+}
