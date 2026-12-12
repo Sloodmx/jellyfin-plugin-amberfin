@@ -22,6 +22,12 @@ jobs:
           node-version: "24"
       - name: Check the web script
         run: node --check src/Jellyfin.Plugin.Amberfin/Web/amberfin.js
+      - name: Check versions match
+        run: |
+          CSPROJ=$(grep -oP '(?<=<AssemblyVersion>)[^<]+' src/Jellyfin.Plugin.Amberfin/Jellyfin.Plugin.Amberfin.csproj)
+          YAML=$(grep -E '^version:' build.yaml | sed -E 's/.*"(.*)".*/\1/')
+          echo "csproj=$CSPROJ build.yaml=$YAML"
+          test "$CSPROJ" = "$YAML"
       - name: Build
         run: dotnet build src/Jellyfin.Plugin.Amberfin -c Release -o out
       - name: Test

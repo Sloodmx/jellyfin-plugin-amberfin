@@ -1,17 +1,20 @@
 ---
 name: "Amberfin"
 guid: "4f3b7a52-8f0e-4c7a-9a8e-5b1d2c3e4f60"
-version: "0.2.0.0"
+version: "1.0.0.0"
 targetAbi: "12.4.0.0"
 framework: "net10.0"
-overview: "Plex-inspired skin for the Jellyfin web client"
+overview: "Streaming-style skin for the Jellyfin web client, adapted from StreamFlix"
 description: >
-  Amberfin restyles the Jellyfin web client with a Plex-inspired look:
-  docked library sidebar, header search box, spotlight carousel on the
-  home page, rounded posters and an amber accent color.
+  Amberfin restyles the Jellyfin web client like a modern streaming service
+  (visual language adapted from StreamFlix):
+  top navigation bar, billboard, 16:9 rows with hover previews, Top 10,
+  redesigned details and episode pages, sign-in page and player skin.
+  Server-side only: nothing to install in the browser.
 category: "General"
 owner: "Sloodmx"
 artifacts:
   - "Jellyfin.Plugin.Amberfin.dll"
 changelog: >
-  Initial release.
+  1.0.0.0: Netflix-style redesign, branding settings (name and logo),
+  regrouped settings page. See CHANGELOG.md.

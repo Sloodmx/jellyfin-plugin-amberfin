@@ -1,0 +1,42 @@
+# Changelog
+
+All notable changes to Amberfin. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
+
+## [1.0.0.0] - unreleased
+
+Netflix-style redesign of the whole web client, retuned to the StreamFlix visual language (badge row, text titles, inline progress, outlined Top 10 numerals) without its glass and motion effects.
+
+### Added
+- Top navigation bar replacing the side menu, bottom tab bar on phones.
+- Billboard on the home page with title logo, Play and More info, optional muted trailer.
+- Uniform 16:9 rows, hover mini card with quick actions, Top 10 row.
+- Redesigned details page, episode list, sign-in page and player.
+- `Brand name` and `Brand logo URL` settings for the top-left brand and the sign-in page.
+- Unit tests for the settings defaults and the settings page.
+
+### Changed
+- Settings page regrouped into Branding, Home, Details, Player, Sign-in and Advanced, with a description for every setting.
+- `NEW badge duration` now defaults to 7 days.
+- The billboard is on by default on phones, as a poster-style card.
+- Default accent color is Netflix red `#e50914`.
+
+### Removed
+- `Docked side menu` setting (the side menu layout is gone).
+- `LoginBackdrops` setting (replaced by `Sign-in background` in 0.2).
+- Ambient colors and instant search experiments from 0.2.
+
+## [0.2.0.0] - unreleased
+
+### Added
+- Module loader, sign-in options (background, forgot password link, account tiles).
+- My List buttons, poster size, sectioned settings page.
+- Player skin and pause screen, redesigned episode list with spoiler blur.
+- Personalized home rows (Because you watched, New episodes, genres, My List, hand-picked tag) and NEW badge.
+- Spotlight trailers (shown only once YouTube reports playback), Top 10 row, hover previews, cinematic details page, phone and TV layouts.
+
+### Changed
+- No spotlight on phones by default.
+
+## [0.1.0.0] - 2026-12-12
+
+- Initial release: Plex-inspired skin for the Jellyfin web client, docked sidebar, header search box, home spotlight carousel.
