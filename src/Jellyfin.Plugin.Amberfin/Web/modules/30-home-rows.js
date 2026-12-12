@@ -4,8 +4,9 @@
    16:9 card (backdrop + title logo), so every row reads the same way:
    Continue Watching, My List, Recently added (per library), Because you
    watched, New episodes, hand-picked, genres. The Top 10 row and the
-   spotlight are built by the core. A "Recently added" ribbon marks new
-   items everywhere. */
+   billboard are built by the core; the Top 10 row is moved here, right
+   after Continue Watching, as on Netflix. A "Recently added" ribbon marks
+   at most two new titles per row. */
 (function () {
   'use strict';
   var A = window.Amberfin;
@@ -14,10 +15,10 @@
   }
 
   A.addStrings({
-    en: { hrContinue: 'Continue Watching for {0}', hrMyList: 'My List', hrBecause: 'Because You Watched {0}', hrNewEps: 'New Episodes', hrStaff: 'Staff Picks', hrNew: 'Recently Added', hrNewSeason: 'New Episodes', hrLatest: 'New in {0}', hrEp: 'S{0}:E{1}' },
-    fr: { hrContinue: 'Reprendre avec le profil de {0}', hrMyList: 'Ma liste', hrBecause: 'Parce que vous avez regard\u00e9 {0}', hrNewEps: 'Nouveaux \u00e9pisodes', hrStaff: 'La s\u00e9lection', hrNew: 'Ajout r\u00e9cent', hrNewSeason: 'Nouveaux \u00e9pisodes', hrLatest: 'Nouveaut\u00e9s : {0}', hrEp: 'S{0}:\u00c9{1}' },
-    de: { hrContinue: 'Weiterschauen f\u00fcr {0}', hrMyList: 'Meine Liste', hrBecause: 'Weil du {0} angesehen hast', hrNewEps: 'Neue Folgen', hrStaff: 'Unsere Auswahl', hrNew: 'Neu hinzugef\u00fcgt', hrNewSeason: 'Neue Folgen', hrLatest: 'Neu in {0}', hrEp: 'S{0}:F{1}' },
-    es: { hrContinue: 'Seguir viendo contenido de {0}', hrMyList: 'Mi lista', hrBecause: 'Porque viste {0}', hrNewEps: 'Nuevos episodios', hrStaff: 'Nuestra selecci\u00f3n', hrNew: 'Agregado recientemente', hrNewSeason: 'Nuevos episodios', hrLatest: 'Novedades en {0}', hrEp: 'T{0}:E{1}' }
+    en: { hrNewEp: 'New Episode', hrContinuePlain: 'Continue Watching', hrContinue: 'Continue Watching for {0}', hrMyList: 'My List', hrBecause: 'Because You Watched {0}', hrNewEps: 'New Episodes', hrStaff: 'Staff Picks', hrNew: 'Recently Added', hrNewSeason: 'New Episodes', hrLatest: 'New in {0}', hrNewMovies: 'New Movies', hrNewShows: 'New TV Shows', hrEp: 'S{0}:E{1}' },
+    fr: { hrNewEp: 'Nouvel \u00e9pisode', hrContinuePlain: 'Reprendre', hrContinue: 'Reprendre avec le profil de {0}', hrMyList: 'Ma liste', hrBecause: 'Parce que vous avez regard\u00e9 {0}', hrNewEps: 'Nouveaux \u00e9pisodes', hrStaff: 'La s\u00e9lection', hrNew: 'Ajout r\u00e9cent', hrNewSeason: 'Nouveaux \u00e9pisodes', hrLatest: 'Nouveaut\u00e9s : {0}', hrNewMovies: 'Nouveaux films', hrNewShows: 'Nouvelles s\u00e9ries', hrEp: 'S{0}:\u00c9{1}' },
+    de: { hrNewEp: 'Neue Folge', hrContinuePlain: 'Weiterschauen', hrContinue: 'Weiterschauen f\u00fcr {0}', hrMyList: 'Meine Liste', hrBecause: 'Weil du {0} angesehen hast', hrNewEps: 'Neue Folgen', hrStaff: 'Unsere Auswahl', hrNew: 'Neu hinzugef\u00fcgt', hrNewSeason: 'Neue Folgen', hrLatest: 'Neu in {0}', hrNewMovies: 'Neue Filme', hrNewShows: 'Neue Serien', hrEp: 'S{0}:F{1}' },
+    es: { hrNewEp: 'Nuevo episodio', hrContinuePlain: 'Seguir viendo', hrContinue: 'Seguir viendo contenido de {0}', hrMyList: 'Mi lista', hrBecause: 'Porque viste {0}', hrNewEps: 'Nuevos episodios', hrStaff: 'Nuestra selecci\u00f3n', hrNew: 'Agregado recientemente', hrNewSeason: 'Nuevos episodios', hrLatest: 'Novedades en {0}', hrNewMovies: 'Nuevas pel\u00edculas', hrNewShows: 'Nuevas series', hrEp: 'T{0}:E{1}' }
   });
 
   var MIN_ITEMS = 4;
@@ -94,8 +95,12 @@
     return null;
   }
 
-  function card(item, opts) {
+  var MAX_RIBBONS = 2;
+  var ribboned = new Set();
+
+  function card(item, opts, state) {
     opts = opts || {};
+    state = state || { ribbons: MAX_RIBBONS };
     var a = A.el('a', 'card nf-card focusable');
     a.href = A.detailsHref(item);
     a.setAttribute('data-id', item.Id);
@@ -106,7 +111,7 @@
     if (art.url) {
       scal.style.backgroundImage = 'url("' + art.url + '")';
     }
-    var logo = art.baked || (item.Type === 'Episode' && opts.progress) ? null : logoOf(item);
+    var logo = null;
     var label = item.Type === 'Episode' ? (item.SeriesName || item.Name) : item.Name;
     if (art.baked) {
       scal.classList.add('nf-baked');
@@ -123,8 +128,13 @@
       scal.appendChild(A.el('span', 'nf-card-title', label));
     }
     remember(item);
-    if (isNew(item.Id) && !opts.progress) {
-      scal.appendChild(A.el('span', 'nf-ribbon', item.Type === 'Series' && item.DateLastMediaAdded && item.DateLastMediaAdded !== item.DateCreated ? A.t('hrNewSeason') : A.t('hrNew')));
+    // A title wears the ribbon once per page, at most twice per row.
+    if (isNew(item.Id) && !opts.progress && !opts.noRibbon && state.ribbons < MAX_RIBBONS && !ribboned.has(item.Id)) {
+      state.ribbons++;
+      ribboned.add(item.Id);
+      var label = item.Type === 'Episode' ? A.t('hrNewEp')
+        : item.Type === 'Series' && item.DateLastMediaAdded && item.DateLastMediaAdded !== item.DateCreated ? A.t('hrNewSeason') : A.t('hrNew');
+      scal.appendChild(A.el('span', 'nf-ribbon', label));
     }
     var ud = item.UserData || {};
     if (opts.progress && ud.PlayedPercentage) {
@@ -134,8 +144,16 @@
       bar.appendChild(fill);
       a.appendChild(scal);
       a.appendChild(bar);
-      if (item.Type === 'Episode') {
-        a.appendChild(A.el('div', 'nf-card-sub', A.t('hrEp', item.ParentIndexNumber || 0).replace('{1}', item.IndexNumber || 0) + '  ' + item.Name));
+      var ud2 = item;
+      var leftTxt = '';
+      if (ud2.RunTimeTicks && ud2.UserData && ud2.UserData.PlaybackPositionTicks) {
+        var minsLeft = Math.max(1, Math.round((ud2.RunTimeTicks - ud2.UserData.PlaybackPositionTicks) / 600000000));
+        leftTxt = A.t('left', minsLeft + ' ' + A.t('min'));
+      } else if (item.Type === 'Episode') {
+        leftTxt = A.t('hrEp', item.ParentIndexNumber || 0).replace('{1}', item.IndexNumber || 0);
+      }
+      if (leftTxt) {
+        a.appendChild(A.el('div', 'nf-card-sub', leftTxt));
       }
     } else {
       a.appendChild(scal);
@@ -163,11 +181,11 @@
     }
     var prev = A.el('button', 'nf-row-arrow nf-prev');
     prev.type = 'button';
-    prev.setAttribute('aria-label', 'Previous');
+    prev.setAttribute('aria-label', A.t('prev'));
     prev.appendChild(A.icon('chevron_left'));
     var next = A.el('button', 'nf-row-arrow nf-next');
     next.type = 'button';
-    next.setAttribute('aria-label', 'Next');
+    next.setAttribute('aria-label', A.t('next'));
     next.appendChild(A.icon('chevron_right'));
     wrap.appendChild(prev);
     wrap.appendChild(track);
@@ -234,8 +252,13 @@
           h.textContent = res.title;
         }
         track.textContent = '';
+        var state = { ribbons: 0 };
+        var seen = {};
         list.forEach(function (it) {
-          track.appendChild(card(it, opts));
+          if (!seen[it.Id]) {
+            seen[it.Id] = 1;
+            track.appendChild(card(it, opts, state));
+          }
         });
         sec.classList.remove('is-loading');
         paint();
@@ -255,7 +278,14 @@
         return json('Users/' + uid() + '/Items/Resume', { limit: 16, fields: FIELDS, mediaTypes: 'Video', enableImageTypes: IMAGES, imageTypeLimit: 1 });
       })
       .then(function (r) {
-        return { items: (r && r.Items) || [], min: 1 };
+        var list = (r && r.Items) || [];
+        var c = A.api();
+        var who = c.getCurrentUser ? c.getCurrentUser().catch(function () {
+          return null;
+        }) : Promise.resolve(null);
+        return who.then(function (u) {
+          return { items: list, min: 1, title: u && u.Name ? A.t('hrContinue', u.Name) : A.t('hrContinuePlain') };
+        });
       });
   }
 
@@ -364,41 +394,45 @@
     io.observe(sec);
   }
 
-  function userName() {
-    var u = A.api() && A.api()._currentUser;
-    return (u && u.Name) || '';
-  }
-
   function build(ctx) {
     var cfg = A.cfg;
     var host = A.el('div', 'amb-rows nf-rows');
     ctx.sections.insertAdjacentElement('afterend', host);
     calls = 0;
+    ribboned.clear();
     var add = function (r) {
       host.appendChild(r);
       observeRow(r);
     };
     if (cfg.StreamingHome !== false) {
-      add(makeRow('continue', userName() ? A.t('hrContinue', userName()) : A.t('hrContinue', '').replace(/\s*\S*\s*$/, ''), loadContinue, { progress: true }));
+      add(makeRow('continue', '', loadContinue, { progress: true }));
     }
     if (cfg.RowMyList) {
       add(makeRow('mylist', A.t('hrMyList'), loadMyList));
     }
     var rest = function (views) {
       if (cfg.StreamingHome !== false) {
-        views.filter(function (v) {
+        var libs = views.filter(function (v) {
           return v.CollectionType === 'movies' || v.CollectionType === 'tvshows';
-        }).forEach(function (v) {
-          add(makeRow('latest', A.t('hrLatest', v.Name), function () {
+        });
+        libs.forEach(function (v) {
+          // "New Movies" / "New TV Shows"; the library name only when two
+          // libraries of the same kind would share a title.
+          var twins = libs.filter(function (o) {
+            return o.CollectionType === v.CollectionType;
+          }).length > 1;
+          var title = twins ? A.t('hrLatest', v.Name) : A.t(v.CollectionType === 'tvshows' ? 'hrNewShows' : 'hrNewMovies');
+          // The row title already says "new": no ribbons there.
+          add(makeRow('latest-' + v.Id, title, function () {
             return loadLatest(v);
-          }));
+          }, { noRibbon: true }));
         });
       }
       if (cfg.RowBecauseYouWatched) {
         add(makeRow('because', '', loadBecause));
       }
       if (cfg.RowNewEpisodes) {
-        add(makeRow('neweps', A.t('hrNewEps'), loadNewEpisodes));
+        add(makeRow('neweps', A.t('hrNewEps'), loadNewEpisodes, { noRibbon: true }));
       }
       var tag = (cfg.FeaturedTag || '').trim();
       if (tag) {
@@ -436,9 +470,27 @@
       if (host.previousElementSibling !== ctx.sections && host.parentNode === ctx.sections.parentNode) {
         ctx.sections.insertAdjacentElement('afterend', host);
       }
+    } else {
+      build(ctx);
+      host = ctx.tab.querySelector('.amb-rows');
+    }
+    placeTop10(ctx, host);
+  }
+
+  /* Netflix order: Continue Watching, then the Top 10. */
+  function placeTop10(ctx, host) {
+    var top = ctx.tab.querySelector('.amb-top10');
+    if (!top || !host) {
       return;
     }
-    build(ctx);
+    var cont = host.querySelector(':scope > [data-row="continue"]');
+    if (cont) {
+      if (cont.nextElementSibling !== top) {
+        cont.insertAdjacentElement('afterend', top);
+      }
+    } else if (host.firstElementChild !== top) {
+      host.insertBefore(top, host.firstElementChild);
+    }
   }
 
   /* ---------------- "Recently added" ribbon ---------------- */
@@ -466,7 +518,8 @@
     if (!scal || scal.querySelector('.nf-ribbon')) {
       return;
     }
-    if (isNew(id)) {
+    var box = cardNode.closest('.itemsContainer, .scrollSlider') || cardNode.parentNode;
+    if (isNew(id) && box && box.querySelectorAll('.nf-ribbon').length < MAX_RIBBONS) {
       scal.appendChild(A.el('span', 'nf-ribbon', A.t('hrNew')));
     }
   }
@@ -511,7 +564,7 @@
       return;
     }
     scope.querySelectorAll(BADGE_SEL).forEach(function (c) {
-      if (c.classList.contains('amb-nb') || c.closest('.amb-login-card')) {
+      if (c.classList.contains('amb-nb') || c.closest('.amb-login-card') || c.querySelector('.itemProgressBar, .cardProgressBar')) {
         return;
       }
       var id = c.getAttribute('data-id');
@@ -527,7 +580,53 @@
     }
   }
 
+  /* ---------------- scroll restoration on Back ---------------- */
+
+  var homeY = 0;
+  var backNav = false;
+  var restoreTimer = null;
+
+  function onHome() {
+    return /^\/home/.test(A.route()) && A.hashParams().get('tab') !== '1';
+  }
+
+  window.addEventListener('scroll', function () {
+    if (onHome() && !restoreTimer) {
+      homeY = window.scrollY || document.documentElement.scrollTop || 0;
+    }
+  }, { passive: true });
+  window.addEventListener('popstate', function () {
+    backNav = true;
+  });
+
+  /* Rows load lazily, so the page may be too short at first: retry until
+     the old position exists (or give up after ~3 s). */
+  function restoreScroll() {
+    var target = homeY;
+    var tries = 0;
+    clearInterval(restoreTimer);
+    if (target < 50) {
+      restoreTimer = null;
+      return;
+    }
+    restoreTimer = setInterval(function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max >= target - 4 || ++tries > 30) {
+        clearInterval(restoreTimer);
+        restoreTimer = null;
+        window.scrollTo(0, Math.min(target, max));
+        homeY = window.scrollY;
+      }
+    }, 100);
+  }
+
   A.module('home-rows', {
+    route: function () {
+      if (backNav && onHome()) {
+        restoreScroll();
+      }
+      backNav = false;
+    },
     run: function (r) {
       if (/^\/home/.test(r)) {
         ensureRows();

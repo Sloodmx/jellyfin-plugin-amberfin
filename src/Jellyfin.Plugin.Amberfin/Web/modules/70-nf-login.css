@@ -1,5 +1,7 @@
 /* =========================================================================
-   Sign-in page, Netflix style. Loaded after core: overrides section 15/20.
+   Sign-in page — StreamFlix Netflix style
+   Adapted from StreamFlix (GPLv3). Dark backdrop, floating-label inputs,
+   red sign-in button, profiles gate. No blur, no glass, no glow.
    ========================================================================= */
 html.amberfin body.amb-login {
   background: #000 !important;
@@ -8,7 +10,7 @@ html.amberfin body.amb-login:has(#loginPage:not(.hide)) .skinHeader,
 html.amberfin body.amb-login:has(#loginPage:not(.hide)) .MuiAppBar-root {
   display: none !important;
 }
-/* Full-bleed backdrop with Netflix dim + vignette */
+/* Full-bleed backdrop with dim + vignette */
 html.amberfin body.amb-login .backdropContainer::after,
 html.amberfin body.amb-login .amb-login-bg::after {
   content: '';
@@ -34,6 +36,7 @@ html.amberfin #loginPage {
   padding: 100px 0 60px !important;
   font-family: 'Netflix Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
+/* Card */
 html.amberfin .amb-login-card {
   width: 450px;
   max-width: calc(100vw - 32px);
@@ -47,7 +50,7 @@ html.amberfin .amb-login-card {
   box-shadow: none;
   animation: none;
 }
-/* Brand top-left, like the Netflix logo */
+/* Brand top-left */
 html.amberfin .amb-login-brand {
   position: fixed;
   top: 24px;
@@ -69,42 +72,53 @@ html.amberfin .amb-login-card .sectionTitle {
   line-height: 1.2;
   margin: 0 0 28px !important;
 }
-/* Floating-label inputs */
+/* Floating-label inputs — StreamFlix style */
 html.amberfin .amb-login-card .inputContainer {
   position: relative;
   margin-bottom: 16px;
 }
 html.amberfin .amb-login-card .amb-float .inputLabel {
   position: absolute;
-  left: 16px;
-  top: 18px;
+  left: 15px;
+  top: 16px;
   margin: 0;
   z-index: 1;
-  color: rgba(255, 255, 255, 0.7) !important;
-  font-size: 16px;
-  font-weight: 400;
+  color: rgba(255, 255, 255, 0.46) !important;
+  font-size: 15px;
+  font-weight: 500;
   pointer-events: none;
   transition: top 0.1s, font-size 0.1s;
 }
 html.amberfin .amb-login-card .amb-float:focus-within .inputLabel,
 html.amberfin .amb-login-card .amb-float:has(.emby-input:not(:placeholder-shown)) .inputLabel {
-  top: 7px;
-  font-size: 12px;
+  top: 6px;
+  font-size: 11px;
 }
 html.amberfin .amb-login-card .emby-input {
-  height: 56px;
-  padding: 24px 16px 8px;
-  font-size: 16px;
-  background: rgba(22, 22, 22, 0.7);
-  border: 1px solid rgba(128, 128, 128, 0.7);
-  border-radius: 4px;
+  height: 50px;
+  padding: 22px 15px 6px;
+  font-size: 15px;
+  font-weight: 500;
+  background: rgba(24, 24, 28, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
   color: #fff;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  outline: none;
+}
+html.amberfin .amb-login-card .emby-input::placeholder {
+  color: rgba(255, 255, 255, 0.46);
+}
+html.amberfin .amb-login-card .emby-input:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.36);
 }
 html.amberfin .amb-login-card .emby-input:focus {
-  background: rgba(22, 22, 22, 0.7);
-  border-color: #fff !important;
-  outline: 2px solid #fff;
-  outline-offset: 2px;
+  border-color: #fff;
+  background: rgba(32, 32, 38, 0.98);
+  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.28);
+}
+html.amberfin .amb-login-card .emby-input:disabled {
+  opacity: 0.6;
 }
 html.amberfin .amb-login-card .fieldDescription {
   color: #b3b3b3;
@@ -140,7 +154,7 @@ html.amberfin .amb-login-card .button-submit:hover,
 html.amberfin .amb-login-card .button-submit:focus {
   background: #c11119 !important;
 }
-/* Remember me sits under the button */
+/* Remember me */
 html.amberfin .amb-login-card .manualLoginForm:not(.hide) {
   display: flex !important;
   flex-direction: column;
@@ -219,8 +233,8 @@ html.amberfin .amb-login-card.amb-login-profiles {
 }
 html.amberfin .amb-login-profiles .amb-who {
   font-size: 3.5vw !important;
-  font-weight: 500 !important;
-  letter-spacing: 0;
+  font-weight: 700 !important;
+  letter-spacing: -0.035em;
   margin: 0 0 2vw !important;
 }
 html.amberfin .amb-login-profiles #divUsers {
@@ -251,7 +265,7 @@ html.amberfin .amb-avatar-letter {
 html.amberfin .amb-login-profiles #divUsers .cardText {
   color: grey;
   font-size: 1.3vw;
-  font-weight: 400;
+  font-weight: 600;
 }
 html.amberfin .amb-login-profiles #divUsers .card:hover .cardText,
 html.amberfin .amb-login-profiles #divUsers .card:focus .cardText {
@@ -279,7 +293,7 @@ html.amberfin.layout-tv .amb-login-card:not(.amb-login-profiles) {
   font-size: 1em;
 }
 
-/* Phone: no box, black page like Netflix mobile */
+/* Phone: no box, black page */
 @media (max-width: 740px) {
   html.amberfin body.amb-login .backdropContainer,
   html.amberfin body.amb-login .amb-login-bg {

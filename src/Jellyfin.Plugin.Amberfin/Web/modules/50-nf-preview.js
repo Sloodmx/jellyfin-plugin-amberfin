@@ -1,21 +1,17 @@
-/* Amberfin module: nf-preview
-   Netflix-style hover mini card. Hovering a card for ~400 ms with a real
-   mouse opens a portal card about 1.5x the card width that grows out of
-   the card: 16:9 image, round action buttons (Play, My List, details),
-   a meta line and the genres. Replaces the core hover preview. */
+/* Amberfin module: nf-preview — StreamFlix hover mini card
+   Adapted from StreamFlix (GPLv3). 12px rounded card, 16:9 image,
+   white pill play button, round list/more buttons, meta, genres. */
 (function () {
   'use strict';
   var A = window.Amberfin;
-  if (!A) {
-    return;
-  }
+  if (!A) { return; }
   A.hoverOwner = 'nf-preview';
 
   A.addStrings({
-    en: { nfpMore: 'More info', nfpEp: 'S{0}:E{1}', nfpOf: '{0} of {1}' },
-    fr: { nfpMore: 'Plus d\u2019infos', nfpEp: 'S{0}:\u00c9{1}', nfpOf: '{0} sur {1}' },
-    de: { nfpMore: 'Mehr Infos', nfpEp: 'S{0}:F{1}', nfpOf: '{0} von {1}' },
-    es: { nfpMore: 'M\u00e1s info', nfpEp: 'T{0}:E{1}', nfpOf: '{0} de {1}' }
+    en: { nfpMore: 'More info', nfpEp: 'S{0}:E{1}', nfpOf: '{0} of {1}', nfpPlay: 'Play', nfpResume: 'Resume' },
+    fr: { nfpMore: 'Plus d\u2019infos', nfpEp: 'S{0}:\u00c9{1}', nfpOf: '{0} sur {1}', nfpPlay: 'Lecture', nfpResume: 'Reprendre' },
+    de: { nfpMore: 'Mehr Infos', nfpEp: 'S{0}:F{1}', nfpOf: '{0} von {1}', nfpPlay: 'Abspielen', nfpResume: 'Fortsetzen' },
+    es: { nfpMore: 'Mas info', nfpEp: 'T{0}:E{1}', nfpOf: '{0} de {1}', nfpPlay: 'Reproducir', nfpResume: 'Reanudar' }
   });
 
   var TYPES = { Movie: 1, Series: 1, Episode: 1, Season: 1, BoxSet: 1, MusicVideo: 1, Video: 1 };
@@ -32,76 +28,64 @@
   }
 
   function onOver(e) {
-    if (!enabled()) {
-      return;
-    }
+    if (!enabled()) { return; }
     var card = cardOf(e.target);
-    if (!card || card === st.card) {
-      return;
-    }
-    if (card.closest('.amb-nfp, .amb-nf-more, .detailImageContainer, .dialog, .amb-login-card, .itemDetailPage .personCard')) {
-      return;
-    }
+    if (!card || card === st.card) { return; }
+    if (card.closest('.amb-nfp, .amb-nf-more, .detailImageContainer, .dialog, .amb-login-card, .itemDetailPage .personCard')) { return; }
     var type = card.getAttribute('data-type');
-    if (type && !TYPES[type]) {
-      return;
-    }
+    if (type && !TYPES[type]) { return; }
     clearTimeout(st.enter);
     clearTimeout(st.leave);
     st.card = card;
     var quick = st.node && st.node.classList.contains('is-open');
-    if (quick) {
-      close(true);
-      st.card = card;
-    }
-    st.enter = setTimeout(function () {
-      open(card);
-    }, quick ? 120 : OPEN_DELAY);
+    if (quick) { close(true); st.card = card; }
+    st.enter = setTimeout(function () { open(card); }, quick ? 120 : OPEN_DELAY);
   }
 
-  function onOut(e) {
-    if (!st.card) {
-      return;
-    }
-    var to = e.relatedTarget;
-    if (to && (st.card.contains(to) || (st.node && st.node.contains(to)))) {
-      return;
-    }
-    clearTimeout(st.enter);
+  function scheduleClose() {
+    clearTimeout(st.leave);
     st.leave = setTimeout(close, 80);
   }
 
-  function close(keepNode) {
+  function onOut(e) {
+    if (!st.card) { return; }
+    var to = e.relatedTarget;
+    if (to && (st.card.contains(to) || (st.node && st.node.contains(to)))) { return; }
+    clearTimeout(st.enter);
+    scheduleClose();
+  }
+
+  function close() {
     clearTimeout(st.enter);
     clearTimeout(st.leave);
     st.card = null;
     st.id = null;
     if (st.node) {
       st.node.classList.remove('is-open');
-      if (!keepNode) {
-        st.node.style.pointerEvents = 'none';
-      }
+      st.node.style.pointerEvents = 'none';
     }
   }
 
   function node() {
-    if (st.node) {
-      return st.node;
-    }
+    if (st.node) { return st.node; }
     var n = A.el('div', 'amb-nfp');
     n.setAttribute('role', 'dialog');
     n.addEventListener('mouseleave', function (e) {
-      if (st.card && e.relatedTarget && st.card.contains(e.relatedTarget)) {
-        return;
-      }
-      st.leave = setTimeout(close, 80);
+      if (st.card && e.relatedTarget && st.card.contains(e.relatedTarget)) { return; }
+      scheduleClose();
     });
-    n.addEventListener('mouseenter', function () {
-      clearTimeout(st.leave);
-    });
+    n.addEventListener('mouseenter', function () { clearTimeout(st.leave); });
     document.body.appendChild(n);
     st.node = n;
     return n;
+  }
+
+  function pillBtn(iconName, text) {
+    var b = A.el('button', 'amb-nfp-btn amb-nfp-play');
+    b.type = 'button';
+    b.appendChild(A.icon(iconName));
+    b.appendChild(A.el('span', null, text));
+    return b;
   }
 
   function roundBtn(iconName, title, cls) {
@@ -115,12 +99,8 @@
 
   function quality(item) {
     var src = item.MediaSources && item.MediaSources[0];
-    var v = src && src.MediaStreams && src.MediaStreams.filter(function (s) {
-      return s.Type === 'Video';
-    })[0];
-    if (!v || !v.Width) {
-      return item.Type === 'Series' ? 'HD' : null;
-    }
+    var v = src && src.MediaStreams && src.MediaStreams.filter(function (s) { return s.Type === 'Video'; })[0];
+    if (!v || !v.Width) { return item.Type === 'Series' ? 'HD' : null; }
     return v.Width >= 3200 ? '4K' : v.Width >= 1200 ? 'HD' : null;
   }
 
@@ -134,33 +114,21 @@
 
   function metaRow(item) {
     var m = A.el('div', 'amb-nfp-meta');
-    if (item.OfficialRating) {
-      m.appendChild(A.el('span', 'amb-nfp-box', item.OfficialRating));
-    }
-    if (item.ProductionYear) {
-      m.appendChild(A.el('span', 'amb-nfp-year', String(item.ProductionYear)));
-    }
+    if (item.OfficialRating) { m.appendChild(A.el('span', 'amb-nfp-box', item.OfficialRating)); }
+    if (item.ProductionYear) { m.appendChild(A.el('span', 'amb-nfp-year', String(item.ProductionYear))); }
     var rt = runtime(item);
-    if (rt) {
-      m.appendChild(A.el('span', null, rt));
-    }
+    if (rt) { m.appendChild(A.el('span', null, rt)); }
     var q = quality(item);
-    if (q) {
-      m.appendChild(A.el('span', 'amb-nfp-hd', q));
-    }
+    if (q) { m.appendChild(A.el('span', 'amb-nfp-hd', q)); }
     return m;
   }
 
   function open(card) {
     var id = card.getAttribute('data-id');
-    if (!A.api() || !id || !card.isConnected) {
-      return;
-    }
+    if (!A.api() || !id || !card.isConnected) { return; }
     st.id = id;
     A.getItem(id).then(function (item) {
-      if (st.id !== id || st.card !== card || !card.isConnected) {
-        return;
-      }
+      if (st.id !== id || st.card !== card || !card.isConnected) { return; }
       var n = node();
       n.textContent = '';
       n.style.pointerEvents = '';
@@ -169,17 +137,12 @@
       var media = A.el('a', 'amb-nfp-media');
       media.href = A.detailsHref(item);
       var img = A.backdropOf(item, 640) || A.imageUrl(item.Id, 'Primary', item.ImageTags && item.ImageTags.Primary, 640);
-      if (img) {
-        media.style.backgroundImage = 'url("' + img + '")';
-      }
+      if (img) { media.style.backgroundImage = 'url("' + img + '")'; }
       var logoUrl = item.Type !== 'Episode' ? A.logoOf(item, 360) : null;
       if (logoUrl) {
         var l = A.el('img', 'amb-nfp-logo');
-        l.alt = '';
-        l.src = logoUrl;
-        l.addEventListener('error', function () {
-          l.remove();
-        });
+        l.alt = ''; l.src = logoUrl;
+        l.addEventListener('error', function () { l.remove(); });
         media.appendChild(l);
       } else {
         media.appendChild(A.el('span', 'amb-nfp-name', item.Type === 'Episode' && item.SeriesName ? item.SeriesName : item.Name));
@@ -189,8 +152,10 @@
       var body = A.el('div', 'amb-nfp-body');
       var row = A.el('div', 'amb-nfp-actions');
       var ud = item.UserData || {};
+      var isResume = ud.PlaybackPositionTicks > 0;
 
-      var play = roundBtn('play_arrow', ud.PlaybackPositionTicks > 0 ? A.t('resume') : A.t('play'), 'amb-nfp-play');
+      /* White pill Play / Resume button */
+      var play = pillBtn('play_arrow', isResume ? A.t('nfpResume') : A.t('nfpPlay'));
       play.addEventListener('click', function (e) {
         e.preventDefault();
         close();
@@ -198,6 +163,7 @@
       });
       row.appendChild(play);
 
+      /* Round list button */
       var fav = !!ud.IsFavorite;
       var list = roundBtn(fav ? 'check' : 'add', fav ? A.t('unlist') : A.t('list'));
       list.addEventListener('click', function (e) {
@@ -206,19 +172,16 @@
         var next = !fav;
         c.updateFavoriteStatus(c.getCurrentUserId(), item.Id, next).then(function () {
           fav = next;
-          if (item.UserData) {
-            item.UserData.IsFavorite = next;
-          }
+          if (item.UserData) { item.UserData.IsFavorite = next; }
           A.forgetItem(item.Id);
           list.title = next ? A.t('unlist') : A.t('list');
           list.setAttribute('aria-label', list.title);
           list.querySelector('.material-icons').className = 'material-icons ' + (next ? 'check' : 'add');
-        }).catch(function () {
-          /* unchanged */
-        });
+        }).catch(function () { /* unchanged */ });
       });
       row.appendChild(list);
 
+      /* Spacer + more info link */
       row.appendChild(A.el('span', 'amb-nfp-spacer'));
       var more = A.el('a', 'amb-nfp-btn amb-nfp-more');
       more.href = A.detailsHref(item);
@@ -233,7 +196,7 @@
       }
       body.appendChild(metaRow(item));
 
-      if (ud.PlaybackPositionTicks > 0 && item.RunTimeTicks) {
+      if (isResume && item.RunTimeTicks) {
         var pr = A.el('div', 'amb-nfp-progress');
         var bar = A.el('div', 'amb-nfp-bar');
         var fill = A.el('span');
@@ -250,9 +213,7 @@
       if (genres.length) {
         var g = A.el('div', 'amb-nfp-genres');
         genres.slice(0, 3).forEach(function (name, i) {
-          if (i) {
-            g.appendChild(A.el('span', 'amb-nfp-sep', '\u2022'));
-          }
+          if (i) { g.appendChild(A.el('span', 'amb-nfp-sep')); }
           g.appendChild(A.el('span', null, name));
         });
         body.appendChild(g);
@@ -261,9 +222,7 @@
       place(n, card);
       void n.offsetWidth;
       n.classList.add('is-open');
-    }).catch(function () {
-      /* no preview */
-    });
+    }).catch(function () { /* no preview */ });
   }
 
   function place(n, card) {
@@ -277,10 +236,7 @@
     n.style.visibility = '';
     var vw = document.documentElement.clientWidth;
     var pad = 8;
-    // Edge anchoring like Netflix: the first/last visible cards grow
-    // inward instead of being clipped.
-    var left;
-    var ox;
+    var left, ox;
     if (r.left - (w - r.width) / 2 < pad) {
       left = Math.max(pad, r.left);
       ox = 'left';
@@ -303,16 +259,10 @@
 
   document.addEventListener('mouseover', onOver, true);
   document.addEventListener('mouseout', onOut, true);
-  window.addEventListener('scroll', function () {
-    close();
-  }, true);
-  window.addEventListener('blur', function () {
-    close();
-  });
+  window.addEventListener('scroll', function () { close(); }, true);
+  window.addEventListener('blur', function () { close(); });
 
   A.module('nf-preview', {
-    route: function () {
-      close();
-    }
+    route: function () { close(); }
   });
 })();

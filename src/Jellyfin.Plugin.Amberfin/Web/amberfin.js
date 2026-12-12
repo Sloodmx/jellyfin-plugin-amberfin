@@ -1,4 +1,4 @@
-/* Amberfin: a premium, Plex-inspired skin for jellyfin-web.
+/* Amberfin: a Netflix-style skin for jellyfin-web.
    Loaded by the Amberfin server plugin through a <script> tag injected into
    index.html. It only adds classes and a few DOM nodes and never patches the
    web client's own code, so a jellyfin-web update degrades to the stock UI
@@ -17,7 +17,8 @@
   var root = document.documentElement;
   var defaults = {
     AccentColor: '#e50914',
-    DockSidebar: false,
+    BrandName: '',
+    BrandLogoUrl: '',
     StreamingHome: true,
     ShowSearchBox: true,
     ShowHero: true,
@@ -29,7 +30,8 @@
     HoverPreview: true,
     UnwatchedDots: false,
     HideMyMediaRow: true,
-    HeroOnPhone: false,
+    HeroOnPhone: true,
+    NewBadgeDays: 7,
     LoginBackdrops: false
   };
   var cfg = Object.assign({}, defaults);
@@ -90,8 +92,6 @@
       root.style.setProperty('--amb-brand-rgb', rgb);
     }
     root.style.setProperty('--amb-hero-interval', Math.max(4, cfg.HeroIntervalSeconds | 0 || 9) + 's');
-    root.classList.toggle('amb-dock', !!cfg.DockSidebar);
-    root.classList.toggle('nf-topnav', !cfg.DockSidebar);
     root.classList.toggle('amb-hero-phone', !!cfg.HeroOnPhone);
     root.classList.toggle('amb-hide-mymedia', !!cfg.HideMyMediaRow);
     root.classList.remove('amb-size-small', 'amb-size-large');
@@ -159,8 +159,20 @@
     return window.innerWidth <= 800;
   }
 
+  /* The web client sets <html lang> from the user's display language once
+     it has loaded; before that, read the same per-user setting it uses. */
   function lang() {
-    return (document.documentElement.lang || navigator.language || 'en').slice(0, 2).toLowerCase();
+    var l = document.documentElement.lang;
+    if (!l) {
+      var c = window.ApiClient;
+      var uid = c && c.getCurrentUserId && c.getCurrentUserId();
+      try {
+        l = uid && localStorage.getItem(uid + '-language');
+      } catch (e) {
+        l = null;
+      }
+    }
+    return (l || navigator.language || 'en').slice(0, 2).toLowerCase();
   }
 
   var strings = {
@@ -193,6 +205,18 @@
       unplayed: 'Marcar como no visto', fav: 'A\u00f1adir a favoritos', unfav: 'Quitar de favoritos', episode: 'E{0}', list: 'A\u00f1adir a Mi lista', unlist: 'Quitar de Mi lista', showpw: 'Mostrar contrase\u00f1a', hidepw: 'Ocultar contrase\u00f1a', caps: 'Bloq May\u00fas activado', who: '\u00bfQui\u00e9n est\u00e1 viendo?', manual: 'Iniciar sesi\u00f3n con contrase\u00f1a'
     }
   };
+
+  [
+    ['en', { top10Plain: 'Top 10 Most Watched', series: 'TV Shows', movies: 'Movies', profile: 'Profile', settings: 'Settings', switchProfile: 'Switch Profile', signOut: 'Sign out', accountMenu: 'Account menu', prev: 'Previous', next: 'Next', newPopular: 'New & Popular' }],
+    ['fr', { top10Plain: 'Top 10 des plus regard\u00e9s', series: 'S\u00e9ries', movies: 'Films', profile: 'Profil', settings: 'Param\u00e8tres', switchProfile: 'Changer de profil', signOut: 'Se d\u00e9connecter', accountMenu: 'Menu du compte', prev: 'Pr\u00e9c\u00e9dent', next: 'Suivant', newPopular: 'Nouveaut\u00e9s' }],
+    ['de', { top10Plain: 'Top 10 der meistgesehenen Titel', series: 'Serien', movies: 'Filme', profile: 'Profil', settings: 'Einstellungen', switchProfile: 'Profil wechseln', signOut: 'Abmelden', accountMenu: 'Kontomen\u00fc', prev: 'Zur\u00fcck', next: 'Weiter', newPopular: 'Neu und beliebt' }],
+    ['es', { top10Plain: 'Top 10 m\u00e1s vistos', series: 'Series', movies: 'Pel\u00edculas', profile: 'Perfil', settings: 'Ajustes', switchProfile: 'Cambiar de perfil', signOut: 'Cerrar sesi\u00f3n', accountMenu: 'Men\u00fa de la cuenta', prev: 'Anterior', next: 'Siguiente', newPopular: 'Novedades', typeFilm: 'Pel\u00edcula', typeSeries: 'Serie', today: 'hoy' }],
+    ['fr', { typeFilm: 'Film', typeSeries: 'S\u00e9rie', today: 'aujourd\u2019hui' }],
+    ['en', { typeFilm: 'Film', typeSeries: 'Series', today: 'today' }],
+    ['de', { typeFilm: 'Film', typeSeries: 'Serie', today: 'heute' }]
+  ].forEach(function (pair) {
+    Object.assign(strings[pair[0]], pair[1]);
+  });
 
   function t(key, arg) {
     var s = (strings[lang()] || strings.en)[key] || strings.en[key] || key;
@@ -245,11 +269,6 @@
     return '#/details?id=' + item.Id + '&serverId=' + (item.ServerId || api().serverId());
   }
 
-  function serverName() {
-    var c = window.ApiClient;
-    return (c && c._serverInfo && c._serverInfo.Name) || document.title || 'Jellyfin';
-  }
-
   /* Builds "2021 · PG-13 · 2 h 35 · ★ 7.8" as separate spans. */
   function metaLine(item, opts) {
     opts = opts || {};
@@ -300,7 +319,7 @@
 
   /* "My List" is Jellyfin's favorites: the same list the native heart
      button and the Favorites tab use, so nothing new is stored. */
-  function myListButton(item, cls) {
+  function myListButton(item, cls, withLabel) {
     var on = !!(item.UserData && item.UserData.IsFavorite);
     var b = el('button', cls + (on ? ' is-on' : ''));
     b.type = 'button';
@@ -310,6 +329,9 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.textContent = '';
       b.appendChild(icon(on ? 'check' : 'add'));
+      if (withLabel) {
+        b.appendChild(el('span', 'amb-label', t('myList')));
+      }
       b.classList.toggle('is-on', on);
     }
     paint();
@@ -362,28 +384,18 @@
   }
 
   /* =======================================================================
-     Sidebar
+     Header: brand, top navigation, profile menu; phone chips and tab bar.
+     Our nodes live inside the web client's MUI app bar; its own buttons are
+     hidden by CSS (html.nf-chrome) and come back whenever we step aside
+     (dashboard, TV layout, player, sign-in).
      ======================================================================= */
 
-  var noDockRoutes = /^\/(login|selectserver|addserver|wizard|forgotpassword|forgotpasswordpin|video|queue)/;
+  var noChromeRoutes = /^\/(login|selectserver|addserver|wizard|forgotpassword|forgotpasswordpin|video|queue|dashboard|metadata|configurationpage)/;
   var loginRoutes = /^\/(login|forgotpassword|forgotpasswordpin|selectserver|addserver)/;
   var viewsCache = null;
   var viewsUser = null;
   var viewsLoading = false;
-
-  var collectionIcons = {
-    movies: 'movie',
-    tvshows: 'tv',
-    music: 'library_music',
-    musicvideos: 'music_video',
-    books: 'menu_book',
-    photos: 'photo_library',
-    homevideos: 'video_library',
-    boxsets: 'collections',
-    playlists: 'queue_music',
-    livetv: 'live_tv',
-    folders: 'folder'
-  };
+  var avatarPalette = ['#0071eb', '#e50914', '#2f9e44', '#8e4ec6', '#d6409f', '#12a594', '#c2410c', '#4b5563'];
 
   function viewHref(v) {
     var ct = v.CollectionType || '';
@@ -399,15 +411,6 @@
       case 'musicvideos': return '#/musicvideos' + q;
       default: return '#/list?parentId=' + v.Id;
     }
-  }
-
-  function navLink(href, iconName, label, key) {
-    var a = el('a', 'amb-nav-link');
-    a.href = href;
-    a.setAttribute('data-key', key);
-    a.appendChild(icon(iconName));
-    a.appendChild(el('span', null, label));
-    return a;
   }
 
   function loadViews() {
@@ -427,57 +430,430 @@
       viewsCache = { views: (res[0] && res[0].Items) || [], user: res[1] };
       viewsUser = uid;
       viewsLoading = false;
-      buildSidebar();
-      buildTopNav();
+      schedule();
     }).catch(function () {
       viewsLoading = false;
     });
   }
 
-  function buildSidebar() {
-    var nav = document.querySelector('.amb-sidebar');
-    if (!cfg.DockSidebar) {
-      if (nav) {
-        nav.remove();
+  /* A container id or a bare host name ("d973474de651") is not a brand. */
+  function isMachineName(n) {
+    return !n || /^[0-9a-f]{8,}$/i.test(n) || /^(localhost|jellyfin|[a-z0-9]+(-[a-z0-9]+)*-\d+)$/i.test(n);
+  }
+
+  function serverName() {
+    var c = window.ApiClient;
+    var n = ((c && c._serverInfo && c._serverInfo.Name) || '').trim();
+    return isMachineName(n) ? '' : n;
+  }
+
+  function brandName() {
+    return String(cfg.BrandName || '').trim() || serverName();
+  }
+
+  function brandLogoUrl() {
+    var raw = String(cfg.BrandLogoUrl || '').trim();
+    if (/^\/[^/]/.test(raw)) {
+      return raw;
+    }
+    return safeUrl(raw);
+  }
+
+  function brandKey() {
+    return [brandLogoUrl() || '', brandName()].join('|');
+  }
+
+  var JELLYFIN_MARK = 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="97.5" y1="308.5" x2="522" y2="63" gradientUnits="userSpaceOnUse">'
+    + '<stop offset="0" stop-color="#aa5cc3"/><stop offset="1" stop-color="#00a4dc"/></linearGradient></defs>'
+    + '<path fill="url(#g)" d="M256 196.2c-11.2 0-47.3 65.6-41.8 76.6s78.1 10.9 83.6 0-30.6-76.6-41.8-76.6z"/>'
+    + '<path fill="url(#g)" d="M256 0C188.3 0-29.8 395.4 3.4 462.2s472.3 66 505.2 0S323.8 0 256 0zm165.6 404.3c-21.6 43.2-309.3 43.6-331.1 0S211.7 101.4 256 101.4s187.2 259.6 165.6 302.9z"/></svg>');
+
+  /* Logo image, else the brand name as a red wordmark, else the Jellyfin
+     mark (the web client's own icon) with its name. */
+  function buildBrand(a) {
+    a.textContent = '';
+    var logo = brandLogoUrl();
+    var name = brandName();
+    a.classList.remove('is-logo', 'is-text', 'is-jellyfin');
+    a.setAttribute('aria-label', name || 'Jellyfin');
+    if (logo) {
+      var img = el('img');
+      img.src = logo;
+      img.alt = name || '';
+      img.addEventListener('error', function () {
+        cfg.BrandLogoUrl = '';
+        a.removeAttribute('data-key');
+        schedule();
+      });
+      a.appendChild(img);
+      a.classList.add('is-logo');
+    } else if (name) {
+      a.appendChild(el('span', 'nf-brand-text', name));
+      a.classList.add('is-text');
+    } else {
+      var mark = el('img', 'nf-brand-mark');
+      mark.alt = '';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.src = JELLYFIN_MARK;
+      a.appendChild(mark);
+      a.appendChild(el('span', 'nf-brand-text', 'Jellyfin'));
+      a.classList.add('is-jellyfin');
+    }
+  }
+
+  function avatarNode(user, size) {
+    var box = el('span', 'nf-avatar');
+    var c = api();
+    if (user && user.PrimaryImageTag && c && c.getUserImageUrl) {
+      box.style.backgroundImage = 'url("' + c.getUserImageUrl(user.Id, { tag: user.PrimaryImageTag, type: 'Primary', maxWidth: size * 2 }) + '")';
+      box.classList.add('has-image');
+    } else {
+      var label = (user && user.Name) || '?';
+      var h = 0;
+      for (var k = 0; k < label.length; k++) {
+        h = (h * 31 + label.charCodeAt(k)) >>> 0;
+      }
+      box.style.backgroundColor = avatarPalette[h % avatarPalette.length];
+      box.textContent = label.charAt(0).toUpperCase();
+    }
+    box.setAttribute('aria-hidden', 'true');
+    return box;
+  }
+
+  function signOut() {
+    closeProfileMenu();
+    if (window.Dashboard && window.Dashboard.logout) {
+      window.Dashboard.logout();
+    } else if (api()) {
+      api().logout().then(function () {
+        location.hash = '#/login';
+      });
+    }
+  }
+
+  var profileMenu = null;
+
+  function closeProfileMenu() {
+    if (profileMenu && !profileMenu.hidden) {
+      profileMenu.hidden = true;
+      document.querySelectorAll('.nf-profile-btn, .nf-tab-profile').forEach(function (b) {
+        b.setAttribute('aria-expanded', 'false');
+      });
+      root.classList.remove('nf-menu-open');
+    }
+  }
+
+  function openProfileMenu(anchor) {
+    var m = ensureProfileMenu();
+    if (!m) {
+      return;
+    }
+    m.hidden = false;
+    root.classList.add('nf-menu-open');
+    anchor.setAttribute('aria-expanded', 'true');
+    m.classList.toggle('is-sheet', isPhone());
+    if (!isPhone()) {
+      var r = anchor.getBoundingClientRect();
+      m.style.top = Math.round(r.bottom + 10) + 'px';
+      m.style.right = Math.round(window.innerWidth - r.right) + 'px';
+    } else {
+      m.style.top = '';
+      m.style.right = '';
+    }
+    var first = m.querySelector('a, button');
+    if (first && anchor.matches(':focus-visible')) {
+      first.focus();
+    }
+  }
+
+  function ensureProfileMenu() {
+    if (!viewsCache || !api()) {
+      return null;
+    }
+    if (profileMenu && profileMenu.getAttribute('data-user') === viewsUser && profileMenu.getAttribute('data-lang') === lang()) {
+      return profileMenu;
+    }
+    if (profileMenu) {
+      profileMenu.remove();
+    }
+    var u = viewsCache.user || {};
+    var m = el('div', 'nf-profile-menu');
+    m.hidden = true;
+    m.setAttribute('role', 'menu');
+    m.setAttribute('aria-label', t('accountMenu'));
+    m.setAttribute('data-user', viewsUser);
+    m.setAttribute('data-lang', lang());
+    var who = el('div', 'nf-menu-user');
+    who.appendChild(avatarNode(u, 32));
+    who.appendChild(el('span', null, u.Name || ''));
+    m.appendChild(who);
+    function item(iconName, label, href, onClick) {
+      var a = el(href ? 'a' : 'button', 'nf-menu-item');
+      a.setAttribute('role', 'menuitem');
+      if (href) {
+        a.href = href;
+      } else {
+        a.type = 'button';
+      }
+      a.appendChild(icon(iconName));
+      a.appendChild(el('span', null, label));
+      a.addEventListener('click', function (e) {
+        closeProfileMenu();
+        if (onClick) {
+          e.preventDefault();
+          onClick();
+        }
+      });
+      m.appendChild(a);
+      return a;
+    }
+    item('person', t('profile'), '#/userprofile?userId=' + encodeURIComponent(u.Id || viewsUser));
+    item('settings', t('settings'), '#/mypreferencesmenu');
+    if (u.Policy && u.Policy.IsAdministrator) {
+      item('dashboard', t('dashboard'), '#/dashboard');
+    }
+    if (cfg.ShowProfilePicker) {
+      item('swap_horiz', t('switchProfile'), null, signOut);
+    }
+    m.appendChild(el('div', 'nf-menu-sep'));
+    var out = item('logout', t('signOut'), null, signOut);
+    out.classList.add('nf-menu-signout');
+    m.addEventListener('keydown', function (e) {
+      var items = Array.prototype.slice.call(m.querySelectorAll('.nf-menu-item'));
+      var i = items.indexOf(document.activeElement);
+      if (e.key === 'Escape') {
+        closeProfileMenu();
+        var b = document.querySelector('.nf-profile-btn');
+        if (b && !isPhone()) {
+          b.focus();
+        }
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        var n = items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length];
+        if (n) {
+          n.focus();
+        }
+      }
+    });
+    m.addEventListener('mouseleave', function (e) {
+      if (finePointer && !isPhone() && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.nf-profile'))) {
+        closeProfileMenu();
+      }
+    });
+    document.body.appendChild(m);
+    profileMenu = m;
+    return m;
+  }
+
+  document.addEventListener('click', function (e) {
+    if (profileMenu && !profileMenu.hidden && !profileMenu.contains(e.target) && !e.target.closest('.nf-profile-btn, .nf-tab-profile')) {
+      closeProfileMenu();
+    }
+  }, true);
+  window.addEventListener('hashchange', closeProfileMenu);
+
+  function buildProfileButton(tb) {
+    var wrap = tb.querySelector(':scope > .nf-profile');
+    if (wrap && wrap.getAttribute('data-user') === viewsUser && wrap.getAttribute('data-lang') === lang()) {
+      if (wrap !== tb.lastElementChild) {
+        tb.appendChild(wrap);
       }
       return;
     }
-    if (!viewsCache) {
-      loadViews();
+    if (wrap) {
+      wrap.remove();
+    }
+    wrap = el('div', 'nf-profile');
+    wrap.setAttribute('data-user', viewsUser);
+    wrap.setAttribute('data-lang', lang());
+    var b = el('button', 'nf-profile-btn');
+    b.type = 'button';
+    b.setAttribute('aria-haspopup', 'menu');
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-label', t('accountMenu'));
+    b.appendChild(avatarNode(viewsCache.user, 32));
+    b.appendChild(icon('arrow_drop_down'));
+    b.addEventListener('click', function () {
+      if (profileMenu && !profileMenu.hidden) {
+        closeProfileMenu();
+      } else {
+        openProfileMenu(b);
+      }
+    });
+    var hoverTimer = null;
+    wrap.addEventListener('mouseenter', function () {
+      if (finePointer && !isPhone()) {
+        clearTimeout(hoverTimer);
+        openProfileMenu(b);
+      }
+    });
+    wrap.addEventListener('mouseleave', function (e) {
+      if (finePointer && !isPhone() && !(e.relatedTarget && profileMenu && profileMenu.contains(e.relatedTarget))) {
+        hoverTimer = setTimeout(function () {
+          if (!(profileMenu && profileMenu.matches(':hover'))) {
+            closeProfileMenu();
+          }
+        }, 200);
+      }
+    });
+    wrap.appendChild(b);
+    tb.appendChild(wrap);
+  }
+
+  /* The libraries shown as top links: TV shows and movies first, like the
+     Netflix "Series / Films" pair, then "My List", then the rest. */
+  function navEntries() {
+    var views = viewsCache.views;
+    var order = ['tvshows', 'movies'];
+    var out = [{ href: '#/home', label: t('home'), key: 'home' }];
+    order.forEach(function (ct) {
+      views.filter(function (v) {
+        return v.CollectionType === ct;
+      }).forEach(function (v) {
+        out.push({ href: viewHref(v), label: v.Name, key: v.Id, ct: ct });
+      });
+    });
+    out.push({ href: '#/home?tab=1', label: t('myList'), key: 'favorites' });
+    views.filter(function (v) {
+      return order.indexOf(v.CollectionType) < 0;
+    }).forEach(function (v) {
+      out.push({ href: viewHref(v), label: v.Name, key: v.Id });
+    });
+    return out;
+  }
+
+  function chromeOn() {
+    return !!(api() && viewsCache && !isTv() && !noChromeRoutes.test(route())
+      && !document.querySelector('.MuiDrawer-docked')
+      && !document.querySelector('.videoPlayerContainer:not(.hide)'));
+  }
+
+  function buildHeader() {
+    var tb = document.querySelector('.MuiAppBar-root > .MuiToolbar-root:first-child')
+      || document.querySelector('.MuiAppBar-root .MuiToolbar-root');
+    var on = chromeOn() && !!tb;
+    root.classList.toggle('nf-chrome', on);
+    if (!on) {
+      document.querySelectorAll('.nf-brand, .nf-nav, .nf-profile, .nf-chips').forEach(function (n) {
+        n.remove();
+      });
+      closeProfileMenu();
       return;
     }
-    if (!nav) {
-      nav = el('nav', 'amb-sidebar');
+    var key = viewsUser + '|' + lang() + '|' + brandKey();
+    var brand = tb.querySelector(':scope > .nf-brand');
+    if (!brand || brand.getAttribute('data-key') !== key) {
+      if (!brand) {
+        brand = el('a', 'nf-brand');
+        brand.href = '#/home';
+      }
+      brand.setAttribute('data-key', key);
+      buildBrand(brand);
+    }
+    if (tb.firstElementChild !== brand) {
+      tb.insertBefore(brand, tb.firstElementChild);
+    }
+    var nav = tb.querySelector(':scope > .nf-nav');
+    if (!nav || nav.getAttribute('data-key') !== key) {
+      if (nav) {
+        nav.remove();
+      }
+      nav = el('nav', 'nf-nav');
       nav.setAttribute('aria-label', t('libraries'));
-      document.body.appendChild(nav);
-    }
-    if (nav.getAttribute('data-user') === viewsUser) {
-      return;
-    }
-    nav.textContent = '';
-    nav.setAttribute('data-user', viewsUser);
-    nav.appendChild(navLink('#/home', 'home', t('home'), 'home'));
-    nav.appendChild(navLink('#/home?tab=1', 'favorite_border', t('favorites'), 'favorites'));
-    if (viewsCache.views.length) {
-      nav.appendChild(el('div', 'amb-nav-title', t('libraries')));
-      viewsCache.views.forEach(function (v) {
-        nav.appendChild(navLink(viewHref(v), collectionIcons[v.CollectionType] || 'folder', v.Name, v.Id));
+      nav.setAttribute('data-key', key);
+      navEntries().forEach(function (e) {
+        var a = el('a', 'nf-nav-link', e.label);
+        a.href = e.href;
+        a.setAttribute('data-key', e.key);
+        nav.appendChild(a);
       });
     }
-    var u = viewsCache.user;
-    if (u && u.Policy && u.Policy.IsAdministrator) {
-      nav.appendChild(el('div', 'amb-nav-title', t('admin')));
-      nav.appendChild(navLink('#/dashboard', 'dashboard', t('dashboard'), 'dashboard'));
-      nav.appendChild(navLink('#/metadata', 'edit_note', t('metadata'), 'metadata'));
+    if (brand.nextElementSibling !== nav) {
+      brand.insertAdjacentElement('afterend', nav);
     }
-    markActive();
+    buildProfileButton(tb);
+    buildChips(tb.parentNode, key);
+  }
+
+  /* Phone: "Series / Films / My List" chips under the bar, like the app. */
+  function buildChips(bar, key) {
+    var chips = bar.querySelector(':scope > .nf-chips');
+    if (chips && chips.getAttribute('data-key') === key) {
+      return;
+    }
+    if (chips) {
+      chips.remove();
+    }
+    chips = el('nav', 'nf-chips');
+    chips.setAttribute('data-key', key);
+    chips.setAttribute('aria-label', t('libraries'));
+    var seen = {};
+    navEntries().forEach(function (e) {
+      var label = e.ct === 'tvshows' ? t('series') : e.ct === 'movies' ? t('movies') : e.key === 'favorites' ? t('myList') : null;
+      if (!label || seen[e.ct || e.key]) {
+        return;
+      }
+      seen[e.ct || e.key] = 1;
+      var a = el('a', 'nf-chip', label);
+      a.href = e.href;
+      a.setAttribute('data-key', e.key);
+      chips.appendChild(a);
+    });
+    bar.appendChild(chips);
+  }
+
+  /* Phone: bottom tab bar (Home, Search, My List, profile). */
+  function buildTabbar() {
+    var bar = document.querySelector('.nf-tabbar');
+    var on = root.classList.contains('nf-chrome');
+    if (!on) {
+      if (bar) {
+        bar.remove();
+      }
+      root.classList.remove('nf-has-tabbar');
+      return;
+    }
+    var key = viewsUser + '|' + lang();
+    if (bar && bar.getAttribute('data-key') === key) {
+      root.classList.add('nf-has-tabbar');
+      return;
+    }
+    if (bar) {
+      bar.remove();
+    }
+    bar = el('nav', 'nf-tabbar');
+    bar.setAttribute('data-key', key);
+    function tab(href, iconName, label, tabKey) {
+      var a = el('a', 'nf-tab');
+      a.href = href;
+      a.setAttribute('data-key', tabKey);
+      a.appendChild(icon(iconName));
+      a.appendChild(el('span', null, label));
+      bar.appendChild(a);
+    }
+    tab('#/home', 'home', t('home'), 'home');
+    tab('#/search', 'search', t('search'), 'search');
+    tab('#/home?tab=1', 'check', t('myList'), 'favorites');
+    var me = el('button', 'nf-tab nf-tab-profile');
+    me.type = 'button';
+    me.setAttribute('aria-haspopup', 'menu');
+    me.setAttribute('aria-expanded', 'false');
+    me.appendChild(avatarNode(viewsCache.user, 24));
+    me.appendChild(el('span', null, t('profile')));
+    me.addEventListener('click', function () {
+      if (profileMenu && !profileMenu.hidden) {
+        closeProfileMenu();
+      } else {
+        openProfileMenu(me);
+      }
+    });
+    bar.appendChild(me);
+    document.body.appendChild(bar);
+    root.classList.add('nf-has-tabbar');
   }
 
   function markActive() {
-    var navs = document.querySelectorAll('.amb-sidebar, .nf-nav');
-    if (!navs.length) {
-      return;
-    }
     var r = route();
     var params = hashParams();
     var parent = params.get('topParentId') || params.get('parentId');
@@ -486,12 +862,12 @@
       key = parent;
     } else if (/^\/home/.test(r) || r === '/') {
       key = params.get('tab') === '1' ? 'favorites' : 'home';
-    } else if (/^\/dashboard/.test(r)) {
-      key = 'dashboard';
-    } else if (/^\/metadata/.test(r)) {
-      key = 'metadata';
+    } else if (/^\/search/.test(r)) {
+      key = 'search';
     }
-    Array.prototype.forEach.call(document.querySelectorAll('.amb-sidebar .amb-nav-link, .nf-nav .nf-nav-link'), function (a) {
+    root.classList.toggle('nf-route-home', key === 'home');
+    root.classList.toggle('nf-chips-on', key === 'home' || key === 'favorites');
+    document.querySelectorAll('.nf-nav-link, .nf-chip, .nf-tab[data-key]').forEach(function (a) {
       var on = a.getAttribute('data-key') === key;
       a.classList.toggle('is-active', on);
       if (on) {
@@ -500,65 +876,6 @@
         a.removeAttribute('aria-current');
       }
     });
-  }
-
-  /* Netflix-style top navigation: text links in the header when the side
-     menu is not docked. */
-  function buildTopNav() {
-    // Jellyfin 12 uses the MUI app bar; older layouts the legacy skinHeader.
-    // The nav goes next to React's own Stack, never inside it.
-    var stack = document.querySelector('.MuiAppBar-root .MuiToolbar-root > .MuiStack-root');
-    var left = stack ? stack.parentNode : document.querySelector('.skinHeader .headerLeft');
-    var nav = document.querySelector('.nf-nav');
-    if (cfg.DockSidebar || isTv() || !api() || !left) {
-      if (nav) {
-        nav.remove();
-      }
-      return;
-    }
-    if (!viewsCache) {
-      loadViews();
-      return;
-    }
-    if (nav && nav.parentNode === left && nav.getAttribute('data-user') === viewsUser
-      && (!stack || nav.previousElementSibling === stack)) {
-      return;
-    }
-    if (nav) {
-      nav.remove();
-    }
-    nav = el('nav', 'nf-nav');
-    nav.setAttribute('aria-label', t('libraries'));
-    nav.setAttribute('data-user', viewsUser);
-    function link(href, label, key) {
-      var a = el('a', 'nf-nav-link', label);
-      a.href = href;
-      a.setAttribute('data-key', key);
-      nav.appendChild(a);
-    }
-    link('#/home', t('home'), 'home');
-    var views = viewsCache.views;
-    var order = ['tvshows', 'movies'];
-    order.forEach(function (ct) {
-      views.filter(function (v) {
-        return v.CollectionType === ct;
-      }).forEach(function (v) {
-        link(viewHref(v), v.Name, v.Id);
-      });
-    });
-    link('#/home?tab=1', t('myList'), 'favorites');
-    views.filter(function (v) {
-      return order.indexOf(v.CollectionType) < 0;
-    }).forEach(function (v) {
-      link(viewHref(v), v.Name, v.Id);
-    });
-    var title = stack || left.querySelector(':scope > .pageTitle');
-    if (title) {
-      title.insertAdjacentElement('afterend', nav);
-    } else {
-      left.appendChild(nav);
-    }
-    markActive();
   }
 
   function onScrollChrome() {
@@ -581,20 +898,17 @@
 
   function updateChrome() {
     var r = route();
-    var playing = !!document.querySelector('.videoPlayerContainer:not(.hide)');
-    var ownDrawer = !!document.querySelector('.MuiDrawer-docked');
     var loggedIn = !!api();
     if (!loggedIn) {
       viewsCache = null;
       viewsUser = null;
+    } else if (!noChromeRoutes.test(r)) {
+      loadViews();
     }
-    document.body.classList.toggle('amb-nodock', !loggedIn || playing || ownDrawer || isTv() || noDockRoutes.test(r));
     document.body.classList.toggle('amb-login', loginRoutes.test(r));
-    if (loggedIn && !noDockRoutes.test(r)) {
-      buildSidebar();
-      buildTopNav();
-      headerHeight();
-    }
+    buildHeader();
+    buildTabbar();
+    headerHeight();
     markActive();
     onScrollChrome();
   }
@@ -603,35 +917,39 @@
      Header search
      ======================================================================= */
 
+  /* Netflix search: an icon that opens into a box; typing searches live. */
   function ensureSearch() {
-    if (!cfg.ShowSearchBox || isTv()) {
-      var old = document.querySelector('.amb-search');
-      if (old) {
-        old.remove();
-      }
-      root.classList.remove('amb-has-search');
-      return;
-    }
-    var mui = document.querySelector('.MuiAppBar-root .MuiToolbar-root');
-    var host = mui || document.querySelector('.skinHeader .headerLeft');
-    if (!host || !api()) {
-      return;
-    }
-    var nativeIcon = document.querySelector('.MuiAppBar-root [data-testid="SearchIcon"]');
-    var nativeBtn = nativeIcon && nativeIcon.closest('a,button');
-    if (nativeBtn) {
-      nativeBtn.classList.add('amb-search-native');
-    }
+    var nav = document.querySelector('.MuiAppBar-root .nf-nav');
     var box = document.querySelector('.amb-search');
+    if (!cfg.ShowSearchBox || !nav || !root.classList.contains('nf-chrome')) {
+      if (box) {
+        box.remove();
+      }
+      return;
+    }
     if (!box) {
-      box = el('label', 'amb-search');
+      box = el('div', 'amb-search');
+      var btn = el('button', 'amb-search-btn');
+      btn.type = 'button';
+      btn.appendChild(icon('search'));
       var input = el('input');
       input.type = 'search';
-      input.placeholder = t('search');
-      input.setAttribute('aria-label', t('search'));
       input.autocomplete = 'off';
       input.spellcheck = false;
+      input.tabIndex = -1;
       var timer = null;
+      var open = function () {
+        box.classList.add('is-open');
+        input.tabIndex = 0;
+        input.focus();
+      };
+      btn.addEventListener('click', function () {
+        if (box.classList.contains('is-open') && input.value.trim()) {
+          goSearch(input.value);
+        } else {
+          open();
+        }
+      });
       input.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') {
           goSearch(input.value);
@@ -646,28 +964,46 @@
           if (input.value.trim().length >= 2 || route() === '/search') {
             goSearch(input.value);
           }
-        }, 250);
+        }, 300);
       });
-      box.appendChild(icon('search'));
+      input.addEventListener('blur', function () {
+        if (!input.value.trim() && route() !== '/search') {
+          box.classList.remove('is-open');
+          input.tabIndex = -1;
+        }
+      });
+      box.appendChild(btn);
       box.appendChild(input);
     }
-    var anchorOk = function (n) {
-      return n && (n.classList.contains('nf-nav') || (n.classList.contains('MuiStack-root') && !mui.querySelector(':scope > .nf-nav')));
-    };
-    if (box.parentNode !== host || (mui && !anchorOk(box.previousElementSibling))) {
-      var stack = mui && (mui.querySelector(':scope > .nf-nav') || mui.querySelector(':scope > .MuiStack-root'));
-      if (stack) {
-        stack.insertAdjacentElement('afterend', box);
-      } else {
-        host.appendChild(box);
+    var input2 = box.querySelector('input');
+    var btn2 = box.querySelector('.amb-search-btn');
+    if (box.getAttribute('data-lang') !== lang()) {
+      box.setAttribute('data-lang', lang());
+      input2.placeholder = t('search');
+      input2.setAttribute('aria-label', t('search'));
+      btn2.setAttribute('aria-label', t('search'));
+    }
+    if (nav.nextElementSibling !== box) {
+      nav.insertAdjacentElement('afterend', box);
+    }
+    var onSearch = route() === '/search';
+    if (document.activeElement !== input2) {
+      var q = onSearch ? (hashParams().get('query') || '') : '';
+      input2.value = q;
+      box.classList.toggle('is-open', onSearch);
+      input2.tabIndex = onSearch ? 0 : -1;
+      // Arriving on the search page: type straight into the header box.
+      if (onSearch && !searchFocused && !isPhone()) {
+        var act = document.activeElement;
+        if (!act || act === document.body || (act.closest && act.closest('.searchPage'))) {
+          input2.focus({ preventScroll: true });
+        }
       }
     }
-    root.classList.add('amb-has-search');
-    var i = box.querySelector('input');
-    if (document.activeElement !== i) {
-      i.value = route() === '/search' ? (hashParams().get('query') || '') : '';
-    }
+    searchFocused = onSearch;
   }
+
+  var searchFocused = false;
 
   function goSearch(q) {
     q = (q || '').trim();
@@ -722,8 +1058,13 @@
       ctx.sections.parentNode.insertBefore(row, ctx.sections);
       loadTop10(row);
     }
-    if (hero.node && hero.node.isConnected && !hero.timer && hero.slides.length > 1 && !hero.node.classList.contains('is-paused')) {
-      restartHero();
+    if (hero.node && hero.node.isConnected) {
+      if (hero.phone !== isPhone()) {
+        showSlide(hero.current);
+      }
+      if (!hero.timer && hero.slides.length > 1 && !hero.node.classList.contains('is-paused')) {
+        restartHero();
+      }
     }
   }
 
@@ -785,6 +1126,30 @@
       && !(navigator.connection && navigator.connection.saveData);
   }
 
+  /* StreamFlix style badge row: type chip, TOP 10 chip and today's rank. */
+  function paintHeroBadges(node, item) {
+    if (!node) {
+      return;
+    }
+    node.textContent = '';
+    node.appendChild(el('span', 'amb-badge-type', item.Type === 'Series' ? t('typeSeries') : t('typeFilm')));
+    var ids = hero.top10Ids || [];
+    var rank = ids.indexOf(item.Id);
+    if (rank >= 0) {
+      node.appendChild(el('span', 'amb-badge-top', 'TOP 10'));
+      node.appendChild(el('span', 'amb-badge-rank', '#' + (rank + 1) + ' ' + t('today')));
+    }
+  }
+
+  function refreshHeroBadges() {
+    Array.prototype.forEach.call(document.querySelectorAll('.amb-hero-badges'), function (n) {
+      var slide = n.closest('.amb-hero-slide');
+      if (slide && slide._item) {
+        paintHeroBadges(n, slide._item);
+      }
+    });
+  }
+
   function renderHero(node, items) {
     stopHero();
     hero.node = node;
@@ -795,26 +1160,36 @@
       s.setAttribute('role', 'group');
       s.setAttribute('aria-label', item.Name);
       var bg = el('div', 'amb-hero-bg');
-      var url = backdropOf(item, 1920);
-      if (url) {
-        s.setAttribute('data-bg', url);
-      }
+      s._bg = backdropOf(item, 1920);
+      s._poster = imageUrl(item.Id, 'Primary', item.ImageTags && item.ImageTags.Primary, 720);
       s.appendChild(bg);
       s.appendChild(el('div', 'amb-hero-shade'));
 
       var body = el('div', 'amb-hero-body');
-      var logo = logoOf(item, 800);
-      if (logo) {
-        var l = el('img', 'amb-hero-logo');
-        l.alt = item.Name;
-        l.src = logo;
-        l.decoding = 'async';
-        body.appendChild(l);
-      } else {
-        body.appendChild(el('h2', 'amb-hero-title', item.Name));
-      }
+      var badges = el('div', 'amb-hero-badges');
+      badges.setAttribute('data-id', item.Id);
+      body.appendChild(badges);
+      paintHeroBadges(badges, item);
+      body.appendChild(el('h2', 'amb-hero-title', item.Name));
       body.appendChild(metaLine(item, { genres: true }));
+      if (item.Genres && item.Genres.length) {
+        // Phones: "Drama \u2022 Thriller" under the poster, like the app.
+        body.appendChild(el('div', 'amb-hero-genres', item.Genres.slice(0, 3).join(' \u2022 ')));
+      }
       body.appendChild(el('p', 'amb-hero-overview', item.Overview || ''));
+
+      var userData = item.UserData || {};
+      if (userData.PlaybackPositionTicks > 0 && item.RunTimeTicks) {
+        var pos = el('div', 'amb-hero-progress');
+        var track = el('div', 'amb-hero-progress-track');
+        var fill = el('div', 'amb-hero-progress-fill');
+        fill.style.width = Math.min(100, Math.max(1, userData.PlaybackPositionTicks / item.RunTimeTicks * 100)) + '%';
+        track.appendChild(fill);
+        pos.appendChild(track);
+        var minsLeft = Math.max(1, Math.round((item.RunTimeTicks - userData.PlaybackPositionTicks) / 600000000));
+        pos.appendChild(el('span', 'amb-hero-left', t('left', minsLeft + ' ' + t('min'))));
+        body.appendChild(pos);
+      }
 
       var actions = el('div', 'amb-hero-actions');
       var resumable = item.UserData && item.UserData.PlaybackPositionTicks > 0;
@@ -832,7 +1207,7 @@
       actions.appendChild(play);
       actions.appendChild(info);
       if (cfg.MyListButton !== false) {
-        actions.appendChild(myListButton(item, 'amb-icon-btn amb-hero-list focusable'));
+        actions.appendChild(myListButton(item, 'amb-btn amb-hero-round focusable', false));
       }
       body.appendChild(actions);
       s.appendChild(body);
@@ -862,22 +1237,36 @@
     side.appendChild(rating);
     hero.rating = rating;
 
-    var dots = el('div', 'amb-hero-dots');
-    if (items.length > 1) {
-      hero.slides.forEach(function (s, i) {
-        var d = el('button');
-        d.type = 'button';
-        d.setAttribute('aria-label', s._item.Name);
-        d.addEventListener('click', function () {
-          showSlide(i);
-          restartHero();
-        });
-        dots.appendChild(d);
-      });
-    }
-    side.appendChild(dots);
     node.appendChild(side);
-    hero.dots = dots;
+
+    if (items.length > 1 && !isPhone()) {
+      var nav = el('div', 'amb-hero-nav');
+      var prev = el('button', 'amb-hero-arrow');
+      prev.type = 'button';
+      prev.setAttribute('aria-label', t('prev'));
+      prev.appendChild(icon('chevron_left'));
+      prev.addEventListener('click', function () {
+        showSlide(hero.current - 1);
+        restartHero();
+      });
+      var seg = el('div', 'amb-hero-seg');
+      items.forEach(function () {
+        seg.appendChild(el('span'));
+      });
+      var next = el('button', 'amb-hero-arrow');
+      next.type = 'button';
+      next.setAttribute('aria-label', t('next'));
+      next.appendChild(icon('chevron_right'));
+      next.addEventListener('click', function () {
+        showSlide(hero.current + 1);
+        restartHero();
+      });
+      nav.appendChild(prev);
+      nav.appendChild(seg);
+      nav.appendChild(next);
+      node.appendChild(nav);
+      hero.seg = seg;
+    }
 
     node.addEventListener('mouseenter', function () {
       node.classList.add('is-paused');
@@ -940,13 +1329,18 @@
       focusIndex = Array.prototype.indexOf.call(focused.parentNode.children, focused);
     }
     hero.current = (i + slides.length) % slides.length;
+    hero.phone = isPhone();
     clearTimeout(hero.trailerTimer);
     slides.forEach(function (s, k) {
       var active = k === hero.current;
       var next = k === (hero.current + 1) % slides.length;
-      if ((active || next) && s.getAttribute('data-bg')) {
-        s.querySelector('.amb-hero-bg').style.backgroundImage = 'url("' + s.getAttribute('data-bg') + '")';
-        s.removeAttribute('data-bg');
+      if (active || next) {
+        // Phones show the poster (a card, like the app), larger screens the backdrop.
+        var src = hero.phone ? (s._poster || s._bg) : (s._bg || s._poster);
+        if (src && s._src !== src) {
+          s._src = src;
+          s.querySelector('.amb-hero-bg').style.backgroundImage = 'url("' + src + '")';
+        }
       }
       s.classList.toggle('is-active', active);
       s.setAttribute('aria-hidden', active ? 'false' : 'true');
@@ -963,16 +1357,6 @@
         s.classList.remove('is-trailer');
       }
     });
-    if (hero.dots) {
-      Array.prototype.forEach.call(hero.dots.children, function (d, k) {
-        d.classList.toggle('is-active', k === hero.current);
-        d.setAttribute('aria-current', k === hero.current ? 'true' : 'false');
-        // restart the progress animation
-        d.style.animation = 'none';
-        void d.offsetWidth;
-        d.style.animation = '';
-      });
-    }
     var slide = slides[hero.current];
     if (hero.rating) {
       hero.rating.textContent = slide._item.OfficialRating || '';
@@ -985,6 +1369,11 @@
       }
     }
     hero.node.classList.toggle('has-trailer', false);
+    if (hero.seg) {
+      Array.prototype.forEach.call(hero.seg.children, function (d, k) {
+        d.classList.toggle('is-on', k === hero.current);
+      });
+    }
     if (slide._yt && trailersAllowed()) {
       hero.trailerTimer = setTimeout(function () {
         startTrailer(slide);
@@ -1024,8 +1413,10 @@
       } catch (err) {
         return;
       }
+      // Reveal after ~3 s of real playback: by then YouTube has faded out
+      // its title bar and start-up controls.
       var info = data && data.info;
-      var playing = (info && (info.playerState === 1 || info.currentTime > 0.3)) || (data && data.event === 'onStateChange' && data.info === 1);
+      var playing = info && typeof info === 'object' && info.currentTime > 2.8;
       if (playing && f.isConnected) {
         slide.classList.add('is-trailer');
         hero.node.classList.add('has-trailer');
@@ -1034,7 +1425,7 @@
     }
     window.addEventListener('message', onMessage);
     setTimeout(function () {
-      // No playback after 8 s: drop the frame, keep the artwork.
+      // No playback after 12 s: drop the frame, keep the artwork.
       if (!slide.classList.contains('is-trailer')) {
         window.removeEventListener('message', onMessage);
         f.remove();
@@ -1043,7 +1434,7 @@
           restartHero();
         }
       }
-    }, 8000);
+    }, 12000);
     slide.insertBefore(f, slide.querySelector('.amb-hero-shade'));
     // Let the trailer play: hold the carousel for 40 s, then move on.
     stopHero();
@@ -1058,6 +1449,10 @@
   function restartHero() {
     clearInterval(hero.timer);
     hero.timer = null;
+    // Phones keep one billboard, as the app does: no auto-advance.
+    if (isPhone()) {
+      return;
+    }
     if (hero.slides.length > 1 && !(hero.node && hero.node.classList.contains('has-trailer'))) {
       hero.timer = setInterval(function () {
         if (!hero.node || !hero.node.isConnected) {
@@ -1093,7 +1488,7 @@
         row.remove();
         return;
       }
-      row.appendChild(el('h2', 'amb-top10-title', t('top10', serverName())));
+      row.appendChild(el('h2', 'amb-top10-title', brandName() ? t('top10', brandName()) : t('top10Plain')));
       var track = el('div', 'amb-top10-track');
       items.forEach(function (item, i) {
         var a = el('a', 'amb-top10-item focusable');
@@ -1107,9 +1502,14 @@
           poster.style.backgroundImage = 'url("' + url + '")';
         }
         a.appendChild(poster);
+        a.appendChild(el('span', 'amb-top10-rank', '#' + (i + 1)));
         track.appendChild(a);
       });
       row.appendChild(track);
+      hero.top10Ids = items.map(function (it) {
+        return it.Id;
+      });
+      refreshHeroBadges();
       row.hidden = false;
     }).catch(function () {
       row.remove();
@@ -1190,199 +1590,6 @@
       /* decoration only */
     });
   }
-
-  /* =======================================================================
-     Hover preview card (desktop)
-     ======================================================================= */
-
-  var preview = { node: null, card: null, enterTimer: null, leaveTimer: null, id: null };
-  var previewTypes = { Movie: 1, Series: 1, Episode: 1, Season: 1, BoxSet: 1, MusicVideo: 1, Video: 1 };
-
-  function previewEnabled() {
-    // The nf-preview module owns the hover card when it is loaded.
-    if (window.Amberfin && window.Amberfin.hoverOwner) {
-      return false;
-    }
-    return cfg.HoverPreview && finePointer && !isTv() && !isPhone();
-  }
-
-  function onCardOver(e) {
-    if (!previewEnabled()) {
-      return;
-    }
-    var card = e.target.closest && e.target.closest('.card[data-id], .amb-top10-item[data-id]');
-    if (!card || card === preview.card || card.closest('.amb-preview, .itemDetailPage .detailImageContainer, .amb-login-card, .dialog')) {
-      return;
-    }
-    var type = card.getAttribute('data-type');
-    if (type && !previewTypes[type]) {
-      return;
-    }
-    clearTimeout(preview.enterTimer);
-    clearTimeout(preview.leaveTimer);
-    preview.card = card;
-    preview.enterTimer = setTimeout(function () {
-      openPreview(card);
-    }, preview.node && preview.node.classList.contains('is-open') ? 150 : 650);
-  }
-
-  function onCardOut(e) {
-    if (!preview.card) {
-      return;
-    }
-    var to = e.relatedTarget;
-    if (to && (preview.card.contains(to) || (preview.node && preview.node.contains(to)))) {
-      return;
-    }
-    clearTimeout(preview.enterTimer);
-    preview.leaveTimer = setTimeout(closePreview, 120);
-  }
-
-  function closePreview() {
-    clearTimeout(preview.enterTimer);
-    preview.card = null;
-    preview.id = null;
-    if (preview.node) {
-      preview.node.classList.remove('is-open');
-    }
-  }
-
-  function ensurePreviewNode() {
-    if (preview.node) {
-      return preview.node;
-    }
-    var n = el('div', 'amb-preview');
-    n.setAttribute('role', 'dialog');
-    n.addEventListener('mouseleave', function (e) {
-      if (preview.card && e.relatedTarget && preview.card.contains(e.relatedTarget)) {
-        return;
-      }
-      preview.leaveTimer = setTimeout(closePreview, 120);
-    });
-    n.addEventListener('mouseenter', function () {
-      clearTimeout(preview.leaveTimer);
-    });
-    document.body.appendChild(n);
-    preview.node = n;
-    return n;
-  }
-
-  function openPreview(card) {
-    var id = card.getAttribute('data-id');
-    if (!api() || !id || !card.isConnected) {
-      return;
-    }
-    preview.id = id;
-    getItem(id).then(function (item) {
-      if (preview.id !== id || preview.card !== card || !card.isConnected) {
-        return;
-      }
-      var n = ensurePreviewNode();
-      n.textContent = '';
-      n.setAttribute('aria-label', item.Name);
-
-      var media = el('a', 'amb-preview-media');
-      media.href = detailsHref(item);
-      var bg = backdropOf(item, 720) || imageUrl(item.Id, 'Primary', item.ImageTags && item.ImageTags.Primary, 720);
-      if (bg) {
-        media.style.backgroundImage = 'url("' + bg + '")';
-      }
-      var logo = logoOf(item, 400);
-      if (logo) {
-        var l = el('img', 'amb-preview-logo');
-        l.alt = '';
-        l.src = logo;
-        media.appendChild(l);
-      }
-      n.appendChild(media);
-
-      var body = el('div', 'amb-preview-body');
-      var actions = el('div', 'amb-preview-actions');
-      var ud = item.UserData || {};
-      var play = el('button', 'amb-btn amb-btn-primary');
-      play.type = 'button';
-      play.appendChild(icon('play_arrow'));
-      play.appendChild(document.createTextNode(ud.PlaybackPositionTicks > 0 ? t('resume') : t('play')));
-      play.addEventListener('click', function () {
-        closePreview();
-        playVia(item);
-      });
-      actions.appendChild(play);
-
-      var watched = el('button', 'amb-icon-btn' + (ud.Played ? ' is-on' : ''));
-      watched.type = 'button';
-      watched.title = ud.Played ? t('unplayed') : t('played');
-      watched.appendChild(icon(ud.Played ? 'check_circle' : 'check'));
-      watched.addEventListener('click', function () {
-        var c = api();
-        var now = !watched.classList.contains('is-on');
-        (now ? c.markPlayed(c.getCurrentUserId(), item.Id, new Date()) : c.markUnplayed(c.getCurrentUserId(), item.Id)).then(function () {
-          itemCache.delete(item.Id);
-          watched.classList.toggle('is-on', now);
-          watched.title = now ? t('unplayed') : t('played');
-          watched.querySelector('.material-icons').className = 'material-icons ' + (now ? 'check_circle' : 'check');
-        });
-      });
-      actions.appendChild(watched);
-
-      if (cfg.MyListButton !== false) {
-        actions.appendChild(myListButton(item, 'amb-icon-btn'));
-      }
-
-      var more = el('a', 'amb-icon-btn');
-      more.href = detailsHref(item);
-      more.title = t('more');
-      more.appendChild(icon('expand_more'));
-      actions.appendChild(more);
-      body.appendChild(actions);
-
-      var title = item.Type === 'Episode' && item.SeriesName
-        ? item.SeriesName + ' \u2022 ' + (item.ParentIndexNumber != null ? 'S' + item.ParentIndexNumber + ':' : '') + t('episode', item.IndexNumber || '') + ' ' + item.Name
-        : item.Name;
-      body.appendChild(el('h3', 'amb-preview-title', title));
-      body.appendChild(metaLine(item));
-      if (item.Overview) {
-        body.appendChild(el('p', 'amb-preview-overview', item.Overview));
-      }
-      if (item.Genres && item.Genres.length) {
-        body.appendChild(el('div', 'amb-preview-genres', item.Genres.slice(0, 4).join(' \u2022 ')));
-      }
-      n.appendChild(body);
-      positionPreview(n, card);
-      requestAnimationFrame(function () {
-        n.classList.add('is-open');
-      });
-    }).catch(function () {
-      /* no preview */
-    });
-  }
-
-  function positionPreview(n, card) {
-    var target = card.querySelector('.cardScalable, .amb-top10-poster') || card;
-    var r = target.getBoundingClientRect();
-    var w = 340;
-    n.style.width = w + 'px';
-    n.style.visibility = 'hidden';
-    n.classList.add('is-measuring');
-    var h = n.offsetHeight;
-    n.classList.remove('is-measuring');
-    n.style.visibility = '';
-    var left = r.left + r.width / 2 - w / 2;
-    var top = r.top + r.height / 2 - h / 2;
-    var sidebar = document.body.classList.contains('amb-nodock') ? 0 : (document.querySelector('.amb-sidebar') ? document.querySelector('.amb-sidebar').getBoundingClientRect().right : 0);
-    left = Math.max(sidebar + 12, Math.min(window.innerWidth - w - 12, left));
-    top = Math.max(76, Math.min(window.innerHeight - h - 12, top));
-    n.style.left = Math.round(left) + 'px';
-    n.style.top = Math.round(top) + 'px';
-    var ox = r.left + r.width / 2 - left;
-    var oy = r.top + r.height / 2 - top;
-    n.style.transformOrigin = Math.round(ox) + 'px ' + Math.round(oy) + 'px';
-  }
-
-  document.addEventListener('mouseover', onCardOver, true);
-  document.addEventListener('mouseout', onCardOut, true);
-  window.addEventListener('scroll', closePreview, true);
-  window.addEventListener('blur', closePreview);
 
   /* =======================================================================
      Details page
@@ -1618,7 +1825,8 @@
       fetch(base + 'System/Info/Public').then(function (r) {
         return r.ok ? r.json() : {};
       }).then(function (info) {
-        name.textContent = (info && info.ServerName) || 'Jellyfin';
+        var n = ((info && info.ServerName) || '').trim();
+        name.textContent = String(cfg.BrandName || '').trim() || (isMachineName(n) ? 'Jellyfin' : n);
       }).catch(function () {
         name.textContent = 'Jellyfin';
       });
@@ -1808,6 +2016,7 @@
     reducedMotion: reducedMotion,
     duration: duration,
     imageUrl: imageUrl,
+    brandName: brandName,
     backdropOf: backdropOf,
     logoOf: logoOf,
     detailsHref: detailsHref,
@@ -1872,7 +2081,6 @@
       if (location.hash !== lastHash) {
         lastHash = location.hash;
         changedRoute = true;
-        closePreview();
       }
       updateChrome();
       ensureSearch();

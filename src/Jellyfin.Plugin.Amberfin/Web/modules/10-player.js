@@ -36,6 +36,11 @@
   }
 
   function idFromVideo(v) {
+    /* The OSD favourite button always carries the playing item's id; the
+       video URL only does for direct play (HLS uses a blob: URL). */
+    var fav = document.querySelector('#videoOsdPage .btnUserRating[data-id]');
+    var fid = fav && fav.getAttribute('data-id');
+    if (fid && /^[0-9a-f]{32}$/i.test(fid)) { return fid; }
     var m = v && /\/(?:Videos|Audio)\/([0-9a-f]{32})\//i.exec(v.currentSrc || v.src || '');
     return m ? m[1] : null;
   }
@@ -99,8 +104,14 @@
       box = A.el('div', 'amb-osd-info');
       box.appendChild(A.el('span', 'amb-osd-title'));
       box.appendChild(A.el('span', 'amb-osd-sub'));
-      var bottom = page.querySelector('.videoOsdBottom');
-      page.insertBefore(box, bottom || null);
+    }
+    /* Sit in the control row as the flexible middle cell so the title can
+       never run under the right-hand buttons; ellipsis when tight. */
+    var spacer = page.querySelector('.videoOsdBottom .buttons .osdTimeText');
+    if (spacer && spacer.nextSibling !== box) {
+      spacer.parentNode.insertBefore(box, spacer.nextSibling);
+    } else if (!spacer && !box.parentNode) {
+      page.appendChild(box);
     }
     var item = state.item;
     var key = item ? item.Id : '';
@@ -140,11 +151,20 @@
         if (title && title.parentNode) { title.parentNode.insertBefore(sub, title.nextSibling); }
       }
       sub.textContent = next ? epLabel(next) : '';
+      var ov = dlg.querySelector('.amb-un-ov');
+      if (!ov && sub.parentNode) {
+        ov = A.el('p', 'amb-un-ov');
+        var mi = dlg.querySelector('.upNextDialog-mediainfo');
+        sub.parentNode.insertBefore(ov, mi ? mi.nextSibling : sub.nextSibling);
+      }
+      if (ov) { ov.textContent = (next && next.Overview) || ''; }
     }
     var start = dlg.querySelector('.btnStartNow');
     if (start && !start.classList.contains('amb-un-start')) {
       start.classList.add('amb-un-start');
-      start.textContent = A.t('plPlayNow');
+      start.textContent = '';
+      start.appendChild(A.icon('play_arrow'));
+      start.appendChild(A.el('span', null, A.t('plPlayNow')));
     }
     var hide = dlg.querySelector('.btnHide');
     if (hide) { hide.classList.add('amb-un-hide'); }
@@ -164,6 +184,56 @@
       }
     }
   }
+
+  /* ---------------- Audio / subtitle sheets ----------------
+     The native action sheets keep doing the switching; we only mark them so
+     the CSS can draw the Netflix panel, and drop codec noise from labels
+     ("English - Default - SUBRIP" becomes "English"). */
+  var NOISE = /^(default|forced|external|sdh|subrip|srt|ass|ssa|pgssub|pgs|dvdsub|dvbsub|vtt|webvtt|mov_text|ttml|aac|ac3|eac3|e-ac-3|dts|dts-hd ma|truehd|flac|opus|mp3|vorbis|pcm_s16le|pcm_s24le|stereo|mono|[0-9]\.[0-9]|[0-9]+ ?ch|[0-9]+ ?kbps)$/i;
+  var sheetWatch = null;
+
+  function cleanLabel(txt) {
+    var parts = String(txt || '').split(' - ');
+    var keep = parts.filter(function (p) { return !NOISE.test(p.trim()); });
+    if (!keep.length) { return txt; }
+    /* "English - English" from title + language: say it once */
+    keep = keep.filter(function (p, i) { return keep.indexOf(p) === i; });
+    return keep.join(' \u00b7 ');
+  }
+
+  function decorateSheet(kind) {
+    var sheet = document.querySelector('.actionSheet.opened');
+    if (!sheet || sheet.getAttribute('data-amb-sheet')) { return !!sheet; }
+    sheet.setAttribute('data-amb-sheet', kind);
+    sheet.classList.add('amb-sheet', 'amb-sheet-' + kind);
+    if (kind === 'audio' || kind === 'subs') {
+      sheet.querySelectorAll('.actionSheetItemText').forEach(function (t) {
+        if (!t.getAttribute('title')) { t.setAttribute('title', t.textContent); }
+        t.textContent = cleanLabel(t.textContent);
+      });
+    }
+    return true;
+  }
+
+  function watchSheet(kind) {
+    if (sheetWatch) { clearInterval(sheetWatch); }
+    var n = 0;
+    sheetWatch = setInterval(function () {
+      if (decorateSheet(kind) || ++n > 40) {
+        clearInterval(sheetWatch);
+        sheetWatch = null;
+      }
+    }, 50);
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!inPlayer() || !e.target || !e.target.closest) { return; }
+    var b = e.target.closest('.videoOsdBottom button');
+    if (!b) { return; }
+    if (b.classList.contains('btnSubtitles')) { watchSheet('subs'); }
+    else if (b.classList.contains('btnAudio')) { watchSheet('audio'); }
+    else if (b.classList.contains('btnVideoOsdSettings')) { watchSheet('settings'); }
+  }, true);
 
   /* ---------------- Pause screen ---------------- */
 
@@ -223,6 +293,8 @@
     var logo = null;
     if (item.Type !== 'Episode') {
       try { logo = A.logoOf(item, 600); } catch (e) { logo = null; }
+    } else if (item.ParentLogoItemId && item.ParentLogoImageTag) {
+      logo = A.imageUrl(item.ParentLogoItemId, 'Logo', item.ParentLogoImageTag, 600);
     }
     if (logo) {
       var img = A.el('img', 'amb-pause-logo');
@@ -294,10 +366,35 @@
     document.addEventListener(ev, onInteract, { passive: true, capture: true });
   });
 
+  /* ---------------- subtitles clear the controls ----------------
+     Netflix lifts the captions while the controls are up; mirror the OSD
+     visibility on <html> so the CSS can do the same. */
+  var osdObs = null;
+  var osdNode = null;
+
+  function syncOsd() {
+    var b = osdNode;
+    root.classList.toggle('amb-osd-up', !!(b && b.isConnected && inPlayer() && !b.classList.contains('videoOsdBottom-hidden') && !b.classList.contains('hide')));
+  }
+
+  function watchOsd() {
+    var b = inPlayer() ? document.querySelector('#videoOsdPage .videoOsdBottom') : null;
+    if (b === osdNode) { syncOsd(); return; }
+    if (osdObs) { osdObs.disconnect(); }
+    osdNode = b;
+    if (b) {
+      osdObs = osdObs || new MutationObserver(syncOsd);
+      osdObs.observe(b, { attributes: true, attributeFilter: ['class'] });
+    }
+    syncOsd();
+  }
+
   /* ---------------- wiring ---------------- */
 
   A.module('player', {
     route: function () {
+      root.classList.toggle('amb-in-player', inPlayer());
+      watchOsd();
       if (!inPlayer()) {
         hidePause();
         state.video = null;
@@ -307,6 +404,8 @@
       var c = cfg();
       root.classList.toggle('amb-player-skin', on(c.PlayerSkin));
       root.classList.toggle('amb-pause-screen', on(c.PauseScreen));
+      root.classList.toggle('amb-in-player', inPlayer());
+      watchOsd();
       if (!inPlayer()) { return; }
       var v = document.querySelector('.videoPlayerContainer video, video.htmlvideoplayer');
       if (v) {

@@ -1,8 +1,7 @@
 /* Amberfin module: netflix
-   Last sheet in the bundle: Netflix web look for the global chrome, the
-   header, the billboard, the Top 10 row and the home page layout.
-   Rules: #141414 page, white/grey text, red only for brand marks,
-   progress and badges, no blur, no glow, 4px radius, 4% gutters. */
+   Last sheet in the bundle: StreamFlix-style home page, header,
+   hero billboard, Top 10 row, buttons. No blur, no glass, no glow.
+   Adapted from StreamFlix (GPLv3). */
 
 /* ---------- global ---------- */
 html.amberfin,
@@ -21,274 +20,687 @@ html.amberfin *::after {
 html.amberfin ::selection {
   background: rgba(255, 255, 255, 0.3);
 }
-html.amberfin .amb-skeleton,
-html.amberfin .nf-skel {
-  background: #2f2f2f;
+
+/* loading placeholders */
+html.amberfin .nf-skel.amb-skeleton {
+  background: #232323 !important;
+  background-image: none !important;
+  animation: nf-pulse 1.6s ease-in-out infinite;
+}
+@keyframes nf-pulse {
+  50% { opacity: 0.55; }
 }
 
 /* ---------- header ---------- */
 html.amberfin .skinHeader,
 html.amberfin .MuiAppBar-root {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 10%, transparent) !important;
+  background: linear-gradient(180deg, rgba(10, 10, 12, 0.78) 0%, rgba(10, 10, 12, 0.35) 60%, transparent 100%) !important;
   border: 0 !important;
   box-shadow: none !important;
-  transition: background-color 0.4s;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
 }
 html.amberfin.nf-scrolled .skinHeader,
-html.amberfin.nf-scrolled .MuiAppBar-root,
-html.amberfin body:not(.amb-login) .skinHeader:not(.semiTransparent):has(~ * .itemDetailPage:not(.hide)) {
-  background: #141414 !important;
+html.amberfin.nf-scrolled .MuiAppBar-root {
+  background: rgba(14, 14, 17, 0.95) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 30px rgba(0, 0, 0, 0.25) !important;
 }
-html.amberfin.nf-topnav .skinHeader .headerTop {
-  min-height: 68px;
+
+/* Our bar */
+html.amberfin.nf-chrome .MuiAppBar-root > .MuiToolbar-root:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-height: 54px;
   padding: 0 4%;
 }
-html.amberfin.nf-topnav .skinHeader .headerLeft {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-}
-/* MUI app bar (Jellyfin 12) */
-html.amberfin.nf-topnav .MuiAppBar-root > .MuiToolbar-root:first-child {
-  min-height: 68px;
-  padding-left: 4%;
-  padding-right: 4%;
-}
-html.amberfin.nf-topnav .MuiToolbar-root:has(> .nf-nav) > .MuiStack-root > :not(:first-child) {
+html.amberfin.nf-chrome .MuiAppBar-root > .MuiToolbar-root:first-child > :not(.nf-brand):not(.nf-nav):not(.amb-search):not(.nf-profile) {
   display: none !important;
 }
-html.amberfin .MuiAppBar-root .MuiStack-root > a:first-child {
+html.amberfin.nf-chrome .homePage ~ * .headerTabs,
+html.amberfin.nf-chrome .MuiAppBar-root .headerTabs {
+  display: none !important;
+}
+
+/* Brand: red wordmark top-left */
+html.amberfin .nf-brand {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 40px;
+  margin-right: 24px;
+  color: #e50914;
+  text-decoration: none;
+}
+html.amberfin .nf-brand.is-logo img {
+  display: block;
+  max-width: 160px;
+  max-height: 30px;
+  object-fit: contain;
+}
+html.amberfin .nf-brand-text {
+  max-width: 22vw;
+  overflow: hidden;
+  color: #e50914;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: none;
+}
+html.amberfin .nf-brand.is-jellyfin img {
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+}
+html.amberfin .nf-brand.is-jellyfin .nf-brand-text {
   color: #fff;
-  font-size: 18px;
+  font-size: 21px;
   font-weight: 700;
-  padding-left: 0;
+  letter-spacing: -0.01em;
 }
-html.amberfin .MuiAppBar-root .MuiStack-root > a:first-child:hover {
-  background: transparent;
+html.amberfin .nf-brand:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
 }
-html.amberfin .MuiAppBar-root .MuiIconButton-root {
-  color: #fff;
-}
-html.amberfin .MuiAppBar-root .MuiIconButton-root:hover {
-  background: transparent;
-  color: #b3b3b3;
-}
-html.amberfin .MuiAppBar-root .MuiAvatar-root {
-  border-radius: 4px;
-  background: #2f2f2f;
-}
-html.amberfin .skinHeader .pageTitle {
-  color: #fff;
-  font-weight: 700;
-}
+
+/* Nav links: StreamFlix pill style */
 html.amberfin .nf-nav {
   display: flex;
   align-items: center;
-  gap: 20px;
-  margin-left: 25px;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   min-width: 0;
+  overflow: hidden;
   white-space: nowrap;
 }
 html.amberfin .nf-nav-link {
-  color: #e5e5e5;
-  font-size: 14px;
-  font-weight: 400;
+  flex: none;
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
   text-decoration: none;
-  transition: color 0.4s;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 html.amberfin .nf-nav-link:hover {
-  color: #b3b3b3;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
 }
 html.amberfin .nf-nav-link.is-active {
-  color: #fff;
+  background: #fff;
+  color: #0b0b0b;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
   font-weight: 700;
   cursor: default;
 }
-/* the top nav replaces the Home / Favorites tabs and the drawer button */
-html.amberfin.nf-topnav .homePage ~ * .headerTabs,
-html.amberfin.nf-topnav .skinHeader:has(.nf-nav) .headerTabs:has(.emby-tab-button[data-index='1']):not(:has(.emby-tab-button[data-index='2'])) {
-  display: none !important;
+html.amberfin .nf-nav-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
-@media (min-width: 1000px) {
-  html.amberfin.nf-topnav .skinHeader:has(.nf-nav) .mainDrawerButton {
-    display: none;
-  }
-}
-@media (max-width: 999px) {
-  html.amberfin .nf-nav {
-    display: none;
-  }
-}
-html.amberfin .skinHeader .headerButton {
-  color: #fff;
-}
-html.amberfin .skinHeader .headerButton:hover {
-  background: transparent;
-  color: #b3b3b3;
-}
-html.amberfin .skinHeader .headerUserButton {
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  margin-left: 8px;
-  border-radius: 4px;
-  background: #2f2f2f;
-}
-html.amberfin .skinHeader .headerUserButton .material-icons {
-  font-size: 22px;
-}
-/* search: icon that opens into a black box with a white border */
+
+/* Search icon */
 html.amberfin .amb-search {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 36px;
+  margin: 0 10px 0 auto;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+html.amberfin .amb-search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 36px;
   height: 34px;
-  padding: 0 6px;
-  border: 1px solid transparent;
-  border-radius: 0;
-  background: transparent !important;
-  box-shadow: none !important;
-  transition: width 0.3s, border-color 0.3s, background-color 0.3s;
-  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
   cursor: pointer;
 }
-html.amberfin .amb-search .material-icons {
-  color: #fff;
+html.amberfin .amb-search-btn .material-icons {
   font-size: 24px;
 }
 html.amberfin .amb-search input {
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font: 400 14px var(--amb-font);
+  transition: width 0.3s ease, padding 0.3s;
+}
+html.amberfin .amb-search input::placeholder {
+  color: #8c8c8c;
+}
+html.amberfin .amb-search.is-open {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 6px;
+}
+html.amberfin .amb-search.is-open input {
+  width: 220px;
+  padding-right: 8px;
+}
+html.amberfin .amb-search-btn:focus-visible {
+  outline: 2px solid #fff;
+}
+
+/* Profile pill: avatar + name + chevron */
+html.amberfin .nf-profile {
+  position: relative;
+  flex: none;
+  margin-left: 6px;
+}
+html.amberfin .nf-profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 4px 10px 4px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(18, 18, 22, 0.42);
   color: #fff;
   font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
-html.amberfin .amb-search:focus-within,
-html.amberfin body:not(.amb-nodock) .amb-search:focus-within {
-  width: 270px;
-  border-color: rgba(255, 255, 255, 0.85);
-  background: rgba(0, 0, 0, 0.75) !important;
+html.amberfin .nf-profile-btn:hover,
+html.amberfin .nf-profile-btn[aria-expanded='true'] {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
 }
-html.amberfin.nf-topnav .skinHeader .amb-search,
-html.amberfin.nf-topnav .MuiToolbar-root > .nf-nav + .amb-search {
-  margin-left: auto !important;
+html.amberfin .nf-profile-btn .material-icons {
+  font-size: 16px;
+  transition: transform 0.25s ease;
+  color: rgba(255, 255, 255, 0.6);
 }
-html.amberfin.nf-topnav .MuiToolbar-root > .nf-nav + .amb-search + * {
-  flex-grow: 0 !important;
+html.amberfin .nf-profile-btn[aria-expanded='true'] .material-icons {
+  transform: rotate(180deg);
 }
-/* the billboard starts under the transparent bar: collapse the toolbar spacer */
-html.amberfin body:has(.homePage.amb-with-hero:not(.hide) .amb-hero) div:has(+ main.MuiBox-root) {
-  min-height: 0 !important;
-  height: 0 !important;
+html.amberfin .nf-profile-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+html.amberfin .nf-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #2f2f2f center / cover no-repeat;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+html.amberfin .nf-profile-name {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #fff;
+  line-height: 1.15;
+}
+
+@media (max-width: 1000px) {
+  html.amberfin .nf-profile-name {
+    display: none;
+  }
+  html.amberfin .nf-profile-btn {
+    padding: 4px 7px 4px 4px !important;
+    gap: 5px !important;
+  }
+}
+
+/* Profile menu */
+html.amberfin .nf-profile-menu {
+  position: fixed;
+  z-index: 1200;
+  top: 56px;
+  right: 14px;
+  width: 316px;
+  max-height: calc(100vh - 72px);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: rgba(20, 20, 20, 0.96);
+  color: #fff;
+  font-size: 13px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+html.amberfin .nf-profile-menu[hidden] {
+  display: none;
+}
+html.amberfin .nf-menu-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px 10px 10px;
+  margin: 0 0 4px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.04);
+}
+html.amberfin .nf-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: rgba(255, 255, 255, 0.88);
+  font: 500 13.5px var(--amb-font);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 36px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+html.amberfin .nf-menu-item .material-icons {
+  width: 22px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 17px;
+  text-align: center;
+}
+html.amberfin .nf-menu-item:hover,
+html.amberfin .nf-menu-item:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  outline: 0;
+}
+html.amberfin .nf-menu-sep {
+  height: 1px;
+  margin: 4px 8px;
+  background: rgba(255, 255, 255, 0.1);
+}
+html.amberfin .nf-menu-item.nf-menu-signout {
+  justify-content: center;
+  padding: 15px;
+  color: #ff7a80;
+}
+html.amberfin .nf-menu-signout .material-icons {
+  display: none;
+}
+
+/* ---------- phone chips and tab bar ---------- */
+html.amberfin .nf-chips,
+html.amberfin .nf-tabbar {
+  display: none;
 }
 
 /* ---------- buttons ---------- */
 html.amberfin .amb-btn {
-  height: auto;
-  min-height: 0;
-  padding: 0.8rem 2rem 0.8rem 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 26px 0 22px;
   border: 0;
-  border-radius: 4px;
-  font-size: clamp(14px, 1.2vw, 20px);
-  font-weight: 600;
-  line-height: 1.2;
-  box-shadow: none;
-  gap: 0.6em;
+  border-radius: 12px;
+  font: 700 16px var(--amb-font);
+  letter-spacing: 0.005em;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
 html.amberfin .amb-btn .material-icons {
-  font-size: 1.6em;
-  margin: -0.3em 0;
+  font-size: 20px;
 }
 html.amberfin .amb-btn-primary {
   background: #fff;
-  color: #000;
+  color: #0a0a0a;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 html.amberfin .amb-btn-primary:hover {
-  background: rgba(255, 255, 255, 0.75);
-  color: #000;
+  background: rgba(255, 255, 255, 0.88);
+  transform: translateY(-1px);
 }
 html.amberfin .amb-btn-ghost {
-  background: rgba(109, 109, 110, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.16);
   color: #fff;
 }
 html.amberfin .amb-btn-ghost:hover {
-  background: rgba(109, 109, 110, 0.4);
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
 }
-html.amberfin .amb-btn:focus-visible,
-html.amberfin.layout-tv .amb-btn:focus {
-  outline: 3px solid #fff;
-  outline-offset: 2px;
-  box-shadow: none;
+html.amberfin .amb-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+html.amberfin .amb-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+html.amberfin .amb-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #fff;
+  transform: scale(1.06);
+}
+html.amberfin .amb-icon-btn .material-icons {
+  font-size: 21px;
+}
+html.amberfin .amb-icon-btn.is-on {
+  background: #fff;
+  color: #0a0a0a;
+  border-color: #fff;
+}
+html.amberfin .amb-icon-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
-/* ---------- billboard ---------- */
+/* ---------- hero billboard ---------- */
 html.amberfin .amb-hero {
-  height: min(56.25vw, 90vh);
-  min-height: 420px;
-  margin: 0;
+  container-type: size;
+  position: relative;
+  margin-top: calc(-1 * var(--amb-top-px, 54px));
+  margin-bottom: clamp(-120px, -8vw, -40px);
+  height: auto;
+  min-height: clamp(580px, 88vh, 940px);
+  max-height: none;
+  padding: clamp(130px, 14vw, 168px) 4% clamp(110px, 10.5vw, 160px) 4%;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  color: #fff;
   background: #141414;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+html.amberfin .amb-hero.amb-skeleton {
+  background: #141414 !important;
+  animation: none;
+}
+
+html.amberfin .amb-hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
+html.amberfin .amb-hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease;
 }
 html.amberfin .amb-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 20%;
   transform: none !important;
   transition: opacity 0.8s ease;
-  background-position: center top;
+}
+html.amberfin .amb-hero-video {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  border: 0;
+  transition: opacity 0.85s ease;
+}
+html.amberfin .amb-hero-slide.is-trailer .amb-hero-video {
+  opacity: 1;
+}
+html.amberfin .amb-hero-slide.is-trailer .amb-hero-bg {
+  opacity: 0;
 }
 html.amberfin .amb-hero-shade {
+  position: absolute;
+  inset: 0;
   background:
-    linear-gradient(180deg, rgba(20, 20, 20, 0) 0%, rgba(20, 20, 20, 0) 74%, rgba(20, 20, 20, 0.15) 78%, rgba(20, 20, 20, 0.35) 82%, rgba(20, 20, 20, 0.58) 87%, #141414 95%, #141414 100%),
-    linear-gradient(77deg, rgba(0, 0, 0, 0.6) 0%, transparent 85%);
+    linear-gradient(90deg, rgba(20, 20, 20, 0.92) 0%, rgba(20, 20, 20, 0.62) 28%, rgba(20, 20, 20, 0.12) 58%, rgba(20, 20, 20, 0) 75%),
+    linear-gradient(180deg, rgba(12, 12, 12, 0.55) 0%, rgba(20, 20, 20, 0) 22%, rgba(20, 20, 20, 0) 55%, rgba(20, 20, 20, 0.82) 84%, #141414 100%);
 }
+html.amberfin .amb-hero::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 30%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0) 0%, #141414 100%);
+}
+
+/* Hero body: the text block */
 html.amberfin .amb-hero-body {
-  left: 4%;
-  bottom: 32%;
-  width: 36%;
-}
-html.amberfin .amb-hero-kicker {
-  display: none;
+  position: relative;
+  z-index: 2;
+  max-width: min(640px, 92vw);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
 }
 html.amberfin .amb-hero-logo {
+  display: block;
+  max-width: min(500px, 78vw);
+  max-height: 152px;
   width: auto;
-  max-width: 100%;
-  max-height: 14vw;
-  margin-bottom: 1.2vw;
-  filter: none;
+  height: auto;
+  object-fit: contain;
+  object-position: left bottom;
+  margin: 0 0 18px;
+  filter: drop-shadow(0 8px 30px rgba(0, 0, 0, 0.55));
+  transform: none !important;
+  transition: none !important;
 }
-html.amberfin .amb-hero-title {
-  font-size: clamp(28px, 4vw, 72px);
+
+/* Badge row: series tag + N badge + rank */
+html.amberfin .amb-hero-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+html.amberfin .amb-hero-badge-row:empty {
+  display: none;
+}
+html.amberfin .amb-hero-type-badge {
+  font-size: 12px;
   font-weight: 700;
-  margin-bottom: 1.2vw;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.45);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
 }
-html.amberfin .amb-hero .amb-meta {
-  display: none;
-}
-html.amberfin .amb-hero-overview {
+html.amberfin .amb-hero-n-badge {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0;
   color: #fff;
-  font-size: clamp(14px, 1.2vw, 22px);
-  font-weight: 400;
-  line-height: 1.3;
-  margin: 0 0 1.5vw;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(180deg, #ff2a36 0%, #c4070f 100%);
+  box-shadow: 0 4px 12px rgba(229, 9, 20, 0.35);
 }
-html.amberfin .amb-hero-actions {
-  gap: 0.8vw;
+html.amberfin .amb-hero-rank {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.75);
 }
-html.amberfin .amb-hero-list {
-  display: none !important;
+
+/* Hero title */
+html.amberfin .amb-hero-title {
+  font-size: clamp(2.4rem, 4.8vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  margin: 0 0 18px;
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.55);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
-html.amberfin .amb-hero-side {
-  right: 0;
-  bottom: 32%;
-  gap: 1.1vw;
+
+/* Meta row: star, year, rating, runtime, genres */
+html.amberfin .amb-hero .amb-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
 }
-html.amberfin .amb-hero-dots {
+html.amberfin .amb-hero .amb-meta > span {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+html.amberfin .amb-hero .amb-meta > .amb-dot::before {
+  content: '\00b7';
+  margin-right: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 700;
+}
+html.amberfin .amb-star {
+  color: #f5c518;
+  margin-right: 3px;
+}
+html.amberfin .amb-meta .amb-chip {
+  display: inline-flex;
+  align-items: center;
+  height: auto;
+  padding: 1px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* Synopsis */
+html.amberfin .amb-hero-overview {
+  max-width: 560px;
+  font-size: clamp(0.98rem, 1.1vw, 1.08rem);
+  line-height: 1.52;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0 0 18px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Progress bar in hero */
+html.amberfin .amb-hero-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: -6px 0 16px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+}
+html.amberfin .amb-hero-progress:empty {
   display: none;
+}
+html.amberfin .amb-hero-progress-bar {
+  position: relative;
+  width: 180px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+html.amberfin .amb-hero-progress-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: inherit;
+  background: #e50914;
+}
+
+/* Actions row */
+html.amberfin .amb-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+}
+
+/* Right side: mute + rating + slide dots */
+html.amberfin .amb-hero-side {
+  position: absolute;
+  right: 4%;
+  bottom: clamp(110px, 10.5vw, 160px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  z-index: 2;
 }
 html.amberfin .amb-hero-mute {
-  width: clamp(32px, 2.6vw, 46px);
-  height: clamp(32px, 2.6vw, 46px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
   background: transparent;
   color: #fff;
+  display: none;
 }
-html.amberfin .amb-hero-mute:hover {
-  background: rgba(255, 255, 255, 0.1);
+html.amberfin .amb-hero.has-trailer .amb-hero-mute {
+  display: inline-flex;
 }
+
+/* Maturity badge */
 html.amberfin .nf-maturity {
   display: inline-flex;
   align-items: center;
@@ -305,7 +717,81 @@ html.amberfin .nf-maturity[hidden] {
   display: none;
 }
 
-/* ---------- home layout: rows overlap the billboard ---------- */
+/* Slide dots: bottom-right */
+html.amberfin .amb-hero-dots {
+  position: absolute;
+  right: 4%;
+  bottom: clamp(124px, 11.2vw, 176px);
+  display: flex;
+  gap: 6px;
+  z-index: 4;
+}
+html.amberfin .amb-hero-dot {
+  position: relative;
+  width: 28px;
+  height: 4px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+  cursor: pointer;
+  transition: width 0.35s ease, background 0.2s ease;
+}
+html.amberfin .amb-hero-dot:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+html.amberfin .amb-hero-dot.active {
+  width: 56px;
+  background: rgba(255, 255, 255, 0.25);
+}
+html.amberfin .amb-hero-dot-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.11s linear;
+  will-change: transform;
+}
+html.amberfin .amb-hero-dot.done .amb-hero-dot-fill {
+  transform: scaleX(1);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* Hero prev/next arrows */
+html.amberfin .amb-hero-arrows {
+  position: absolute;
+  right: 4%;
+  bottom: clamp(130px, 11.6vw, 184px);
+  display: flex;
+  gap: 8px;
+  z-index: 4;
+}
+html.amberfin .amb-hero-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+html.amberfin .amb-hero-arrow:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+html.amberfin .amb-hero-arrow .material-icons {
+  font-size: 20px;
+}
+
+/* ---------- home layout ---------- */
 html.amberfin.nf-home .homePage .homeSectionsContainer:has(~ .nf-rows) {
   display: none !important;
 }
@@ -317,156 +803,364 @@ html.amberfin.nf-home .homePage.amb-with-hero .amb-hero + .homeSectionsContainer
 html.amberfin.nf-home .homePage.amb-with-hero .amb-hero + .amb-top10[hidden] + .homeSectionsContainer + .nf-rows {
   margin-top: -10vw;
 }
-html.amberfin.nf-home .homePage:not(.amb-with-hero) .tabContent > .amb-top10:first-child,
 html.amberfin.nf-home .homePage:not(.amb-with-hero) .nf-rows {
   padding-top: 0;
 }
 
 /* ---------- Top 10 ---------- */
 html.amberfin .amb-top10 {
-  --nf-per: 6;
-  --nf-gap: 0.4vw;
+  --sf-per: 6;
+  --sf-gap: 0.4vw;
   position: relative;
   z-index: 3;
-  margin: 0 0 3vw;
+  margin: 0 0 clamp(26px, 3vw, 40px);
 }
 @media (max-width: 1399px) {
-  html.amberfin .amb-top10 {
-    --nf-per: 5;
-  }
+  html.amberfin .amb-top10 { --sf-per: 5; }
 }
 @media (max-width: 1099px) {
-  html.amberfin .amb-top10 {
-    --nf-per: 4;
-  }
+  html.amberfin .amb-top10 { --sf-per: 4; }
 }
 @media (max-width: 799px) {
-  html.amberfin .amb-top10 {
-    --nf-per: 3;
-  }
+  html.amberfin .amb-top10 { --sf-per: 3; }
 }
 @media (max-width: 499px) {
-  html.amberfin .amb-top10 {
-    --nf-per: 2.3;
-    --nf-gap: 6px;
-  }
+  html.amberfin .amb-top10 { --sf-per: 2.3; --sf-gap: 6px; }
 }
+
 html.amberfin .amb-top10-title {
-  margin: 0 0 0.5em;
+  margin: 0 0 6px;
   padding: 0 4%;
-  color: #e5e5e5;
-  font-size: clamp(14px, 1.4vw, 24px);
-  font-weight: 500;
-  letter-spacing: 0;
+  color: #fff;
+  font-size: clamp(1.1rem, 1.35vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 html.amberfin .amb-top10-track {
-  gap: var(--nf-gap);
-  padding: 1.5vw 4%;
-  margin: -1.5vw 0;
+  display: flex;
+  gap: var(--sf-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
   scroll-snap-type: x mandatory;
   scroll-padding: 0 4%;
+  padding: 14px 4% 26px;
+  margin: -14px 0 -18px;
 }
-html.amberfin .amb-top10-item,
-html.amberfin .amb-top10-item:nth-child(10) {
-  flex: 0 0 calc((100% - (var(--nf-per) - 1) * var(--nf-gap)) / var(--nf-per));
+html.amberfin .amb-top10-track::-webkit-scrollbar {
+  display: none;
+}
+html.amberfin .amb-top10-item {
+  flex: 0 0 auto;
   width: auto;
   height: auto;
-  aspect-ratio: 4 / 3;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding-left: 0;
+  gap: 0;
   scroll-snap-align: start;
-  overflow: visible;
-  transition: transform 0.3s var(--amb-ease, ease) 0.1s;
-}
-html.amberfin .amb-top10-num {
-  left: -2%;
-  top: 50%;
-  bottom: auto;
-  transform: translateY(-50%);
-  width: 60%;
-  text-align: center;
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: calc(80vw / var(--nf-per));
-  font-weight: 900;
-  line-height: 0.82;
-  letter-spacing: -0.08em;
-  color: #141414;
-  -webkit-text-stroke: clamp(2px, 0.3vw, 5px) #595959;
-  paint-order: stroke fill;
-}
-html.amberfin .amb-top10-item:nth-child(10) .amb-top10-num {
-  left: -8%;
-  width: 70%;
-  letter-spacing: -0.14em;
-}
-html.amberfin .amb-top10-item:hover .amb-top10-num,
-html.amberfin .amb-top10-item:focus .amb-top10-num {
-  -webkit-text-stroke-color: #595959;
-}
-html.amberfin .amb-top10-poster {
-  position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  height: 100%;
-  margin: 0;
-  border-radius: 4px;
-  background-color: #2f2f2f;
-  box-shadow: none;
-  outline: 0;
-  transform: none !important;
-}
-html.amberfin .amb-top10-item:hover .amb-top10-poster,
-html.amberfin .amb-top10-item:focus .amb-top10-poster {
-  box-shadow: none;
-  outline: 0;
+  text-decoration: none;
+  transition: transform 0.35s ease;
 }
 html.amberfin.amb-mouse .amb-top10-item:hover {
+  transform: translateY(-4px);
+  z-index: 5;
+}
+
+/* Giant outlined numeral */
+html.amberfin .amb-top10-num {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: clamp(110px, 11vw, 168px);
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  line-height: 0.78;
+  color: transparent;
+  -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.42);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  margin-right: -0.14em;
+  align-self: flex-end;
+  user-select: none;
+  transition: -webkit-text-stroke-color 0.25s ease;
+}
+html.amberfin .amb-top10-item[data-index="9"] .amb-top10-num {
+  letter-spacing: -0.14em;
+  margin-right: -0.25em;
+}
+html.amberfin.amb-mouse .amb-top10-item:hover .amb-top10-num {
+  -webkit-text-stroke-color: #fff;
+}
+
+/* 2:3 poster */
+html.amberfin .amb-top10-poster {
+  position: relative;
+  width: clamp(118px, 10.5vw, 158px);
+  aspect-ratio: 2 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1d1d22 center / cover no-repeat;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05) inset, 0 6px 18px rgba(0, 0, 0, 0.3);
+  flex: none;
+  transition: box-shadow 0.35s ease;
+}
+html.amberfin.amb-mouse .amb-top10-item:hover .amb-top10-poster {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14) inset, 0 22px 44px rgba(0, 0, 0, 0.6);
+}
+
+/* #N badge at poster top-left */
+html.amberfin .amb-top10-rank-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #e50914;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+html.amberfin.layout-tv .amb-top10 {
+  --sf-per: 4.3;
+  --sf-gap: 16px;
+}
+html.amberfin.layout-tv .amb-top10-title {
+  font-size: 26px;
+}
+html.amberfin.layout-tv .amb-top10-num {
+  font-size: 13vw;
+}
+html.amberfin.layout-tv .amb-top10-item:focus {
   transform: scale(1.06);
   z-index: 5;
 }
-html.amberfin .amb-top10-item:focus-visible {
-  outline: 0;
+
+/* ---------- Responsive hero ---------- */
+@media (max-width: 860px) {
+  html.amberfin .amb-hero {
+    min-height: max(520px, 78vh);
+    height: auto;
+    padding-top: clamp(130px, 14vw, 168px);
+  }
+  html.amberfin .amb-hero-overview {
+    -webkit-line-clamp: 2;
+  }
+  html.amberfin .amb-hero-dots {
+    display: none;
+  }
 }
-html.amberfin .amb-top10-item:focus-visible .amb-top10-poster,
-html.amberfin.layout-tv .amb-top10-item:focus .amb-top10-poster {
-  outline: 3px solid #fff;
+@media (max-width: 560px) {
+  html.amberfin .amb-btn {
+    height: 44px;
+    padding: 0 18px 0 16px;
+    font-size: 15px;
+  }
+  html.amberfin .amb-icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+  html.amberfin .amb-hero-logo {
+    max-height: 110px;
+  }
+  html.amberfin .nf-profile-menu {
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+  }
 }
 
 /* ---------- phones ---------- */
-@media (max-width: 799px) {
+@media (max-width: 800px) {
+  html.amberfin.nf-chrome .MuiAppBar-root > .MuiToolbar-root:first-child {
+    min-height: 56px;
+  }
+  html.amberfin.nf-chrome .MuiAppBar-root .nf-nav,
+  html.amberfin.nf-chrome .MuiAppBar-root .amb-search,
+  html.amberfin.nf-chrome .MuiAppBar-root .nf-profile {
+    display: none !important;
+  }
+  html.amberfin .nf-brand {
+    height: 36px;
+    margin: 0;
+  }
+  html.amberfin .nf-brand-text {
+    max-width: 70vw;
+    font-size: 24px;
+  }
+  html.amberfin .nf-brand img {
+    max-height: 26px;
+  }
+
+  /* Phone chips */
+  html.amberfin.nf-chrome.nf-chips-on .nf-chips {
+    display: flex;
+    gap: 8px;
+    padding: 2px 4% 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  html.amberfin .nf-chips::-webkit-scrollbar {
+    display: none;
+  }
+  html.amberfin .nf-chip {
+    flex: none;
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  html.amberfin .nf-chip.is-active {
+    border-color: transparent;
+    background: rgba(109, 109, 110, 0.7);
+  }
+
+  /* Bottom tab bar */
+  html.amberfin.nf-chrome .nf-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1100;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: calc(56px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: #121212;
+    border-top: 1px solid #222;
+  }
+  html.amberfin .nf-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #8c8c8c;
+    font: 500 10px var(--amb-font);
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html.amberfin .nf-tab .material-icons {
+    font-size: 24px;
+  }
+  html.amberfin .nf-tab .nf-avatar {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+  html.amberfin .nf-tab.is-active,
+  html.amberfin .nf-tab[aria-expanded='true'] {
+    color: #fff;
+  }
+  html.amberfin.nf-has-tabbar.nf-chrome .mainAnimatedPage,
+  html.amberfin.nf-has-tabbar.nf-chrome .page {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Phone profile menu as bottom sheet */
+  html.amberfin .nf-profile-menu.is-sheet {
+    left: 0;
+    right: 0 !important;
+    top: auto !important;
+    bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    padding: 16px 0 0;
+    border: 0;
+    border-top: 1px solid #333;
+    background: #181818;
+    font-size: 15px;
+    box-shadow: 0 -100vh 0 100vh rgba(0, 0, 0, 0.6);
+    border-radius: 0 !important;
+    width: auto !important;
+  }
+  html.amberfin .nf-profile-menu.is-sheet .nf-menu-item {
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+  html.amberfin .nf-profile-menu.is-sheet .nf-menu-user {
+    padding: 0 16px 12px;
+    font-size: 16px;
+  }
+
+  /* Phone hero: poster card */
   html.amberfin .amb-hero {
-    height: 130vw;
-    max-height: 80vh;
+    height: auto;
     min-height: 0;
+    max-height: none;
+    aspect-ratio: 4 / 5;
+    margin: 4px 4% 28px;
+    margin-top: 6px;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 0;
+    align-items: flex-end;
+  }
+  html.amberfin .amb-hero-bg {
+    background-position: center top;
   }
   html.amberfin .amb-hero-shade {
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, transparent 20%, transparent 55%, #141414 100%);
+    background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.6) 62%, rgba(0, 0, 0, 0.92) 100%);
   }
   html.amberfin .amb-hero-body {
-    left: 4%;
-    right: 4%;
-    bottom: 6%;
+    left: 0;
+    right: 0;
+    bottom: 0;
     width: auto;
+    max-width: none;
+    padding: 0 14px 14px;
     text-align: center;
   }
   html.amberfin .amb-hero-logo {
-    max-height: 26vw;
-    margin: 0 auto 12px;
+    max-width: 70%;
+    max-height: 72px;
+    margin: 0 auto 10px;
     object-position: center bottom;
   }
+  html.amberfin .amb-hero-title,
   html.amberfin .amb-hero-overview,
-  html.amberfin .amb-hero-side {
-    display: none;
+  html.amberfin .amb-hero .amb-meta,
+  html.amberfin .amb-hero-side,
+  html.amberfin .amb-hero-actions .amb-btn-ghost:not(.amb-hero-list),
+  html.amberfin .amb-hero-badge-row,
+  html.amberfin .amb-hero-progress,
+  html.amberfin .amb-hero-dots,
+  html.amberfin .amb-hero-arrows {
+    display: none !important;
+  }
+  html.amberfin .amb-hero-genres {
+    display: block;
+    margin: 0 0 12px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
   }
   html.amberfin .amb-hero-actions {
     justify-content: center;
     gap: 10px;
+    margin-top: 0;
   }
   html.amberfin .amb-hero-actions .amb-btn {
     flex: 1 1 0;
     justify-content: center;
-    font-size: 15px;
+    min-width: 0;
     padding: 9px 12px;
+    font-size: 15px;
+  }
+  html.amberfin .amb-hero-actions .amb-hero-list {
+    display: inline-flex !important;
+    width: auto;
+    height: auto;
   }
   html.amberfin .homePage.amb-with-hero .amb-hero + .amb-top10,
   html.amberfin.nf-home .homePage.amb-with-hero .amb-hero + .homeSectionsContainer:has(~ .nf-rows) + .nf-rows {
@@ -485,27 +1179,374 @@ html.amberfin.layout-tv .amb-top10-item:focus .amb-top10-poster {
   }
 }
 
+@media (min-width: 801px) {
+  html.amberfin .amb-hero-actions .amb-hero-list {
+    display: none !important;
+  }
+}
+
 /* ---------- TV ---------- */
 html.amberfin.layout-tv .amb-hero {
-  height: 72vh;
+  height: 80vh;
+  min-height: 520px;
+  max-height: 860px;
 }
 html.amberfin.layout-tv .amb-hero-body {
-  bottom: 26%;
+  max-width: min(680px, 50vw);
 }
-html.amberfin.layout-tv .amb-top10 {
-  --nf-per: 4.3;
-  --nf-gap: 16px;
-}
-html.amberfin.layout-tv .amb-top10-title {
-  font-size: 26px;
-}
-html.amberfin.layout-tv .amb-top10-num {
-  font-size: 13vw;
-}
-html.amberfin.layout-tv .amb-top10-item:focus {
-  transform: scale(1.06);
-  z-index: 5;
+html.amberfin.layout-tv .amb-hero-logo {
+  max-height: 9vw;
 }
 html.amberfin.layout-tv .homePage.amb-with-hero .amb-hero + .amb-top10 {
   margin-top: -6vw;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.amberfin .amb-hero-bg,
+  html.amberfin .amb-top10-item,
+  html.amberfin .nf-card {
+    transition: none !important;
+  }
+}
+
+/* Collapse toolbar spacer on home */
+@media (min-width: 801px) {
+  html.amberfin body:has(.homePage.amb-with-hero:not(.hide) .amb-hero) div:has(+ main.MuiBox-root) {
+    min-height: 0 !important;
+    height: 0 !important;
+  }
+}
+
+/* =========================================================================
+   StreamFlix composition (wave 3). Reference: streamflix-dev/jellyfin-streamflix
+   (GPLv3), adapted without its glass, glow or motion effects.
+   ========================================================================= */
+
+/* ---------- hero: badge row, big text title, progress, pill buttons ----- */
+html.amberfin .amb-hero-body {
+  left: 4%;
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-46%);
+  width: min(46%, 760px);
+  max-width: 760px;
+}
+html.amberfin .amb-hero-badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  min-height: 24px;
+}
+html.amberfin .amb-badge-type {
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+html.amberfin .amb-badge-top {
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: var(--amb-brand, #e50914);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+html.amberfin .amb-badge-rank {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  font-weight: 600;
+}
+html.amberfin .amb-hero-title {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: clamp(32px, 4.6vw, 84px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+html.amberfin .amb-hero-body .amb-meta {
+  margin: 0 0 14px;
+  color: #d8d8d8;
+  font-size: clamp(13px, 1.05vw, 16px);
+  font-weight: 500;
+  gap: 0.6em;
+}
+html.amberfin .amb-hero-body .amb-meta .amb-chip {
+  padding: 1px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 3px;
+  color: #fff;
+  font-size: 0.85em;
+}
+html.amberfin .amb-hero-body .amb-star {
+  color: #f5c518;
+}
+html.amberfin .amb-hero-overview {
+  margin: 0;
+  max-width: 60ch;
+  color: #e2e2e2;
+  font-size: clamp(14px, 1.1vw, 17px);
+  font-weight: 400;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+}
+html.amberfin .amb-hero-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(320px, 60%);
+  margin: 16px 0 0;
+}
+html.amberfin .amb-hero-progress-track {
+  flex: 1 1 auto;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.26);
+  overflow: hidden;
+}
+html.amberfin .amb-hero-progress-fill {
+  height: 100%;
+  background: var(--amb-brand, #e50914);
+}
+html.amberfin .amb-hero-left {
+  flex: 0 0 auto;
+  color: #dcdcdc;
+  font-size: 13px;
+  font-weight: 500;
+}
+html.amberfin .amb-hero-actions {
+  margin: 22px 0 0;
+  gap: 12px;
+}
+html.amberfin .amb-hero-actions .amb-btn {
+  height: 44px;
+  padding: 0 26px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: none;
+}
+html.amberfin .amb-hero-actions .amb-hero-round {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background: rgba(42, 42, 42, 0.62);
+  color: #fff;
+}
+html.amberfin .amb-hero-actions .amb-hero-round:hover {
+  border-color: #fff;
+  background: rgba(42, 42, 42, 0.8);
+}
+html.amberfin .amb-hero-actions .amb-hero-round.is-on {
+  background: #fff;
+  border-color: #fff;
+  color: #141414;
+}
+
+/* ---------- rows: four wide cards, rounded, title inside the artwork ---- */
+html.amberfin .nf-rows {
+  --nf-per: 4.3;
+  --nf-gap: 12px;
+}
+html.amberfin .nf-row {
+  margin-bottom: 2.4vw;
+}
+html.amberfin .nf-row-title {
+  color: #fff;
+  font-size: clamp(18px, 1.9vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+html.amberfin .nf-card,
+html.amberfin .nf-card .nf-card-art,
+html.amberfin .nf-card.nf-skel {
+  border-radius: 12px;
+}
+html.amberfin .nf-card .nf-card-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.72) 100%);
+}
+html.amberfin .nf-card-title {
+  left: 12px;
+  right: 12px;
+  bottom: 30px;
+  z-index: 2;
+  font-size: clamp(13px, 1.05vw, 17px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+}
+html.amberfin .nf-card.nf-has-sub .nf-card-title,
+html.amberfin .nf-card:has(.nf-card-sub) .nf-card-title {
+  bottom: 32px;
+}
+html.amberfin .nf-card-sub {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 13px;
+  font-weight: 500;
+}
+html.amberfin .nf-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 3px;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+}
+html.amberfin .nf-ribbon {
+  left: 10px;
+  top: 10px;
+  bottom: auto;
+  transform: none;
+  padding: 3px 7px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: none;
+}
+html.amberfin.amb-mouse .nf-card:hover {
+  transform: scale(1.045);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- top 10: outlined numeral behind a 2:3 poster ---------------- */
+html.amberfin .amb-top10-track {
+  gap: 2px;
+}
+html.amberfin .amb-top10-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: 5vw;
+}
+html.amberfin .amb-top10-num {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  color: transparent;
+  font-size: 14.6vw;
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  -webkit-text-stroke: 4px #595959;
+  text-stroke: 4px #595959;
+}
+html.amberfin .amb-top10-poster {
+  position: relative;
+  z-index: 2;
+  width: 9vw;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  background: #2f2f2f center / cover no-repeat;
+}
+html.amberfin .amb-top10-rank {
+  position: absolute;
+  left: 5vw;
+  top: 8px;
+  z-index: 3;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--amb-brand, #e50914);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+@media (max-width: 799px) {
+  html.amberfin .nf-rows {
+    --nf-per: 2.4;
+    --nf-gap: 8px;
+  }
+  html.amberfin .amb-hero-body {
+    top: auto;
+    bottom: 12%;
+    transform: none;
+    width: 88%;
+  }
+  html.amberfin .amb-hero-title {
+    font-size: 9vw;
+  }
+  html.amberfin .amb-hero-overview {
+    display: none;
+  }
+}
+
+/* ---------- hero paging: round arrows and a dashed indicator ------------- */
+html.amberfin .amb-hero-nav {
+  position: absolute;
+  right: 4%;
+  bottom: 5.5%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+html.amberfin .amb-hero-arrow {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(20, 20, 20, 0.45);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+html.amberfin .amb-hero-arrow:hover {
+  background: rgba(20, 20, 20, 0.8);
+  border-color: #fff;
+}
+html.amberfin .amb-hero-arrow .material-icons {
+  font-size: 22px;
+}
+html.amberfin .amb-hero-seg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+html.amberfin .amb-hero-seg span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.32);
+}
+html.amberfin .amb-hero-seg span.is-on {
+  background: #fff;
+}
+@media (max-width: 799px) {
+  html.amberfin .amb-hero-nav {
+    display: none;
+  }
 }

@@ -1,4 +1,4 @@
-/* Amberfin: a premium, Plex-inspired skin for jellyfin-web.
+/* Amberfin: a Netflix-style skin for jellyfin-web.
    Every rule is scoped under html.amberfin, so removing that class (or
    disabling the plugin) restores the stock look at once. */
 
@@ -46,7 +46,6 @@ html.amberfin {
   --amb-shadow-lift: 0 3px 10px rgba(0, 0, 0, 0.75);
   --amb-ease: cubic-bezier(0.5, 0, 0.1, 1);
   --amb-gutter: 4%;
-  --amb-sidebar-w: 240px;
   --amb-top: 64px;
 
   /* Feed the stock theme so native widgets follow. */
@@ -176,143 +175,9 @@ html.amberfin .MuiTabs-indicator {
   height: 2px !important;
 }
 
-/* Search pill */
-html.amberfin .amb-search {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 12px;
-  padding: 0 14px;
-  height: 36px;
-  width: 260px;
-  border-radius: 999px;
-  background: var(--amb-surface-2);
-  border: 1px solid transparent;
-  transition: width 0.2s var(--amb-ease), border-color 0.15s, background 0.15s;
-  cursor: text;
-}
-html.amberfin .amb-search:focus-within {
-  width: min(420px, 34vw);
-  border-color: var(--amb-accent);
-  background: #383d42;
-}
-html.amberfin .amb-search .material-icons {
-  font-size: 18px;
-  color: var(--amb-text-2);
-}
-html.amberfin .amb-search input {
-  flex: 1;
-  min-width: 0;
-  background: transparent;
-  border: 0;
-  outline: 0;
-  color: var(--amb-text);
-  font: 500 14px var(--amb-font);
-}
-html.amberfin .amb-search input::placeholder {
-  color: var(--amb-text-3);
-}
-html.amberfin .amb-search input::-webkit-search-cancel-button {
-  filter: invert(0.7);
-}
-html.amberfin.amb-has-search .headerSearchButton,
-html.amberfin.amb-has-search .amb-search-native {
-  display: none !important;
-}
-html.amberfin body.amb-nodock .amb-search {
-  display: none !important;
-}
-html.amberfin.amb-has-search body.amb-nodock .amb-search-native {
-  display: inline-flex !important;
-}
-
 /* =========================================================================
-   3. Sidebar
+   3. Drawers and menus
    ========================================================================= */
-html.amberfin .amb-sidebar {
-  display: none;
-}
-@media (min-width: 1000px) {
-  html.amberfin.amb-dock body:not(.amb-nodock) .amb-sidebar {
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    left: 0;
-    top: var(--amb-top-px, 64px);
-    bottom: 0;
-    width: var(--amb-sidebar-w);
-    padding: 16px 12px 24px;
-    box-sizing: border-box;
-    overflow-y: auto;
-    scrollbar-width: none;
-    background: var(--amb-bg-deep);
-    border-right: 1px solid var(--amb-hairline);
-    z-index: 1000;
-  }
-  html.amberfin.amb-dock body:not(.amb-nodock) #reactRoot {
-    padding-left: var(--amb-sidebar-w);
-    box-sizing: border-box;
-  }
-  html.amberfin.amb-dock body:not(.amb-nodock) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a:not(:first-child),
-  html.amberfin.amb-dock body:not(.amb-nodock) .skinHeader .mainDrawerButton {
-    display: none !important;
-  }
-  html.amberfin.amb-dock body:not(.amb-nodock) .MuiAppBar-root > .MuiToolbar-root + .MuiToolbar-root {
-    padding-left: calc(var(--amb-sidebar-w) + 24px);
-  }
-}
-html.amberfin .amb-nav-title {
-  color: var(--amb-text-3);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin: 22px 0 8px 14px;
-}
-html.amberfin .amb-nav-link {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  height: 40px;
-  padding: 0 14px;
-  margin: 1px 0;
-  border-radius: var(--amb-radius);
-  color: var(--amb-text-2);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: background 0.15s, color 0.15s;
-}
-html.amberfin .amb-nav-link .material-icons {
-  font-size: 21px;
-  flex: none;
-}
-html.amberfin .amb-nav-link:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--amb-text);
-}
-html.amberfin .amb-nav-link.is-active {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--amb-text);
-}
-html.amberfin .amb-nav-link.is-active::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 9px;
-  bottom: 9px;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background: var(--amb-accent);
-}
-html.amberfin .amb-nav-link.is-active .material-icons {
-  color: var(--amb-accent);
-}
-
 /* Phone drawer and dashboard drawer (MUI) */
 html.amberfin .MuiDrawer-paper {
   background: var(--amb-bg-deep) !important;
@@ -771,104 +636,6 @@ html.amberfin .amb-top10-item:focus .amb-top10-poster {
 }
 
 /* =========================================================================
-   8. Hover preview card (desktop)
-   ========================================================================= */
-html.amberfin .amb-preview {
-  position: fixed;
-  z-index: 1500;
-  width: 340px;
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--amb-surface);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06);
-  opacity: 0;
-  transform: scale(0.92);
-  transform-origin: center;
-  transition: opacity 0.18s ease, transform 0.22s var(--amb-ease);
-  pointer-events: none;
-  color: var(--amb-text);
-}
-html.amberfin .amb-preview.is-open {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
-html.amberfin .amb-preview-media {
-  position: relative;
-  display: block;
-  aspect-ratio: 16 / 9;
-  background: var(--amb-surface-2) center / cover no-repeat;
-}
-html.amberfin .amb-preview-media::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, var(--amb-surface) 0%, transparent 55%);
-}
-html.amberfin .amb-preview-logo {
-  position: absolute;
-  left: 16px;
-  bottom: 12px;
-  max-width: 60%;
-  max-height: 56px;
-  object-fit: contain;
-  object-position: left bottom;
-  z-index: 1;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
-}
-html.amberfin .amb-preview-body {
-  padding: 12px 16px 16px;
-}
-html.amberfin .amb-preview-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-html.amberfin .amb-preview-actions .amb-btn {
-  height: 36px;
-  padding: 0 14px 0 10px;
-  font-size: 14px;
-}
-html.amberfin .amb-preview-actions .amb-btn .material-icons {
-  font-size: 22px;
-}
-html.amberfin .amb-preview-actions .amb-icon-btn {
-  width: 36px;
-  height: 36px;
-}
-html.amberfin .amb-preview-actions .amb-icon-btn .material-icons {
-  font-size: 20px;
-}
-html.amberfin .amb-preview-actions .amb-icon-btn:last-child {
-  margin-left: auto;
-}
-html.amberfin .amb-preview-title {
-  font-size: 16px;
-  font-weight: 700;
-  margin: 0 0 6px;
-}
-html.amberfin .amb-preview .amb-meta {
-  font-size: 13px;
-  margin-bottom: 8px;
-}
-html.amberfin .amb-preview-overview {
-  color: var(--amb-text-2);
-  font-size: 13px;
-  line-height: 1.45;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  margin: 0;
-}
-html.amberfin .amb-preview-genres {
-  color: var(--amb-text-2);
-  font-size: 12px;
-  margin-top: 8px;
-}
-
-/* =========================================================================
    9. Buttons, chips, meta line
    ========================================================================= */
 html.amberfin .amb-btn {
@@ -933,8 +700,7 @@ html.amberfin .amb-icon-btn .material-icons {
   font-size: 22px;
 }
 html.amberfin .amb-btn:focus-visible,
-html.amberfin .amb-icon-btn:focus-visible,
-html.amberfin .amb-nav-link:focus-visible {
+html.amberfin .amb-icon-btn:focus-visible {
   outline: 2px solid var(--amb-accent);
   outline-offset: 2px;
 }
@@ -1098,17 +864,6 @@ html.amberfin .amb-hero-body {
   width: min(560px, 44%);
   z-index: 2;
 }
-html.amberfin .amb-hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-  color: var(--amb-accent);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
 html.amberfin .amb-hero-logo {
   display: block;
   max-width: min(420px, 100%);
@@ -1154,45 +909,6 @@ html.amberfin .amb-hero-side {
   align-items: center;
   gap: 14px;
   z-index: 2;
-}
-html.amberfin .amb-hero-dots {
-  display: flex;
-  gap: 6px;
-}
-html.amberfin .amb-hero-dots button {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  border: 0;
-  border-radius: 4px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.32);
-  cursor: pointer;
-  transition: width 0.3s var(--amb-ease), background 0.3s;
-}
-html.amberfin .amb-hero-dots button.is-active {
-  width: 30px;
-  background: rgba(255, 255, 255, 0.28);
-}
-html.amberfin .amb-hero-dots button.is-active::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--amb-accent);
-  transform-origin: left;
-  animation: amb-dot var(--amb-hero-interval, 9s) linear forwards;
-}
-html.amberfin .amb-hero.is-paused .amb-hero-dots button.is-active::after {
-  animation-play-state: paused;
-}
-@keyframes amb-dot {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
 }
 html.amberfin .amb-hero-mute {
   width: 40px;
@@ -1565,7 +1281,7 @@ html.amberfin .mdl-slider::-moz-range-thumb {
    14. Search page
    ========================================================================= */
 @media (min-width: 801px) {
-  html.amberfin.amb-has-search:not(.layout-tv) body:not(.amb-nodock) .searchPage .searchFields {
+  html.amberfin.nf-chrome:has(.MuiAppBar-root .amb-search) .searchPage .searchFields {
     display: none !important;
   }
 }
@@ -1812,69 +1528,6 @@ html.amberfin .amb-login-card .visualLoginForm .cardText {
    16. Phones
    ========================================================================= */
 @media (max-width: 800px) {
-  html.amberfin .amb-search {
-    display: none;
-  }
-  html.amberfin.amb-has-search .headerSearchButton,
-  html.amberfin.amb-has-search .amb-search-native {
-    display: inline-flex !important;
-  }
-  html.amberfin .amb-hero {
-    height: 72vh;
-    min-height: 460px;
-  }
-  html.amberfin .amb-hero-shade {
-    background:
-      linear-gradient(0deg, var(--amb-bg) 0%, rgba(var(--amb-bg-rgb) / 0.75) 34%, transparent 70%),
-      linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, transparent 22%);
-  }
-  html.amberfin .amb-hero-body {
-    left: 16px;
-    right: 16px;
-    width: auto;
-    bottom: 80px;
-    text-align: center;
-  }
-  html.amberfin .amb-hero-logo {
-    margin: 0 auto 14px;
-    max-height: 96px;
-    object-position: center bottom;
-  }
-  html.amberfin .amb-hero .amb-meta,
-  html.amberfin .amb-hero-actions {
-    justify-content: center;
-  }
-  html.amberfin .amb-hero-overview {
-    display: none;
-  }
-  html.amberfin .amb-hero-side {
-    left: 0;
-    right: 0;
-    bottom: 52px;
-    justify-content: center;
-  }
-  html.amberfin .amb-hero-kicker {
-    justify-content: center;
-    width: 100%;
-  }
-  html.amberfin .amb-hero + .homeSectionsContainer,
-  html.amberfin .amb-hero + .amb-top10 {
-    margin-top: -24px;
-  }
-  html.amberfin .amb-top10-item {
-    width: 172px;
-    height: 160px;
-  }
-  html.amberfin .amb-top10-num {
-    font-size: 150px;
-    -webkit-text-stroke-width: 3px;
-    letter-spacing: -10px;
-    bottom: -12px;
-  }
-  html.amberfin .amb-top10-poster {
-    width: 106px;
-    height: 160px;
-  }
   /* Details page: the stock layout overflows on phones */
   html.amberfin .itemDetailPage {
     --amb-detail-h: 42vh;
@@ -1944,10 +1597,6 @@ html.amberfin .amb-login-card .visualLoginForm .cardText {
 html.amberfin.layout-tv {
   --amb-gutter: 4%;
 }
-html.amberfin.layout-tv .skinHeader {
-  background: linear-gradient(rgba(23, 25, 28, 0.96), rgba(23, 25, 28, 0.6)) !important;
-  border-bottom: 0;
-}
 html.amberfin.layout-tv .amb-hero {
   height: 84vh;
 }
@@ -1984,9 +1633,6 @@ html.amberfin.layout-tv .emby-tab-button:focus {
 html.amberfin.layout-tv .amb-login-card {
   width: min(520px, 90vw);
   font-size: 1.1em;
-}
-html.amberfin.layout-tv .amb-preview {
-  display: none !important;
 }
 
 /* =========================================================================
@@ -2167,15 +1813,4 @@ html.amberfin body.amb-no-profiles #loginPage .visualLoginForm,
 html.amberfin body.amb-no-profiles #loginPage .btnManual,
 html.amberfin body.amb-no-profiles #loginPage .btnCancel {
   display: none !important;
-}
-
-/* Phones: no spotlight unless the admin enables it (HeroOnPhone). */
-@media (max-width: 800px) {
-  html.amberfin:not(.amb-hero-phone) .amb-hero {
-    display: none !important;
-  }
-  html.amberfin:not(.amb-hero-phone) .amb-hero + .homeSectionsContainer,
-  html.amberfin:not(.amb-hero-phone) .amb-hero + .amb-top10 {
-    margin-top: 0;
-  }
 }

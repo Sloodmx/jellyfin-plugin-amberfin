@@ -33,9 +33,16 @@ public class PluginConfiguration : BasePluginConfiguration
     public string AccentColor { get; set; } = "#e50914";
 
     /// <summary>
-    /// Gets or sets a value indicating whether the side menu stays docked on wide screens.
+    /// Gets or sets the name shown in the top-left corner and on the sign-in page.
+    /// Empty uses the server name.
     /// </summary>
-    public bool DockSidebar { get; set; }
+    public string BrandName { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets an absolute http(s) or server-relative image address used as the logo
+    /// instead of the brand name. Empty shows the brand name as text.
+    /// </summary>
+    public string BrandLogoUrl { get; set; } = string.Empty;
 
     /// <summary>
     /// Gets or sets a value indicating whether a search box is shown in the header.
@@ -67,11 +74,10 @@ public class PluginConfiguration : BasePluginConfiguration
     /// </summary>
     public HeroSource HeroSource { get; set; } = HeroSource.Latest;
 
-
     /// <summary>
     /// Gets or sets a value indicating whether the spotlight is also shown on phones.
     /// </summary>
-    public bool HeroOnPhone { get; set; }
+    public bool HeroOnPhone { get; set; } = true;
 
     /// <summary>
     /// Gets or sets a value indicating whether the spotlight plays muted YouTube trailers (desktop only).
@@ -161,8 +167,7 @@ public class PluginConfiguration : BasePluginConfiguration
     /// <summary>
     /// Gets or sets how many days an item keeps its "New" badge. 0 disables the badge.
     /// </summary>
-    public int NewBadgeDays { get; set; } = 14;
-
+    public int NewBadgeDays { get; set; } = 7;
 
     /// <summary>
     /// Gets or sets a value indicating whether a "My List" button is shown in the spotlight and previews.
@@ -196,10 +201,4 @@ public class PluginConfiguration : BasePluginConfiguration
     /// Gets or sets a value indicating whether the large library tiles row on the home page is hidden.
     /// </summary>
     public bool HideMyMediaRow { get; set; } = true;
-
-    /// <summary>
-    /// Gets or sets a value indicating whether the sign-in page shows backdrops from the libraries.
-    /// Off by default: it reveals some titles of the libraries to visitors who are not signed in.
-    /// </summary>
-    public bool LoginBackdrops { get; set; }
 }

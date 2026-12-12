@@ -1,83 +1,142 @@
-/* Amberfin module: nf-preview (Netflix hover mini card) */
+/* Amberfin module: nf-preview — StreamFlix hover preview
+   Adapted from StreamFlix (GPLv3). 12px rounded card, 16:9 image,
+   play pill button, three round buttons, meta row, genres. */
 html.amberfin .amb-preview {
   display: none !important;
 }
 html.amberfin .amb-nfp {
   position: fixed;
   z-index: 1200;
-  left: 0;
-  top: 0;
-  background: #181818;
-  border-radius: 6px;
-  box-shadow: rgba(0, 0, 0, 0.75) 0 3px 10px;
+  left: 0; top: 0;
+  border-radius: 12px;
   overflow: hidden;
+  background: #1b1b20;
   color: #fff;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.9), 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.14);
   opacity: 0;
   pointer-events: none;
-  transform: scale(var(--nfp-from, 0.66));
-  transition: transform 0.25s cubic-bezier(0.2, 0, 0.2, 1), opacity 0.15s linear;
+  transform: scale(var(--nfp-from, 0.7));
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s ease, visibility 0s linear 0.32s;
   font-family: inherit;
 }
 html.amberfin .amb-nfp.is-open {
   opacity: 1;
   transform: none;
   pointer-events: auto;
+  visibility: visible;
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s ease, visibility 0s;
 }
+
+/* ---- Media (16:9 image with scrim) ---- */
 html.amberfin .amb-nfp-media {
   position: relative;
   display: block;
   aspect-ratio: 16 / 9;
-  background: #232323 center / cover no-repeat;
-  border-radius: 6px 6px 0 0;
+  background: #1c1c1c center / cover no-repeat;
+  cursor: pointer;
+  overflow: hidden;
 }
 html.amberfin .amb-nfp-media::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(24, 24, 24, 0.55) 0%, transparent 40%);
+  background: linear-gradient(180deg, rgba(27, 27, 32, 0) 42%, rgba(27, 27, 32, 0.58) 74%, #1b1b20 100%);
 }
 html.amberfin .amb-nfp-logo {
   position: absolute;
   z-index: 1;
-  left: 14px;
-  bottom: 10px;
-  max-width: 55%;
-  max-height: 38%;
+  left: 16px;
+  bottom: 12px;
+  max-width: 58%;
+  max-height: 44%;
   object-fit: contain;
   object-position: left bottom;
 }
 html.amberfin .amb-nfp-name {
   position: absolute;
   z-index: 1;
-  left: 14px;
-  right: 14px;
-  bottom: 10px;
-  font-size: 18px;
-  font-weight: 700;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   line-height: 1.15;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
 }
+
+/* ---- Body ---- */
 html.amberfin .amb-nfp-body {
-  padding: 14px 16px 18px;
+  padding: 14px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
 }
+html.amberfin .amb-nfp-body > * {
+  animation: nfpRise 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s both;
+}
+@keyframes nfpRise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.amberfin .amb-nfp-body > * { animation: none; }
+}
+
+/* ---- Action buttons ---- */
 html.amberfin .amb-nfp-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: 6px;
+  min-width: 0;
 }
-html.amberfin .amb-nfp-spacer {
-  flex: 1;
+html.amberfin .amb-nfp-spacer { flex: 1; }
+
+/* Play pill button (white, icon + "Lecture" text) */
+html.amberfin .amb-nfp-btn.amb-nfp-play {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: #fff;
+  color: #0a0a0a;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+html.amberfin .amb-nfp-btn.amb-nfp-play .material-icons {
+  flex: 0 0 15px;
+  font-size: 15px;
+  color: #0a0a0a;
+}
+html.amberfin .amb-nfp-btn.amb-nfp-play:hover,
+html.amberfin .amb-nfp-btn.amb-nfp-play:focus-visible {
+  background: rgba(255, 255, 255, 0.86);
+  transform: scale(1.03);
+  outline: none;
+}
+
+/* Round buttons */
 html.amberfin .amb-nfp-btn {
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   margin: 0;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.5);
-  background: rgba(42, 42, 42, 0.6);
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.06);
   color: #fff;
   display: inline-flex;
   align-items: center;
@@ -85,43 +144,40 @@ html.amberfin .amb-nfp-btn {
   cursor: pointer;
   text-decoration: none;
   box-sizing: border-box;
-  transition: border-color 0.15s;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html.amberfin .amb-nfp-btn .material-icons {
+  font-size: 16px;
 }
 html.amberfin .amb-nfp-btn:hover,
 html.amberfin .amb-nfp-btn:focus-visible {
   border-color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  transform: scale(1.06);
   outline: none;
 }
-html.amberfin .amb-nfp-btn .material-icons {
-  font-size: 22px;
+html.amberfin .amb-nfp-btn.amb-nfp-more {
+  margin-left: auto;
 }
-html.amberfin .amb-nfp-btn.amb-nfp-play {
-  background: #fff;
-  border-color: #fff;
-  color: #000;
-}
-html.amberfin .amb-nfp-btn.amb-nfp-play:hover {
-  background: rgba(255, 255, 255, 0.75);
-}
-html.amberfin .amb-nfp-btn.amb-nfp-play .material-icons {
-  font-size: 28px;
-}
+
+/* ---- Title (episodes) ---- */
 html.amberfin .amb-nfp-title {
-  font-size: 14px;
-  font-weight: 700;
-  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ---- Meta row ---- */
 html.amberfin .amb-nfp-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 8px;
-  font-size: 14px;
-  color: #bcbcbc;
-  margin-bottom: 10px;
+  gap: 8px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.7);
 }
 html.amberfin .amb-nfp-box {
   border: 1px solid rgba(255, 255, 255, 0.4);
@@ -130,6 +186,7 @@ html.amberfin .amb-nfp-box {
   font-size: 12px;
   line-height: 18px;
 }
+html.amberfin .amb-nfp-year { color: #bcbcbc; }
 html.amberfin .amb-nfp-hd {
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 3px;
@@ -139,41 +196,53 @@ html.amberfin .amb-nfp-hd {
   font-weight: 700;
   line-height: 15px;
 }
+
+/* ---- Progress bar ---- */
 html.amberfin .amb-nfp-progress {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 10px;
-  font-size: 13px;
+  font-size: 11.5px;
   color: #bcbcbc;
 }
 html.amberfin .amb-nfp-bar {
   flex: 1;
-  height: 2px;
-  background: #4d4d4d;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 3px;
+  overflow: hidden;
 }
 html.amberfin .amb-nfp-bar span {
   display: block;
   height: 100%;
+  border-radius: 3px;
   background: #e50914;
 }
+
+/* ---- Genres ---- */
 html.amberfin .amb-nfp-genres {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 6px;
-  font-size: 14px;
-  color: #fff;
+  gap: 0 7px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.86);
 }
 html.amberfin .amb-nfp-sep {
-  color: #646464;
-  font-size: 10px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  display: inline-block;
 }
+
+/* ---- Reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
   html.amberfin .amb-nfp {
     transition: opacity 0.1s linear;
     transform: none;
   }
+  html.amberfin .amb-nfp-body > * { animation: none; }
 }
 html.amberfin.layout-tv .amb-nfp {
   display: none !important;
