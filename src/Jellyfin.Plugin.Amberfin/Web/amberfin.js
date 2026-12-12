@@ -878,15 +878,45 @@
     f.src = 'https://www.youtube-nocookie.com/embed/' + slide._yt
       + '?autoplay=1&mute=' + (muted ? 1 : 0) + '&controls=0&playsinline=1&loop=1&playlist=' + slide._yt
       + '&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+    // Only reveal the video once YouTube reports it is really playing:
+    // an error page, an age gate or a "confirm you're not a bot" screen
+    // must never replace the artwork.
     f.addEventListener('load', function () {
-      setTimeout(function () {
-        if (f.isConnected) {
-          slide.classList.add('is-trailer');
-        }
-      }, 1200);
+      if (f.contentWindow) {
+        f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'amberfin' }), '*');
+      }
     });
+    function onMessage(e) {
+      if (e.source !== f.contentWindow || !/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) {
+        return;
+      }
+      var data;
+      try {
+        data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+      } catch (err) {
+        return;
+      }
+      var info = data && data.info;
+      var playing = (info && (info.playerState === 1 || info.currentTime > 0.3)) || (data && data.event === 'onStateChange' && data.info === 1);
+      if (playing && f.isConnected) {
+        slide.classList.add('is-trailer');
+        hero.node.classList.add('has-trailer');
+        window.removeEventListener('message', onMessage);
+      }
+    }
+    window.addEventListener('message', onMessage);
+    setTimeout(function () {
+      // No playback after 8 s: drop the frame, keep the artwork.
+      if (!slide.classList.contains('is-trailer')) {
+        window.removeEventListener('message', onMessage);
+        f.remove();
+        if (slide.classList.contains('is-active')) {
+          hero.node.classList.remove('has-trailer');
+          restartHero();
+        }
+      }
+    }, 8000);
     slide.insertBefore(f, slide.querySelector('.amb-hero-shade'));
-    hero.node.classList.add('has-trailer');
     // Let the trailer play: hold the carousel for 40 s, then move on.
     stopHero();
     hero.trailerTimer = setTimeout(function () {
