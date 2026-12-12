@@ -8,6 +8,14 @@
     "category": "General",
     "versions": [
       {
+        "version": "1.1.0.0",
+        "changelog": "See https://github.com/Sloodmx/jellyfin-plugin-amberfin/releases/tag/v1.1.0.0",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/Sloodmx/jellyfin-plugin-amberfin/releases/download/v1.1.0.0/amberfin_1.1.0.0.zip",
+        "checksum": "6877bdceb4c4991f7f1a86faeba97e7f",
+        "timestamp": "2026-12-12T22:30:55Z"
+      },
+      {
         "version": "1.0.0.0",
         "changelog": "See https://github.com/Sloodmx/jellyfin-plugin-amberfin/releases/tag/v1.0.0.0",
         "targetAbi": "12.4.0.0",
