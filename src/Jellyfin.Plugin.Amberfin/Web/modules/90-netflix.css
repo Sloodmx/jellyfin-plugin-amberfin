@@ -1720,3 +1720,116 @@ html.amberfin.layout-tv.nf-home .homePage .amb-top10 {
 html.amberfin.layout-tv .homePage .amb-hero {
   margin-bottom: 0 !important;
 }
+
+/* =========================================================================
+   De-template pass: remove generic UI-kit touches.
+   ========================================================================= */
+html.amberfin .amb-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Title art in the billboard, sized like the services do. */
+html.amberfin .amb-hero-slide .amb-hero-logo {
+  display: block;
+  width: auto;
+  max-width: min(34vw, 520px);
+  max-height: min(11vw, 170px);
+  margin: 0 0 18px;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45));
+}
+
+/* Type label: quiet spaced text, not a chip. */
+html.amberfin .amb-badge-type {
+  padding: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+html.amberfin .amb-badge-rank {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Navigation: plain links, no segmented-control box, no pill. */
+html.amberfin .nf-nav {
+  gap: 20px;
+  padding: 0;
+  margin-left: 28px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+html.amberfin .nf-nav-link,
+html.amberfin .nf-nav-link:hover,
+html.amberfin .nf-nav-link.is-active {
+  padding: 4px 0;
+  border-radius: 0;
+  background: none !important;
+}
+html.amberfin .nf-nav-link {
+  color: #e5e5e5;
+  font-weight: 400;
+}
+html.amberfin .nf-nav-link:hover {
+  color: #b3b3b3;
+}
+html.amberfin .nf-nav-link.is-active {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Secondary button: flat translucent grey, no outline. */
+html.amberfin .amb-hero-actions .amb-btn-ghost {
+  border: 0 !important;
+  background: rgba(109, 109, 110, 0.7) !important;
+}
+html.amberfin .amb-hero-actions .amb-btn-ghost:hover {
+  background: rgba(109, 109, 110, 0.4) !important;
+}
+
+/* Billboard rotates on its own: no carousel arrows. */
+html.amberfin .amb-hero-nav {
+  display: none !important;
+}
+
+/* Top 10: the outlined numeral is the rank; no extra badge. */
+html.amberfin .amb-top10-rank {
+  display: none !important;
+}
+
+/* Profile button: avatar plus caret, no framed pill. */
+html.amberfin .nf-profile-btn,
+html.amberfin .nf-profile-btn:hover,
+html.amberfin .nf-profile-btn[aria-expanded='true'] {
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html.amberfin .nf-profile-btn .nf-avatar {
+  border-radius: 4px;
+}
+html.amberfin .nf-profile-btn .material-icons {
+  transition: transform 0.2s ease;
+}
+html.amberfin .nf-profile-btn[aria-expanded='true'] .material-icons {
+  transform: rotate(180deg);
+}
+
+/* Row titles: lighter, like the services (not poster headlines). */
+html.amberfin .nf-row-title,
+html.amberfin .amb-top10-title {
+  font-size: clamp(17px, 1.45vw, 22px) !important;
+  font-weight: 700 !important;
+  color: #e5e5e5 !important;
+  letter-spacing: 0 !important;
+}

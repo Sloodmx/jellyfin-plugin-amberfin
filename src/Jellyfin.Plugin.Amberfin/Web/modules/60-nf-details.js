@@ -10,7 +10,7 @@
     en: { nfdCast: 'Cast:', nfdGenres: 'Genres:', nfdDirector: 'Director:',
           nfdWriter: 'Writers:', nfdStudio: 'Studio:', nfdMore: 'More Like This',
           nfdMoreCast: 'more', nfdAudio: 'Audio', nfdSubtitles: 'Subtitles',
-          nfdRestantes: '{0} left', nfdTop10: 'TOP 10', nfdRank: '#{0} Today',
+          nfdRestantes: '{0} left', nfdTop10: 'TOP 10', nfdRank: 'No. {0}',
           nfdResume: 'Resume', nfdPlay: 'Play', nfdPlusInfos: 'More Info',
           nfdFilms: '{0} films', nfdFilm1: '1 film', nfdWatched: '{0} of {1} watched', nfdTimeline: 'In order of release' },
     fr: { nfdCast: 'Distribution :', nfdGenres: 'Genres :',
@@ -18,7 +18,7 @@
           nfdStudio: 'Studio :', nfdMore: 'Titres similaires',
           nfdMoreCast: 'plus', nfdAudio: 'Audio', nfdSubtitles: 'Sous-titres',
           nfdRestantes: '{0} restantes', nfdTop10: 'TOP 10',
-          nfdRank: 'N\u00b0{0} aujourd\u2019hui', nfdResume: 'Reprendre',
+          nfdRank: 'N\u00b0{0}', nfdResume: 'Reprendre',
           nfdPlay: 'Lecture', nfdPlusInfos: 'Plus d\u2019infos',
           nfdFilms: '{0} films', nfdFilm1: '1 film', nfdWatched: '{0} sur {1} vus', nfdTimeline: 'Dans l\u2019ordre de sortie' },
     de: { nfdCast: 'Besetzung:', nfdGenres: 'Genres:',
@@ -26,7 +26,7 @@
           nfdMore: '\u00c4hnliche Titel', nfdMoreCast: 'mehr',
           nfdAudio: 'Audio', nfdSubtitles: 'Untertitel',
           nfdRestantes: '{0} verbleiben', nfdTop10: 'TOP 10',
-          nfdRank: 'Nr. {0} heute', nfdResume: 'Fortsetzen',
+          nfdRank: 'Nr. {0}', nfdResume: 'Fortsetzen',
           nfdPlay: 'Wiedergabe', nfdPlusInfos: 'Mehr Infos',
           nfdFilms: '{0} Filme', nfdFilm1: '1 Film', nfdWatched: '{0} von {1} gesehen', nfdTimeline: 'In Reihenfolge der Ver\u00f6ffentlichung' },
     es: { nfdCast: 'Reparto:', nfdGenres: 'G\u00e9neros:',
@@ -34,7 +34,7 @@
           nfdMore: 'Titulos similares', nfdMoreCast: 'mas',
           nfdAudio: 'Audio', nfdSubtitles: 'Subtitulos',
           nfdRestantes: 'quedan {0}', nfdTop10: 'TOP 10',
-          nfdRank: 'N.\u00b0{0} hoy', nfdResume: 'Reanudar',
+          nfdRank: 'N.\u00b0{0}', nfdResume: 'Reanudar',
           nfdPlay: 'Reproducir', nfdPlusInfos: 'M\u00e1s info',
           nfdFilms: '{0} pel\u00edculas', nfdFilm1: '1 pel\u00edcula', nfdWatched: '{0} de {1} vistas', nfdTimeline: 'Por orden de estreno' }
   });
@@ -57,7 +57,7 @@
     var out = [];
 
     /* match percentage */
-    if (item.CriticRating) { out.push({ kind: 'pct', label: item.CriticRating + '%' }); }
+
     /* resolution */
     if (video) {
       var w = video.Width || 0;
@@ -69,10 +69,15 @@
       out.push({ kind: 'hdr', label: video.VideoRangeType || 'HDR' });
     }
     /* audio codec */
+    /* Only audio worth advertising: Atmos, DTS:X / DTS-HD, TrueHD, 5.1 / 7.1. */
     audio.forEach(function (a) {
-      var codec = (a.Codec || '').toUpperCase();
-      if (codec && !/^AAC|MP3|VORBIS|FLAC|OPUS|PCM/i.test(codec)) { out.push({ kind: 'audio', label: codec }); }
-      else if (codec === 'AAC') { out.push({ kind: 'audio', label: codec }); }
+      var t = ((a.DisplayTitle || '') + ' ' + (a.Profile || '') + ' ' + (a.Codec || '')).toLowerCase();
+      if (/atmos/.test(t)) { out.push({ kind: 'audio', label: 'Dolby Atmos' }); }
+      else if (/dts[:-]?x/.test(t)) { out.push({ kind: 'audio', label: 'DTS:X' }); }
+      else if (/truehd/.test(t)) { out.push({ kind: 'audio', label: 'TrueHD' }); }
+      else if (/dts-hd|dts hd/.test(t)) { out.push({ kind: 'audio', label: 'DTS-HD' }); }
+      if (a.Channels >= 8) { out.push({ kind: 'audio', label: '7.1' }); }
+      else if (a.Channels >= 6) { out.push({ kind: 'audio', label: '5.1' }); }
     });
     /* closed captions */
     if (subs.length) { out.push({ kind: 'cc', label: 'CC' }); }

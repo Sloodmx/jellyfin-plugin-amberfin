@@ -1142,7 +1142,7 @@
     var rank = ids.indexOf(item.Id);
     if (rank >= 0) {
       node.appendChild(el('span', 'amb-badge-top', 'TOP 10'));
-      node.appendChild(el('span', 'amb-badge-rank', '#' + (rank + 1) + ' ' + t('today')));
+      node.appendChild(el('span', 'amb-badge-rank', 'N\u00b0' + (rank + 1)));
     }
   }
 
@@ -1175,7 +1175,23 @@
       badges.setAttribute('data-id', item.Id);
       body.appendChild(badges);
       paintHeroBadges(badges, item);
-      body.appendChild(el('h2', 'amb-hero-title', item.Name));
+      var titleNode = el('h2', 'amb-hero-title', item.Name);
+      var logoUrl = logoOf(item, 800);
+      if (logoUrl) {
+        // Real title art first, like every streaming service; the text title
+        // stays for screen readers and comes back if the image fails.
+        var logoImg = el('img', 'amb-hero-logo');
+        logoImg.alt = '';
+        logoImg.decoding = 'async';
+        logoImg.src = logoUrl;
+        titleNode.classList.add('amb-sr');
+        logoImg.addEventListener('error', function () {
+          logoImg.remove();
+          titleNode.classList.remove('amb-sr');
+        });
+        body.appendChild(logoImg);
+      }
+      body.appendChild(titleNode);
       body.appendChild(metaLine(item, { genres: true }));
       if (item.Genres && item.Genres.length) {
         // Phones: "Drama \u2022 Thriller" under the poster, like the app.
@@ -1507,7 +1523,6 @@
           poster.style.backgroundImage = 'url("' + url + '")';
         }
         a.appendChild(poster);
-        a.appendChild(el('span', 'amb-top10-rank', '#' + (i + 1)));
         track.appendChild(a);
       });
       row.appendChild(track);

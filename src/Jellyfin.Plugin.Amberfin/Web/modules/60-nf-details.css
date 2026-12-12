@@ -874,3 +874,15 @@ html.amberfin .amb-nf-coll-ov {
     display: none;
   }
 }
+
+/* Type label: quiet spaced text, the red TOP 10 stays the only chip. */
+html.amberfin .amb-nf-type-badge {
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase;
+}
