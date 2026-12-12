@@ -27,6 +27,8 @@
     <EmbeddedResource Include="Web\amberfin.css" />
     <EmbeddedResource Include="Web\amberfin.js" />
     <EmbeddedResource Include="Web\fonts\InterVariable.woff2" />
+    <EmbeddedResource Include="Web\modules\*.js" />
+    <EmbeddedResource Include="Web\modules\*.css" />
   </ItemGroup>
 
 </Project>

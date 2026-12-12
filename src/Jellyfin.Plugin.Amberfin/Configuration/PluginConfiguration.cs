@@ -83,6 +83,109 @@ public class PluginConfiguration : BasePluginConfiguration
     public bool UnwatchedDots { get; set; } = true;
 
     /// <summary>
+    /// Gets or sets a value indicating whether the video player controls are restyled.
+    /// </summary>
+    public bool PlayerSkin { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether pausing shows a title screen after a delay.
+    /// </summary>
+    public bool PauseScreen { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets the pause screen delay, in seconds.
+    /// </summary>
+    public int PauseScreenDelay { get; set; } = 5;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether season pages show the redesigned episode list.
+    /// </summary>
+    public bool EpisodeList { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether thumbnails of unwatched episodes are blurred.
+    /// </summary>
+    public bool SpoilerBlur { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether summaries of unwatched episodes are blurred too.
+    /// </summary>
+    public bool SpoilerBlurText { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the home page shows "Because you watched" rows.
+    /// </summary>
+    public bool RowBecauseYouWatched { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the home page shows a "New episodes" row.
+    /// </summary>
+    public bool RowNewEpisodes { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the home page shows genre rows.
+    /// </summary>
+    public bool RowGenres { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets how many genre rows the home page shows.
+    /// </summary>
+    public int GenreRowCount { get; set; } = 3;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the home page shows a "My List" row (favorites).
+    /// </summary>
+    public bool RowMyList { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets the tag that marks hand-picked items for the "Featured" row. Empty disables the row.
+    /// </summary>
+    public string FeaturedTag { get; set; } = "amberfin-featured";
+
+    /// <summary>
+    /// Gets or sets the title of the hand-picked row. Empty uses "Staff picks".
+    /// </summary>
+    public string FeaturedTitle { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets how many days an item keeps its "New" badge. 0 disables the badge.
+    /// </summary>
+    public int NewBadgeDays { get; set; } = 14;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether typing in the header search shows results instantly.
+    /// </summary>
+    public bool InstantSearch { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether a "My List" button is shown in the spotlight and previews.
+    /// </summary>
+    public bool MyListButton { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets the poster size: Small, Medium or Large.
+    /// </summary>
+    public string CardSize { get; set; } = "Medium";
+
+    /// <summary>
+    /// Gets or sets the sign-in page background: Jellyfin (stock, follows Dashboard branding),
+    /// PosterWall or Plain.
+    /// </summary>
+    public string LoginBackground { get; set; } = "Jellyfin";
+
+    /// <summary>
+    /// Gets or sets an external page for "Forgot password" (for example an LDAP self-service
+    /// portal). Empty keeps Jellyfin's own reset flow.
+    /// </summary>
+    public string ForgotPasswordUrl { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the sign-in page may show account tiles
+    /// ("Who's watching?") for users not hidden from the login screen.
+    /// </summary>
+    public bool ShowProfilePicker { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the large library tiles row on the home page is hidden.
     /// </summary>
     public bool HideMyMediaRow { get; set; } = true;

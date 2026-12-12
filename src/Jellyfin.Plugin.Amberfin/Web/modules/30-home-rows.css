@@ -1,0 +1,130 @@
+/* Amberfin module: home-rows */
+html.amberfin .amb-rows {
+  display: block;
+  padding-bottom: 24px;
+}
+html.amberfin .amb-row {
+  margin: 0 0 28px;
+}
+html.amberfin .amb-row-title {
+  color: var(--amb-text);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  margin: 0 0 6px;
+  padding: 0 var(--amb-gutter);
+  min-height: 1.3em;
+}
+html.amberfin .amb-row-title.amb-skeleton {
+  width: 240px;
+  margin-left: var(--amb-gutter);
+  padding: 0;
+  border-radius: 4px;
+}
+html.amberfin .amb-row-track {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 8px calc(var(--amb-gutter) - 6px) 10px;
+}
+html.amberfin .amb-row-track::-webkit-scrollbar {
+  display: none;
+}
+html.amberfin .amb-row-card.card,
+html.amberfin .amb-row-skel {
+  flex: none;
+  width: 152px;
+  padding: 0;
+  margin: 0;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+}
+html.amberfin .amb-row-card .cardScalable {
+  position: relative;
+  aspect-ratio: 2 / 3;
+}
+html.amberfin .amb-row-img {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  text-align: center;
+  color: var(--amb-text-3);
+  font-size: 13px;
+  background: var(--amb-surface-2) center / cover no-repeat;
+}
+html.amberfin .amb-row-name,
+html.amberfin .amb-row-sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 2px;
+}
+html.amberfin .amb-row-name {
+  margin-top: 8px;
+  color: var(--amb-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+html.amberfin .amb-row-sub {
+  color: var(--amb-text-3);
+  font-size: 13px;
+}
+html.amberfin .amb-row-card:focus-visible .cardScalable,
+html.amberfin.layout-tv .amb-row-card:focus .cardScalable {
+  outline: 3px solid var(--amb-accent);
+  outline-offset: 0;
+}
+html.amberfin .amb-row-skel {
+  margin: 6px;
+  width: 152px;
+}
+html.amberfin .amb-row-skel-img {
+  aspect-ratio: 2 / 3;
+  border-radius: var(--amb-radius-card);
+}
+html.amberfin .amb-row-skel-line {
+  height: 12px;
+  width: 70%;
+  margin-top: 10px;
+  border-radius: 3px;
+}
+html.amberfin.layout-tv .amb-row-card.card,
+html.amberfin.layout-tv .amb-row-skel {
+  width: 168px;
+}
+html.amberfin.amb-newbadges .amb-hr-badge {
+  left: 6px;
+  top: 6px;
+  z-index: 3;
+}
+@media (max-width: 800px) {
+  html.amberfin .amb-row-card.card,
+  html.amberfin .amb-row-skel {
+    width: 112px;
+  }
+  html.amberfin .amb-row-title {
+    font-size: 18px;
+  }
+  html.amberfin .amb-row-name {
+    font-size: 13px;
+  }
+  html.amberfin .amb-row-sub {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.amberfin .amb-row-track {
+    scroll-behavior: auto;
+  }
+}
+html.amberfin:not(.amb-newbadges) .amb-hr-badge {
+  display: none;
+}

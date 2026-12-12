@@ -90,6 +90,10 @@
     root.style.setProperty('--amb-hero-interval', Math.max(4, cfg.HeroIntervalSeconds | 0 || 9) + 's');
     root.classList.toggle('amb-dock', !!cfg.DockSidebar);
     root.classList.toggle('amb-hide-mymedia', !!cfg.HideMyMediaRow);
+    root.classList.remove('amb-size-small', 'amb-size-large');
+    if (cfg.CardSize === 'Small' || cfg.CardSize === 'Large') {
+      root.classList.add('amb-size-' + cfg.CardSize.toLowerCase());
+    }
     var meta = document.getElementById('themeColor');
     if (meta) {
       meta.setAttribute('content', '#17191c');
@@ -161,28 +165,28 @@
       home: 'Home', favorites: 'Favorites', libraries: 'Libraries', admin: 'Administration', dashboard: 'Dashboard',
       metadata: 'Metadata', newly: 'Recently added', featured: 'Featured', top10: 'Top 10 on {0}',
       left: '{0} left', min: 'min', h: 'h', mute: 'Unmute', unmute: 'Mute', played: 'Mark as watched',
-      unplayed: 'Mark as unwatched', fav: 'Add to favorites', unfav: 'Remove from favorites', episode: 'E{0}'
+      unplayed: 'Mark as unwatched', fav: 'Add to favorites', unfav: 'Remove from favorites', episode: 'E{0}', list: 'Add to My List', unlist: 'Remove from My List', showpw: 'Show password', hidepw: 'Hide password', caps: 'Caps Lock is on', who: 'Who\u2019s watching?', manual: 'Sign in with a password'
     },
     fr: {
       search: 'Rechercher', play: 'Lecture', resume: 'Reprendre', more: 'Plus d\u2019infos', season: 'Saison', seasons: 'Saisons',
       home: 'Accueil', favorites: 'Favoris', libraries: 'Biblioth\u00e8ques', admin: 'Administration', dashboard: 'Tableau de bord',
       metadata: 'M\u00e9tadonn\u00e9es', newly: 'Ajout r\u00e9cent', featured: '\u00c0 la une', top10: 'Top 10 sur {0}',
       left: '{0} restantes', min: 'min', h: 'h', mute: 'Activer le son', unmute: 'Couper le son', played: 'Marquer comme vu',
-      unplayed: 'Marquer comme non vu', fav: 'Ajouter aux favoris', unfav: 'Retirer des favoris', episode: '\u00c9{0}'
+      unplayed: 'Marquer comme non vu', fav: 'Ajouter aux favoris', unfav: 'Retirer des favoris', episode: '\u00c9{0}', list: 'Ajouter \u00e0 ma liste', unlist: 'Retirer de ma liste', showpw: 'Afficher le mot de passe', hidepw: 'Masquer le mot de passe', caps: 'Verr. Maj activ\u00e9', who: 'Qui regarde ?', manual: 'Se connecter avec un mot de passe'
     },
     de: {
       search: 'Suchen', play: 'Abspielen', resume: 'Fortsetzen', more: 'Mehr Infos', season: 'Staffel', seasons: 'Staffeln',
       home: 'Startseite', favorites: 'Favoriten', libraries: 'Bibliotheken', admin: 'Verwaltung', dashboard: 'Dashboard',
       metadata: 'Metadaten', newly: 'Neu hinzugef\u00fcgt', featured: 'Empfohlen', top10: 'Top 10 auf {0}',
       left: 'noch {0}', min: 'Min.', h: 'Std.', mute: 'Ton an', unmute: 'Ton aus', played: 'Als gesehen markieren',
-      unplayed: 'Als ungesehen markieren', fav: 'Zu Favoriten', unfav: 'Aus Favoriten entfernen', episode: 'F{0}'
+      unplayed: 'Als ungesehen markieren', fav: 'Zu Favoriten', unfav: 'Aus Favoriten entfernen', episode: 'F{0}', list: 'Zu Meiner Liste', unlist: 'Aus Meiner Liste entfernen', showpw: 'Passwort anzeigen', hidepw: 'Passwort verbergen', caps: 'Feststelltaste ist aktiv', who: 'Wer schaut gerade?', manual: 'Mit Passwort anmelden'
     },
     es: {
       search: 'Buscar', play: 'Reproducir', resume: 'Reanudar', more: 'M\u00e1s info', season: 'Temporada', seasons: 'Temporadas',
       home: 'Inicio', favorites: 'Favoritos', libraries: 'Bibliotecas', admin: 'Administraci\u00f3n', dashboard: 'Panel',
       metadata: 'Metadatos', newly: 'A\u00f1adido recientemente', featured: 'Destacado', top10: 'Top 10 en {0}',
       left: 'quedan {0}', min: 'min', h: 'h', mute: 'Activar sonido', unmute: 'Silenciar', played: 'Marcar como visto',
-      unplayed: 'Marcar como no visto', fav: 'A\u00f1adir a favoritos', unfav: 'Quitar de favoritos', episode: 'E{0}'
+      unplayed: 'Marcar como no visto', fav: 'A\u00f1adir a favoritos', unfav: 'Quitar de favoritos', episode: 'E{0}', list: 'A\u00f1adir a Mi lista', unlist: 'Quitar de Mi lista', showpw: 'Mostrar contrase\u00f1a', hidepw: 'Ocultar contrase\u00f1a', caps: 'Bloq May\u00fas activado', who: '\u00bfQui\u00e9n est\u00e1 viendo?', manual: 'Iniciar sesi\u00f3n con contrase\u00f1a'
     }
   };
 
@@ -288,6 +292,43 @@
     });
     itemCache.set(id, p);
     return p;
+  }
+
+  /* "My List" is Jellyfin's favorites: the same list the native heart
+     button and the Favorites tab use, so nothing new is stored. */
+  function myListButton(item, cls) {
+    var on = !!(item.UserData && item.UserData.IsFavorite);
+    var b = el('button', cls + (on ? ' is-on' : ''));
+    b.type = 'button';
+    function paint() {
+      b.title = on ? t('unlist') : t('list');
+      b.setAttribute('aria-label', b.title);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = '';
+      b.appendChild(icon(on ? 'check' : 'add'));
+      b.classList.toggle('is-on', on);
+    }
+    paint();
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var c = api();
+      if (!c) {
+        return;
+      }
+      var next = !on;
+      c.updateFavoriteStatus(c.getCurrentUserId(), item.Id, next).then(function () {
+        on = next;
+        if (item.UserData) {
+          item.UserData.IsFavorite = next;
+        }
+        itemCache.delete(item.Id);
+        paint();
+      }).catch(function () {
+        /* unchanged */
+      });
+    });
+    return b;
   }
 
   /* "Play" from our own widgets goes through the details page and presses its
@@ -713,6 +754,9 @@
       info.appendChild(document.createTextNode(t('more')));
       actions.appendChild(play);
       actions.appendChild(info);
+      if (cfg.MyListButton !== false) {
+        actions.appendChild(myListButton(item, 'amb-icon-btn amb-hero-list focusable'));
+      }
       body.appendChild(actions);
       s.appendChild(body);
 
@@ -1193,21 +1237,9 @@
       });
       actions.appendChild(watched);
 
-      var fav = el('button', 'amb-icon-btn' + (ud.IsFavorite ? ' is-on' : ''));
-      fav.type = 'button';
-      fav.title = ud.IsFavorite ? t('unfav') : t('fav');
-      fav.appendChild(icon(ud.IsFavorite ? 'favorite' : 'favorite_border'));
-      fav.addEventListener('click', function () {
-        var c = api();
-        var now = !fav.classList.contains('is-on');
-        c.updateFavoriteStatus(c.getCurrentUserId(), item.Id, now).then(function () {
-          itemCache.delete(item.Id);
-          fav.classList.toggle('is-on', now);
-          fav.title = now ? t('unfav') : t('fav');
-          fav.querySelector('.material-icons').className = 'material-icons ' + (now ? 'favorite' : 'favorite_border');
-        });
-      });
-      actions.appendChild(fav);
+      if (cfg.MyListButton !== false) {
+        actions.appendChild(myListButton(item, 'amb-icon-btn'));
+      }
 
       var more = el('a', 'amb-icon-btn');
       more.href = detailsHref(item);
@@ -1441,11 +1473,55 @@
     if (card && !card.classList.contains('amb-login-card')) {
       card.classList.add('amb-login-card');
     }
+    var visual = page.querySelector('.visualLoginForm');
+    // Account tiles stay off unless the admin opts in: by default the page
+    // always shows the username/password form.
+    if (!cfg.ShowProfilePicker && visual && !visual.classList.contains('hide')) {
+      var manual = page.querySelector('.btnManual');
+      if (manual) {
+        manual.click();
+      }
+    }
+    document.body.classList.toggle('amb-no-profiles', !cfg.ShowProfilePicker);
+    if (card) {
+      card.classList.toggle('amb-login-profiles', !!(visual && !visual.classList.contains('hide')));
+    }
+    var vTitle = visual && visual.querySelector('h1');
+    if (vTitle && !vTitle.classList.contains('amb-who')) {
+      vTitle.classList.add('amb-who');
+      vTitle.textContent = t('who');
+    }
+    // Profiles without a picture get a coloured tile with their initial,
+    // like streaming services, instead of the grey person icon.
+    var palette = ['#e5a00d', '#e5484d', '#3e9bf0', '#30a46c', '#8e4ec6', '#f76b15', '#12a594', '#d6409f'];
+    page.querySelectorAll('#divUsers .card:not(.amb-avatar)').forEach(function (u) {
+      u.classList.add('amb-avatar');
+      var iconNode = u.querySelector('.cardImageIcon');
+      var box = u.querySelector('.cardImage, .cardImageContainer');
+      var nameNode = u.querySelector('.cardText');
+      var label = (nameNode && nameNode.textContent.trim()) || '?';
+      if (iconNode && box) {
+        var h = 0;
+        for (var k = 0; k < label.length; k++) {
+          h = (h * 31 + label.charCodeAt(k)) >>> 0;
+        }
+        box.style.backgroundColor = palette[h % palette.length];
+        box.style.position = 'absolute';
+        box.style.inset = '0';
+        iconNode.remove();
+        box.appendChild(el('span', 'amb-avatar-letter', label.charAt(0).toUpperCase()));
+      }
+    });
+    var manualBtn = page.querySelector('.btnManual:not(.hide)');
+    if (manualBtn && !manualBtn.classList.contains('amb-manual')) {
+      manualBtn.classList.add('amb-manual');
+      var span = manualBtn.querySelector('span');
+      if (span) {
+        span.textContent = t('manual');
+      }
+    }
     if (card && !card.querySelector('.amb-login-brand')) {
       var brand = el('div', 'amb-login-brand');
-      var mark = el('span', 'amb-login-mark');
-      mark.appendChild(icon('play_arrow'));
-      brand.appendChild(mark);
       var name = el('span', 'amb-login-name', '');
       brand.appendChild(name);
       card.insertBefore(brand, card.firstChild);
@@ -1457,11 +1533,14 @@
         name.textContent = 'Jellyfin';
       });
     }
-    if (!loginBg) {
+    var mode = loginMode();
+    document.body.classList.toggle('amb-login-own-bg', mode !== 'Jellyfin');
+    enhanceLoginForm(page);
+    if (!loginBg && mode !== 'Jellyfin') {
       loginBg = el('div', 'amb-login-bg');
       loginBg.setAttribute('aria-hidden', 'true');
       document.body.appendChild(loginBg);
-      if (cfg.LoginBackdrops) {
+      if (mode === 'PosterWall') {
         fetch(base + 'Amberfin/LoginBackdrops').then(function (r) {
           return r.ok ? r.json() : [];
         }).then(function (ids) {
@@ -1472,6 +1551,78 @@
           /* plain background */
         });
       }
+    }
+  }
+
+  function loginMode() {
+    var m = cfg.LoginBackground;
+    if (m === 'PosterWall' || m === 'Plain' || m === 'Jellyfin') {
+      return m;
+    }
+    return cfg.LoginBackdrops ? 'PosterWall' : 'Jellyfin';
+  }
+
+  function safeUrl(u) {
+    var raw = String(u || '').trim();
+    // Absolute http(s) links only: an empty or relative value would resolve
+    // against the page itself.
+    if (!/^https?:\/\//i.test(raw)) {
+      return null;
+    }
+    try {
+      var url = new URL(raw);
+      return /^https?:$/.test(url.protocol) ? url.href : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /* Password field extras (show/hide, Caps Lock hint) and the optional
+     external "Forgot password" link. Without a link set in the settings the
+     web client's own reset flow runs untouched. */
+  function enhanceLoginForm(page) {
+    var pw = page.querySelector('#txtManualPassword');
+    if (pw && !pw.parentNode.querySelector('.amb-pw-toggle')) {
+      var holder = pw.parentNode;
+      holder.classList.add('amb-pw-field');
+      var toggle = el('button', 'amb-pw-toggle');
+      toggle.type = 'button';
+      toggle.setAttribute('aria-label', t('showpw'));
+      toggle.appendChild(icon('visibility'));
+      toggle.addEventListener('click', function () {
+        var show = pw.type === 'password';
+        pw.type = show ? 'text' : 'password';
+        toggle.setAttribute('aria-label', show ? t('hidepw') : t('showpw'));
+        toggle.querySelector('.material-icons').className = 'material-icons ' + (show ? 'visibility_off' : 'visibility');
+        pw.focus();
+      });
+      holder.appendChild(toggle);
+      var caps = el('div', 'amb-caps', t('caps'));
+      caps.hidden = true;
+      holder.appendChild(caps);
+      var onKey = function (e) {
+        if (e.getModifierState) {
+          caps.hidden = !e.getModifierState('CapsLock');
+        }
+      };
+      pw.addEventListener('keydown', onKey);
+      pw.addEventListener('keyup', onKey);
+      pw.addEventListener('blur', function () {
+        caps.hidden = true;
+      });
+    }
+    var forgot = page.querySelector('.btnForgotPassword');
+    if (forgot && !forgot.classList.contains('amb-forgot')) {
+      forgot.classList.add('amb-forgot');
+      forgot.addEventListener('click', function (e) {
+        var url = safeUrl(cfg.ForgotPasswordUrl);
+        if (!url) {
+          return;
+        }
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.open(url, '_blank', 'noopener');
+      }, true);
     }
   }
 
@@ -1518,6 +1669,82 @@
   }
 
   /* =======================================================================
+     Public API for feature modules (Web/modules/*.js)
+     Modules call Amberfin.module(name, { run: fn, route: fn }) and read
+     settings from Amberfin.cfg at run time (it changes once /Config loads).
+     ======================================================================= */
+
+  var modules = [];
+
+  window.Amberfin = {
+    version: 2,
+    base: base,
+    get cfg() {
+      return cfg;
+    },
+    api: api,
+    el: el,
+    icon: icon,
+    t: t,
+    addStrings: function (table) {
+      Object.keys(table).forEach(function (l) {
+        strings[l] = Object.assign(strings[l] || {}, table[l]);
+      });
+    },
+    lang: lang,
+    route: route,
+    hashParams: hashParams,
+    isTv: isTv,
+    isPhone: isPhone,
+    isMouse: function () {
+      return finePointer;
+    },
+    reducedMotion: reducedMotion,
+    duration: duration,
+    imageUrl: imageUrl,
+    backdropOf: backdropOf,
+    logoOf: logoOf,
+    detailsHref: detailsHref,
+    serverName: serverName,
+    metaLine: metaLine,
+    getItem: getItem,
+    forgetItem: function (id) {
+      itemCache.delete(id);
+    },
+    playVia: playVia,
+    schedule: function () {
+      schedule();
+    },
+    module: function (name, def) {
+      if (modules.some(function (m) {
+        return m.name === name;
+      })) {
+        return;
+      }
+      def.name = name;
+      modules.push(def);
+      schedule();
+    }
+  };
+
+  function runModules(changedRoute) {
+    modules.forEach(function (m) {
+      try {
+        if (changedRoute && m.route) {
+          m.route(route());
+        }
+        if (m.run) {
+          m.run(route());
+        }
+      } catch (e) {
+        if (window.console) {
+          console.warn('Amberfin module ' + m.name + ':', e);
+        }
+      }
+    });
+  }
+
+  /* =======================================================================
      Wiring
      ======================================================================= */
 
@@ -1534,9 +1761,11 @@
 
   function run() {
     scheduled = false;
+    var changedRoute = false;
     try {
       if (location.hash !== lastHash) {
         lastHash = location.hash;
+        changedRoute = true;
         closePreview();
       }
       updateChrome();
@@ -1556,6 +1785,7 @@
         console.warn('Amberfin:', e);
       }
     }
+    runModules(changedRoute);
   }
 
   document.addEventListener('viewshow', schedule, true);

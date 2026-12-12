@@ -73,26 +73,13 @@ public class AmberfinController : ControllerBase
     [HttpGet("Config")]
     [Produces(MediaTypeNames.Application.Json)]
     [ProducesResponseType(StatusCodes.Status200OK)]
-    public ActionResult<object> GetConfig()
+    public ActionResult<PluginConfiguration> GetConfig()
     {
-        var c = Plugin.Instance?.Configuration ?? new PluginConfiguration();
+        // Every setting is a display preference: nothing here is secret, so
+        // the web client gets the whole object and new settings need no
+        // change in this controller.
         Response.Headers.CacheControl = "no-cache";
-        return new
-        {
-            c.AccentColor,
-            c.DockSidebar,
-            c.ShowSearchBox,
-            c.ShowHero,
-            c.HeroItemCount,
-            c.HeroIntervalSeconds,
-            HeroSource = c.HeroSource.ToString(),
-            c.HeroTrailers,
-            c.ShowTop10,
-            c.HoverPreview,
-            c.UnwatchedDots,
-            c.HideMyMediaRow,
-            c.LoginBackdrops
-        };
+        return Plugin.Instance?.Configuration ?? new PluginConfiguration();
     }
 
     /// <summary>
@@ -108,7 +95,7 @@ public class AmberfinController : ControllerBase
     {
         Response.Headers.CacheControl = "no-store";
         var c = Plugin.Instance?.Configuration;
-        if (c is null || !c.LoginBackdrops)
+        if (c is null || !string.Equals(c.LoginBackground, "PosterWall", System.StringComparison.Ordinal))
         {
             return System.Array.Empty<string>();
         }

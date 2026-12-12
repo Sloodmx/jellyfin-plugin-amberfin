@@ -1,0 +1,518 @@
+/* Amberfin module: player (OSD skin, skip button, Up Next card, pause screen) */
+
+/* ---------------- OSD: scrims and top bar ---------------- */
+html.amberfin.amb-player-skin .videoOsdBottom {
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0) 100%);
+  padding-top: 9em;
+  font-family: var(--amb-font);
+}
+html.amberfin.amb-player-skin .skinHeader.osdHeader {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0) 100%) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  height: 9em;
+}
+html.amberfin.amb-player-skin .skinHeader.osdHeader .pageTitle {
+  display: none !important;
+}
+html.amberfin.amb-player-skin .skinHeader.osdHeader .videoOsd-appBar > .MuiTypography-root {
+  visibility: hidden;
+}
+html.amberfin.amb-player-skin .skinHeader.osdHeader .videoOsd-appBar .MuiIconButton-root {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 0.15em;
+  transition: background 0.2s var(--amb-ease), color 0.2s var(--amb-ease);
+}
+html.amberfin.amb-player-skin .skinHeader.osdHeader .videoOsd-appBar .MuiIconButton-root:hover,
+html.amberfin.amb-player-skin .skinHeader.osdHeader .videoOsd-appBar .MuiIconButton-root:focus-visible {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--amb-accent);
+}
+html.amberfin.amb-player-skin .skinHeader.osdHeader .headerBackButton {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  transition: background 0.2s var(--amb-ease), color 0.2s var(--amb-ease);
+}
+html.amberfin.amb-player-skin .skinHeader.osdHeader .headerButton:hover,
+html.amberfin.amb-player-skin .skinHeader.osdHeader .headerButton:focus {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--amb-accent);
+}
+
+/* Title block at top-left (fades together with the bottom controls) */
+html.amberfin .amb-osd-info {
+  display: none;
+}
+html.amberfin.amb-player-skin #videoOsdPage .amb-osd-info {
+  display: block;
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 4.2em);
+  left: calc(env(safe-area-inset-left, 0px) + 1.6em);
+  right: 30%;
+  z-index: 2;
+  color: #fff;
+  pointer-events: none;
+  font-family: var(--amb-font);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.3s ease-out;
+}
+html.amberfin.amb-player-skin #videoOsdPage .amb-osd-info:has(~ .videoOsdBottom-hidden) {
+  opacity: 0;
+}
+html.amberfin.amb-player-skin .amb-osd-title {
+  font-size: 1.9em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.amberfin.amb-player-skin .amb-osd-sub {
+  margin-top: 0.3em;
+  font-size: 1.05em;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.amberfin.amb-player-skin .amb-osd-sub:empty {
+  display: none;
+}
+html.amberfin.amb-player-skin #videoOsdPage .osdMainTextContainer .osdTitle:empty {
+  display: none;
+}
+html.amberfin.amb-player-skin #videoOsdPage .osdSecondaryMediaInfo {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9em;
+}
+
+/* ---------------- OSD: seek bar ---------------- */
+html.amberfin.amb-player-skin .videoOsdBottom .osdControls {
+  padding: 0 1.6em;
+}
+html.amberfin.amb-player-skin .videoOsdBottom .osdPositionText,
+html.amberfin.amb-player-skin .videoOsdBottom .osdDurationText {
+  font-size: 0.85em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.85);
+  min-width: 3.6em;
+}
+html.amberfin.amb-player-skin .videoOsdBottom .osdDurationText {
+  text-align: right;
+}
+html.amberfin.amb-player-skin .videoOsdBottom .sliderContainer:not(.osdVolumeSliderContainer) {
+  margin: 0.5em 0.6em !important;
+}
+html.amberfin.amb-player-skin .videoOsdBottom .mdl-slider-background-flex {
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: height 0.15s var(--amb-ease), margin 0.15s var(--amb-ease);
+}
+html.amberfin.amb-player-skin .videoOsdBottom .mdl-slider-background-upper {
+  background: rgba(255, 255, 255, 0.35) !important;
+}
+html.amberfin.amb-player-skin .videoOsdBottom .mdl-slider-background-lower {
+  background: var(--amb-accent) !important;
+}
+html.amberfin.amb-player-skin .videoOsdBottom .sliderContainer:hover .mdl-slider-background-flex {
+  height: 6px;
+  margin-top: -3px;
+}
+html.amberfin.amb-player-skin .videoOsdBottom .mdl-slider::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--amb-accent) !important;
+  box-shadow: 0 0 0 0 rgba(229, 160, 13, 0.35);
+  transition: transform 0.15s var(--amb-ease), box-shadow 0.15s var(--amb-ease);
+}
+html.amberfin.amb-player-skin .videoOsdBottom .mdl-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--amb-accent) !important;
+}
+html.amberfin.amb-player-skin .videoOsdBottom .mdl-slider:hover::-webkit-slider-thumb,
+html.amberfin.amb-player-skin .videoOsdBottom .mdl-slider:focus::-webkit-slider-thumb {
+  transform: scale(1.45);
+  box-shadow: 0 0 0 5px rgba(229, 160, 13, 0.25);
+}
+html.amberfin.amb-player-skin .videoOsdBottom .mdl-slider:hover::-moz-range-thumb {
+  transform: scale(1.45);
+}
+html.amberfin.amb-player-skin .videoOsdBottom .sliderBubble {
+  background: var(--amb-surface) !important;
+  color: #fff;
+  border-radius: var(--amb-radius);
+  box-shadow: var(--amb-shadow-lift);
+  border: 1px solid var(--amb-hairline);
+  font-weight: 600;
+}
+html.amberfin.amb-player-skin .videoOsdBottom .sliderMarker {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------------- OSD: buttons ---------------- */
+html.amberfin.amb-player-skin .videoOsdBottom .buttons {
+  gap: 0.15em;
+  padding-top: 0.15em;
+}
+html.amberfin.amb-player-skin .videoOsdBottom .buttons > div[dir] {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+}
+html.amberfin.amb-player-skin .videoOsdBottom .osdTimeText {
+  flex-grow: 1;
+  padding: 0 0.8em;
+  font-size: 0.85em;
+  color: rgba(255, 255, 255, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+html.amberfin.amb-player-skin .videoOsdBottom .paper-icon-button-light {
+  color: rgba(255, 255, 255, 0.88);
+  border-radius: 50%;
+  transition: background 0.2s var(--amb-ease), color 0.2s var(--amb-ease), transform 0.2s var(--amb-ease);
+}
+html.amberfin.amb-player-skin .videoOsdBottom .paper-icon-button-light:hover,
+html.amberfin.amb-player-skin .videoOsdBottom .paper-icon-button-light:focus {
+  color: var(--amb-accent);
+  background: rgba(255, 255, 255, 0.1);
+}
+html.amberfin.amb-player-skin .videoOsdBottom .paper-icon-button-light .xlargePaperIconButton,
+html.amberfin.amb-player-skin .videoOsdBottom .paper-icon-button-light .largePaperIconButton {
+  font-size: 1.75em;
+}
+html.amberfin.amb-player-skin .videoOsdBottom .btnPause {
+  width: 3.4em;
+  height: 3.4em;
+  margin: 0 0.35em;
+  background: #fff;
+  color: #000 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+html.amberfin.amb-player-skin .videoOsdBottom .btnPause .material-icons {
+  font-size: 2em !important;
+}
+html.amberfin.amb-player-skin .videoOsdBottom .btnPause:hover,
+html.amberfin.amb-player-skin .videoOsdBottom .btnPause:focus {
+  background: var(--amb-accent) !important;
+  color: var(--amb-on-accent) !important;
+  transform: scale(1.06);
+}
+html.amberfin.amb-player-skin .videoOsdBottom .osdVolumeSliderContainer {
+  width: 6.5em;
+}
+html.amberfin.amb-player-skin.layout-tv .videoOsdBottom .paper-icon-button-light:focus {
+  box-shadow: 0 0 0 3px var(--amb-accent);
+}
+
+/* ---------------- Skip segment button (unverified: needs media segments) ---------------- */
+html.amberfin.amb-player-skin .skip-button-container {
+  bottom: 9.5rem;
+}
+html.amberfin.amb-player-skin .skip-button {
+  margin-right: 2.5rem;
+  padding: 0.7em 1.3em 0.7em 1.5em;
+  gap: 0.4em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111;
+  font-family: var(--amb-font);
+  font-size: 1.05em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: opacity 200ms ease-out, background 0.2s var(--amb-ease), transform 0.2s var(--amb-ease);
+}
+html.amberfin.amb-player-skin .skip-button:hover,
+html.amberfin.amb-player-skin .skip-button:focus {
+  background: var(--amb-accent);
+  color: var(--amb-on-accent);
+  transform: scale(1.04);
+  outline: none;
+}
+html.amberfin.amb-player-skin.layout-tv .skip-button:focus {
+  box-shadow: 0 0 0 3px #fff, 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------------- Up Next card ---------------- */
+html.amberfin .amb-un-thumb,
+html.amberfin .amb-un-ep {
+  display: none;
+}
+html.amberfin.amb-player-skin .upNextContainer.upNextDialog {
+  flex-direction: column !important;
+  width: 22em;
+  max-width: calc(100vw - 2em);
+  padding: 0;
+  margin: 0 1.6em 9em 0;
+  overflow: hidden;
+  background: rgba(var(--amb-bg-rgb), 0.92);
+  border: 1px solid var(--amb-hairline);
+  border-radius: var(--amb-radius-lg);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  font-family: var(--amb-font);
+  z-index: 3;
+}
+html.amberfin.amb-player-skin .upNextDialog .amb-un-thumb {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--amb-surface-2) center / cover no-repeat;
+}
+html.amberfin.amb-player-skin .upNextDialog .amb-un-thumb::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+}
+html.amberfin.amb-player-skin .upNextDialog .amb-un-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  width: 0;
+  z-index: 1;
+  background: var(--amb-accent);
+  transition: width 1s linear;
+}
+html.amberfin.amb-player-skin .upNextDialog > .flex {
+  padding: 0.9em 1.1em 1.1em;
+  min-width: 0;
+}
+html.amberfin.amb-player-skin .upNextDialog-nextVideoText {
+  font-size: 0.75em !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--amb-accent);
+  margin: 0 0 0.35em !important;
+}
+html.amberfin.amb-player-skin .upNextDialog-countdownText {
+  color: #fff;
+}
+html.amberfin.amb-player-skin .upNextDialog-title {
+  width: auto;
+  font-size: 1.05em !important;
+  font-weight: 700;
+  margin: 0 !important;
+  color: #fff;
+}
+html.amberfin.amb-player-skin .upNextDialog .amb-un-ep {
+  display: block;
+  margin-top: 0.2em;
+  font-size: 0.88em;
+  color: var(--amb-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.amberfin.amb-player-skin .upNextDialog .amb-un-ep:empty {
+  display: none;
+}
+html.amberfin.amb-player-skin .upNextDialog-mediainfo {
+  margin-top: 0.4em;
+  font-size: 0.8em;
+  color: var(--amb-text-3);
+  flex-wrap: wrap;
+}
+html.amberfin.amb-player-skin .upNextDialog-buttons {
+  width: auto;
+  gap: 0.5em;
+  justify-content: flex-start;
+  margin-top: 0.9em !important;
+}
+html.amberfin.amb-player-skin .upNextDialog-button {
+  margin: 0 !important;
+  padding: 0.55em 1.1em !important;
+  border-radius: 999px !important;
+  font-weight: 700;
+  font-size: 0.9em;
+  transition: background 0.2s var(--amb-ease), color 0.2s var(--amb-ease);
+}
+html.amberfin.amb-player-skin .upNextDialog .btnStartNow {
+  background: var(--amb-accent) !important;
+  color: var(--amb-on-accent) !important;
+  flex-grow: 1;
+}
+html.amberfin.amb-player-skin .upNextDialog .btnStartNow:hover,
+html.amberfin.amb-player-skin .upNextDialog .btnStartNow:focus {
+  background: var(--amb-accent-hover) !important;
+}
+html.amberfin.amb-player-skin .upNextDialog .btnHide {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+}
+html.amberfin.amb-player-skin .upNextDialog .btnHide:hover,
+html.amberfin.amb-player-skin .upNextDialog .btnHide:focus {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+html.amberfin.amb-player-skin.layout-tv .upNextDialog-button:focus {
+  box-shadow: 0 0 0 3px #fff;
+}
+
+/* ---------------- Pause screen ---------------- */
+html.amberfin .amb-pause {
+  display: none;
+}
+html.amberfin.amb-pause-screen .amb-pause {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  align-items: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease-out, visibility 0s linear 0.15s;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.6) 40%, rgba(0, 0, 0, 0.15) 75%, rgba(0, 0, 0, 0.05) 100%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 40%);
+  font-family: var(--amb-font);
+  color: #fff;
+}
+html.amberfin.amb-pause-screen .amb-pause.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.8s ease-out, visibility 0s;
+}
+html.amberfin .amb-pause-inner {
+  max-width: 38em;
+  padding: 0 4.5vw;
+  transform: translateY(12px);
+  transition: transform 0.8s var(--amb-ease);
+}
+html.amberfin .amb-pause.is-on .amb-pause-inner {
+  transform: none;
+}
+html.amberfin .amb-pause-kicker {
+  font-size: 0.95em;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 0.8em;
+}
+html.amberfin .amb-pause-logo {
+  display: block;
+  max-width: min(26em, 70vw);
+  max-height: 9em;
+  object-fit: contain;
+  object-position: left center;
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.5));
+}
+html.amberfin .amb-pause-title {
+  font-size: 3em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+}
+html.amberfin .amb-pause-ep {
+  margin-top: 0.9em;
+  font-size: 1.35em;
+  font-weight: 700;
+}
+html.amberfin .amb-pause-ep:empty {
+  display: none;
+}
+html.amberfin .amb-pause-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: 0.6em;
+  font-size: 0.95em;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+}
+html.amberfin .amb-pause-dot {
+  color: var(--amb-accent);
+}
+html.amberfin .amb-pause-overview {
+  margin: 0.9em 0 0;
+  font-size: 1.05em;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.amberfin .amb-pause,
+  html.amberfin .amb-pause-inner {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ---------------- Phones ---------------- */
+@media (max-width: 800px) {
+  html.amberfin.amb-player-skin #videoOsdPage .amb-osd-info {
+    left: 1em;
+    right: 1em;
+    top: calc(env(safe-area-inset-top, 0px) + 3.8em);
+  }
+  html.amberfin.amb-player-skin .amb-osd-title {
+    font-size: 1.35em;
+  }
+  html.amberfin.amb-player-skin .amb-osd-sub {
+    font-size: 0.9em;
+  }
+  html.amberfin.amb-player-skin .videoOsdBottom .osdControls {
+    padding: 0 0.8em;
+  }
+  html.amberfin.amb-player-skin .videoOsdBottom .buttons {
+    justify-content: center;
+  }
+  html.amberfin.amb-player-skin .videoOsdBottom .osdTimeText,
+  html.amberfin.amb-player-skin .videoOsdBottom .volumeButtons {
+    display: none;
+  }
+  html.amberfin.amb-player-skin .videoOsdBottom .btnPause {
+    width: 3em;
+    height: 3em;
+  }
+  html.amberfin.amb-player-skin .upNextContainer.upNextDialog {
+    left: 0.75em;
+    right: 0.75em;
+    width: auto;
+    margin: 0 0 11em 0;
+  }
+  html.amberfin.amb-player-skin .upNextDialog .amb-un-thumb {
+    aspect-ratio: 21 / 9;
+  }
+  html.amberfin.amb-player-skin .skip-button {
+    margin-right: 1rem;
+  }
+  html.amberfin .amb-pause-inner {
+    padding: 0 1.4em;
+  }
+  html.amberfin .amb-pause-title {
+    font-size: 2em;
+  }
+  html.amberfin .amb-pause-logo {
+    max-height: 5em;
+  }
+  html.amberfin .amb-pause-ep {
+    font-size: 1.1em;
+  }
+  html.amberfin .amb-pause-overview {
+    font-size: 0.92em;
+  }
+}
