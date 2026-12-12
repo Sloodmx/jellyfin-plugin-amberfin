@@ -1,4 +1,4 @@
-/* Amberfin module: nf-details — StreamFlix detail page
+/* Amberfin module: nf-details - StreamFlix detail page
    Full-bleed hero over the top, badge row, red progress bar, action row,
    two-column info block, audio/subtitle track pickers, similar titles. */
 (function () {
@@ -191,16 +191,47 @@
   }
 
   /* ---- hero badge row ---- */
+  var top10Promise = null;
+
+  function top10Ids() {
+    if (!top10Promise) {
+      var c = A.api();
+      top10Promise = c.getItems(c.getCurrentUserId(), {
+        IncludeItemTypes: 'Movie,Series',
+        Recursive: true,
+        Limit: 10,
+        SortBy: 'PlayCount,CommunityRating,SortName',
+        SortOrder: 'Descending',
+        EnableImageTypes: 'None',
+        EnableTotalRecordCount: false
+      }).then(function (r) {
+        return (r.Items || []).map(function (i) {
+          return i.Id;
+        });
+      }).catch(function () {
+        return [];
+      });
+    }
+    return top10Promise;
+  }
+
   function buildBadgeRow(item) {
     var row = A.el('div', 'amb-nf-badge-row');
     /* type badge */
     if (item.Type) {
-      row.appendChild(A.el('span', 'amb-nf-type-badge', item.Type === 'Series' ? A.t('series') : A.t('movie')));
+      row.appendChild(A.el('span', 'amb-nf-type-badge', item.Type === 'Series' ? A.t('typeSeries') : A.t('typeFilm')));
     }
-    /* red TOP 10 badge */
-    row.appendChild(A.el('span', 'amb-nf-top10-badge', A.t('nfdTop10')));
-    /* rank */
-    row.appendChild(A.el('span', 'amb-nf-rank', A.t('nfdRank', '1')));
+    /* red TOP 10 badge and rank, only for the ten most watched titles */
+    top10Ids().then(function (list) {
+      var rank = list.indexOf(item.Id);
+      if (rank < 0 || !row.isConnected) {
+        return;
+      }
+      var badge = A.el('span', 'amb-nf-top10-badge', A.t('nfdTop10'));
+      var label = A.el('span', 'amb-nf-rank', A.t('nfdRank', String(rank + 1)));
+      row.insertBefore(label, row.children[1] || null);
+      row.insertBefore(badge, label);
+    });
     return row;
   }
 

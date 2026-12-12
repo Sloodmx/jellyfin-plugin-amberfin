@@ -249,11 +249,11 @@ html.amberfin.amb-r-library .itemsContainer.vertical-wrap {
 /* Netflix-style cards on library and search pages */
 html.amberfin.amb-r-library .cardBox,
 html.amberfin.amb-r-search .cardBox {
-  border-radius: 6px;
+  border-radius: 6px !important;
   overflow: hidden;
-  background: #1f1f1f;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  background: #1f1f1f !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
   transition: transform 0.24s ease, box-shadow 0.24s ease;
 }
 html.amberfin.amb-r-library .card:focus .cardBox,
@@ -266,8 +266,13 @@ html.amberfin.amb-r-search .card:hover .cardBox {
 }
 html.amberfin.amb-r-library .cardOverlayContainer,
 html.amberfin.amb-r-search .cardOverlayContainer {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.17) 0%, rgba(0, 0, 0, 0.85) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.17) 0%, rgba(0, 0, 0, 0.85) 100%) !important;
   border-radius: 6px;
+}
+html.amberfin.amb-r-library .cardOverlayFab-primary,
+html.amberfin.amb-r-search .cardOverlayFab-primary {
+  background-color: #e50914 !important;
+  color: #fff !important;
 }
 /* Progress bar: thin Netflix red */
 html.amberfin.amb-r-library .itemProgressBar,
@@ -745,7 +750,7 @@ html.amberfin .amb-nfb-sub {
   white-space: pre;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
-/* Genre and studio pages have no photo — hero band is name over backdrop */
+/* Genre and studio pages have no photo - hero band is name over backdrop */
 html.amberfin .amb-nfb-genre .amb-nfb-head,
 html.amberfin .amb-nfb-studio .amb-nfb-head {
   margin-top: -142px;

@@ -1,5 +1,5 @@
 /* =========================================================================
-   Sign-in page — StreamFlix Netflix style
+   Sign-in page - StreamFlix Netflix style
    Adapted from StreamFlix (GPLv3). Dark backdrop, floating-label inputs,
    red sign-in button, profiles gate. No blur, no glass, no glow.
    ========================================================================= */
@@ -72,7 +72,7 @@ html.amberfin .amb-login-card .sectionTitle {
   line-height: 1.2;
   margin: 0 0 28px !important;
 }
-/* Floating-label inputs — StreamFlix style */
+/* Floating-label inputs - StreamFlix style */
 html.amberfin .amb-login-card .inputContainer {
   position: relative;
   margin-bottom: 16px;

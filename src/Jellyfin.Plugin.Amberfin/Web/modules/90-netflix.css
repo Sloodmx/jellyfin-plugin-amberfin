@@ -1550,3 +1550,21 @@ html.amberfin .amb-hero-seg span.is-on {
     display: none;
   }
 }
+
+/* StreamFlix header: the active section wears a soft pill. */
+html.amberfin .nf-nav-link {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #e5e5e5;
+}
+html.amberfin .nf-nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+html.amberfin .nf-nav-link.is-active {
+  color: #fff;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.16);
+}

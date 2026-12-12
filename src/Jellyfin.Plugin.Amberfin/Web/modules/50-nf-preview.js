@@ -1,4 +1,4 @@
-/* Amberfin module: nf-preview — StreamFlix hover mini card
+/* Amberfin module: nf-preview - StreamFlix hover mini card
    Adapted from StreamFlix (GPLv3). 12px rounded card, 16:9 image,
    white pill play button, round list/more buttons, meta, genres. */
 (function () {

@@ -47,4 +47,18 @@ public class IndexInjectionTests
         context.Request.Path = path;
         Assert.Equal(expected, IndexInjectionMiddleware.IsIndexRequest(context.Request));
     }
+
+    [Fact]
+    public void Inject_KeepsTheRestOfThePage()
+    {
+        var result = IndexInjectionMiddleware.Inject(Page, "abc");
+        Assert.StartsWith("<!doctype html><html><head><title>Jellyfin</title>", result, System.StringComparison.Ordinal);
+        Assert.EndsWith("</head><body></body></html>", result, System.StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Inject_UsesTheVersionForCacheBusting()
+    {
+        Assert.NotEqual(IndexInjectionMiddleware.Inject(Page, "a1"), IndexInjectionMiddleware.Inject(Page, "b2"));
+    }
 }
