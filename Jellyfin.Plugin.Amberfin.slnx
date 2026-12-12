@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Jellyfin.Plugin.Amberfin/Jellyfin.Plugin.Amberfin.csproj" />
+  <Project Path="tests/Jellyfin.Plugin.Amberfin.Tests/Jellyfin.Plugin.Amberfin.Tests.csproj" />
+</Solution>

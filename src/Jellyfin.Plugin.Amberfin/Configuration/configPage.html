@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Amberfin</title>
+</head>
+<body>
+    <div id="AmberfinConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-select,emby-checkbox">
+        <div data-role="content">
+            <div class="content-primary">
+                <form id="AmberfinConfigForm">
+                    <div class="verticalSection">
+                        <h2 class="sectionTitle">Amberfin</h2>
+                        <p>A Plex-inspired skin for the Jellyfin web client. Changes apply on the next page load (F5). Native apps (Android TV, Roku, iOS...) draw their own interface and are not affected.</p>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="Enabled" name="Enabled" type="checkbox" is="emby-checkbox" />
+                            <span>Enable the skin</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Turn off to get the stock web client back without uninstalling.</div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="AccentColor">Accent color</label>
+                        <input id="AccentColor" name="AccentColor" type="color" style="width:6em;height:2.4em;padding:0;border:0;background:none" />
+                        <div class="fieldDescription">Default #e5a00d.</div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="DockSidebar" name="DockSidebar" type="checkbox" is="emby-checkbox" />
+                            <span>Docked side menu</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Keeps the library menu open on the left on screens wider than 1000 px.</div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="ShowSearchBox" name="ShowSearchBox" type="checkbox" is="emby-checkbox" />
+                            <span>Search box in the header</span>
+                        </label>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="HideMyMediaRow" name="HideMyMediaRow" type="checkbox" is="emby-checkbox" />
+                            <span>Hide the large library tiles on the home page</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">The side menu already lists the libraries.</div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="ShowHero" name="ShowHero" type="checkbox" is="emby-checkbox" />
+                            <span>Spotlight carousel on the home page</span>
+                        </label>
+                    </div>
+
+                    <div class="selectContainer">
+                        <label class="selectLabel" for="HeroSource">Spotlight items</label>
+                        <select is="emby-select" id="HeroSource" name="HeroSource" class="emby-select-withcolor emby-select">
+                            <option value="Latest">Recently added</option>
+                            <option value="Random">Random</option>
+                            <option value="Unwatched">Random, not watched yet</option>
+                        </select>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="HeroItemCount">Number of spotlight items</label>
+                        <input id="HeroItemCount" name="HeroItemCount" type="number" is="emby-input" min="1" max="20" />
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="HeroIntervalSeconds">Seconds per spotlight item</label>
+                        <input id="HeroIntervalSeconds" name="HeroIntervalSeconds" type="number" is="emby-input" min="4" max="60" />
+                    </div>
+
+                    <div>
+                        <button is="emby-button" type="submit" class="raised button-submit block emby-button">
+                            <span>Save</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <script type="text/javascript">
+            var AmberfinConfig = {
+                pluginUniqueId: '4f3b7a52-8f0e-4c7a-9a8e-5b1d2c3e4f60',
+                bools: ['Enabled', 'DockSidebar', 'ShowSearchBox', 'HideMyMediaRow', 'ShowHero'],
+                ints: ['HeroItemCount', 'HeroIntervalSeconds']
+            };
+
+            document.querySelector('#AmberfinConfigPage').addEventListener('pageshow', function () {
+                var page = this;
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(AmberfinConfig.pluginUniqueId).then(function (config) {
+                    AmberfinConfig.bools.forEach(function (k) {
+                        page.querySelector('#' + k).checked = !!config[k];
+                    });
+                    AmberfinConfig.ints.forEach(function (k) {
+                        page.querySelector('#' + k).value = config[k];
+                    });
+                    page.querySelector('#AccentColor').value = /^#[0-9a-f]{6}$/i.test(config.AccentColor) ? config.AccentColor : '#e5a00d';
+                    page.querySelector('#HeroSource').value = config.HeroSource || 'Latest';
+                    Dashboard.hideLoadingMsg();
+                });
+            });
+
+            document.querySelector('#AmberfinConfigForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                var form = this;
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(AmberfinConfig.pluginUniqueId).then(function (config) {
+                    AmberfinConfig.bools.forEach(function (k) {
+                        config[k] = form.querySelector('#' + k).checked;
+                    });
+                    AmberfinConfig.ints.forEach(function (k) {
+                        config[k] = parseInt(form.querySelector('#' + k).value, 10) || config[k];
+                    });
+                    config.AccentColor = form.querySelector('#AccentColor').value;
+                    config.HeroSource = form.querySelector('#HeroSource').value;
+                    ApiClient.updatePluginConfiguration(AmberfinConfig.pluginUniqueId, config).then(function (result) {
+                        Dashboard.processPluginConfigurationUpdateResult(result);
+                    });
+                });
+                return false;
+            });
+        </script>
+    </div>
+</body>
+</html>

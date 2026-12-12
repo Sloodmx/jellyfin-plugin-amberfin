@@ -1,0 +1,66 @@
+name: Release
+
+# Push a tag like v0.1.0.0 to publish a release and update the plugin
+# repository manifest (branch "manifest", file manifest.json).
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+      - name: Version from tag
+        id: v
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - name: Build
+        run: |
+          dotnet build src/Jellyfin.Plugin.Amberfin -c Release -o out \
+            -p:AssemblyVersion=${{ steps.v.outputs.version }} -p:FileVersion=${{ steps.v.outputs.version }}
+          dotnet test tests/Jellyfin.Plugin.Amberfin.Tests -c Release
+      - name: Package
+        id: pkg
+        run: |
+          ZIP="amberfin_${{ steps.v.outputs.version }}.zip"
+          mkdir pkg && cp out/Jellyfin.Plugin.Amberfin.dll pkg/
+          (cd pkg && zip -q "../$ZIP" *)
+          echo "zip=$ZIP" >> "$GITHUB_OUTPUT"
+          echo "md5=$(md5sum "$ZIP" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "${{ steps.pkg.outputs.zip }}" \
+            --title "Amberfin $GITHUB_REF_NAME" --generate-notes
+      - name: Update manifest
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+          ZIP: ${{ steps.pkg.outputs.zip }}
+          MD5: ${{ steps.pkg.outputs.md5 }}
+        run: |
+          if git ls-remote --exit-code --heads origin manifest >/dev/null; then
+            git fetch --depth 1 origin manifest
+            git worktree add -B manifest ../manifest FETCH_HEAD
+          else
+            git worktree add --orphan -b manifest ../manifest
+          fi
+          TARGET_ABI=$(grep -E '^targetAbi:' build.yaml | sed -E 's/.*"(.*)".*/\1/')
+          python3 .github/scripts/update_manifest.py ../manifest/manifest.json \
+            "$VERSION" "$TARGET_ABI" \
+            "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/${ZIP}" \
+            "$MD5"
+          cd ../manifest
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "Publish ${VERSION}"
+          git push origin manifest

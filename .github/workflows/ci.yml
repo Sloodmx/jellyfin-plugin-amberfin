@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Check the web script
+        run: node --check src/Jellyfin.Plugin.Amberfin/Web/amberfin.js
+      - name: Build
+        run: dotnet build src/Jellyfin.Plugin.Amberfin -c Release -o out
+      - name: Test
+        run: dotnet test tests/Jellyfin.Plugin.Amberfin.Tests -c Release
+      - name: Package
+        run: |
+          mkdir pkg
+          cp out/Jellyfin.Plugin.Amberfin.dll pkg/
+          (cd pkg && zip -q ../amberfin-${GITHUB_SHA::7}.zip *)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amberfin-${{ github.sha }}
+          path: amberfin-*.zip

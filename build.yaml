@@ -1,0 +1,17 @@
+---
+name: "Amberfin"
+guid: "4f3b7a52-8f0e-4c7a-9a8e-5b1d2c3e4f60"
+version: "0.1.0.0"
+targetAbi: "12.4.0.0"
+framework: "net10.0"
+overview: "Plex-inspired skin for the Jellyfin web client"
+description: >
+  Amberfin restyles the Jellyfin web client with a Plex-inspired look:
+  docked library sidebar, header search box, spotlight carousel on the
+  home page, rounded posters and an amber accent color.
+category: "General"
+owner: "Sloodmx"
+artifacts:
+  - "Jellyfin.Plugin.Amberfin.dll"
+changelog: >
+  Initial release.
