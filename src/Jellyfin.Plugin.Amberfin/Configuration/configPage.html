@@ -58,6 +58,45 @@
                         </label>
                     </div>
 
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="LoginBackdrops" name="LoginBackdrops" type="checkbox" is="emby-checkbox" />
+                            <span>Library backdrops on the sign-in page</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Shows random movie and series backdrops behind the sign-in form. Visitors who are not signed in will see some of your titles, so leave this off on a public server if that matters to you. Items rated above 13 are skipped.</div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="HeroTrailers" name="HeroTrailers" type="checkbox" is="emby-checkbox" />
+                            <span>Play trailers in the spotlight</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Muted YouTube trailer (youtube-nocookie.com) after 3 seconds, desktop browsers only. Never on TVs, phones, or when the system asks for reduced motion.</div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="ShowTop10" name="ShowTop10" type="checkbox" is="emby-checkbox" />
+                            <span>Top 10 row on the home page</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Most played titles, then the best rated ones.</div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="HoverPreview" name="HoverPreview" type="checkbox" is="emby-checkbox" />
+                            <span>Preview card on hover</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Desktop only: hovering a poster opens a card with the backdrop, details and quick actions.</div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="UnwatchedDots" name="UnwatchedDots" type="checkbox" is="emby-checkbox" />
+                            <span>Dot on unwatched movies and episodes</span>
+                        </label>
+                    </div>
+
                     <div class="selectContainer">
                         <label class="selectLabel" for="HeroSource">Spotlight items</label>
                         <select is="emby-select" id="HeroSource" name="HeroSource" class="emby-select-withcolor emby-select">
@@ -88,7 +127,7 @@
         <script type="text/javascript">
             var AmberfinConfig = {
                 pluginUniqueId: '4f3b7a52-8f0e-4c7a-9a8e-5b1d2c3e4f60',
-                bools: ['Enabled', 'DockSidebar', 'ShowSearchBox', 'HideMyMediaRow', 'ShowHero'],
+                bools: ['Enabled', 'DockSidebar', 'ShowSearchBox', 'HideMyMediaRow', 'ShowHero', 'LoginBackdrops', 'HeroTrailers', 'ShowTop10', 'HoverPreview', 'UnwatchedDots'],
                 ints: ['HeroItemCount', 'HeroIntervalSeconds']
             };
 

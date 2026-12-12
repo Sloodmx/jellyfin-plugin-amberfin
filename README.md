@@ -8,14 +8,22 @@ A Plex-inspired skin for the Jellyfin web client, shipped as a server plugin.
 |---|---|
 | ![Library](assets/library.png) | ![Details](assets/details.png) |
 
+| Sign-in | Phone |
+|---|---|
+| ![Sign-in](assets/login.png) | ![Phone](assets/phone.png) |
+
 ## What it changes
 
-- Docked library sidebar on wide screens (Home, Favorites, every library, admin links for administrators)
-- Search box in the header
-- Spotlight carousel on the home page (recently added, random, or random unwatched), with logo, rating, genres, Play and More info
-- Darker palette with an amber accent (configurable), rounded posters, accent outline on hover
-- Details page with a full-width backdrop and a labelled Play button
-- The large "My Media" tiles are hidden on the home page (optional), since the sidebar lists the libraries
+- Design system: Plex charcoal palette, one amber accent (configurable), bundled Inter font, 8 px radii, soft shadows
+- Docked library sidebar on wide screens, search pill in the header
+- Home spotlight: full-bleed backdrop, title logo, rating, genres, Play and More info, progress dots, optional muted trailer (desktop only)
+- Top 10 row with large outlined numerals
+- Hover preview card (desktop): backdrop, logo, details and quick actions (play, watched, favorite)
+- Cards: lift and ring on hover, centred play button, unwatched dot, thin progress bar, "42 min left" on Continue Watching
+- Cinematic details page: no poster, title logo over the backdrop, quality chips (4K, HDR, Dolby Vision, Atmos, 5.1, CC), "Play S1:E4" on series
+- Sign-in page: centred card with the server name, optional blurred poster wall
+- Phone layout (stacked details, full-width Play) and TV layout (remote focus starts on the spotlight, visible focus rings, no hover features)
+- Page fade-in, image shimmer while loading, honours reduced motion
 
 Everything is scoped under one CSS class and the plugin never edits files on disk: disabling or uninstalling it gives the stock web client back at the next page load.
 

@@ -63,7 +63,33 @@ public class PluginConfiguration : BasePluginConfiguration
     public HeroSource HeroSource { get; set; } = HeroSource.Latest;
 
     /// <summary>
+    /// Gets or sets a value indicating whether the spotlight plays muted YouTube trailers (desktop only).
+    /// </summary>
+    public bool HeroTrailers { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the home page shows a Top 10 row.
+    /// </summary>
+    public bool ShowTop10 { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether hovering a poster opens a preview card (desktop only).
+    /// </summary>
+    public bool HoverPreview { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether unwatched movies and episodes get an accent dot.
+    /// </summary>
+    public bool UnwatchedDots { get; set; } = true;
+
+    /// <summary>
     /// Gets or sets a value indicating whether the large library tiles row on the home page is hidden.
     /// </summary>
     public bool HideMyMediaRow { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the sign-in page shows backdrops from the libraries.
+    /// Off by default: it reveals some titles of the libraries to visitors who are not signed in.
+    /// </summary>
+    public bool LoginBackdrops { get; set; }
 }

@@ -1,91 +1,201 @@
-/* Amberfin: a Plex-inspired skin for jellyfin-web.
-   Every rule is scoped under html.amberfin so disabling the plugin (or the
-   class) restores the stock look instantly. */
+/* Amberfin: a premium, Plex-inspired skin for jellyfin-web.
+   Every rule is scoped under html.amberfin, so removing that class (or
+   disabling the plugin) restores the stock look at once. */
 
+@font-face {
+  font-family: 'Amberfin Inter';
+  src: url('fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================================================
+   1. Design tokens
+   ========================================================================= */
 html.amberfin {
   --amb-accent: #e5a00d;
   --amb-accent-hover: #f0b52a;
+  --amb-accent-pressed: #c98a09;
   --amb-accent-rgb: 229 160 13;
-  --amb-bg: #0f1012;
-  --amb-bg-2: #16181b;
-  --amb-surface: #1f2226;
-  --amb-surface-2: #282c31;
-  --amb-border: rgba(255, 255, 255, 0.08);
-  --amb-text: #eaeaea;
-  --amb-text-2: rgba(255, 255, 255, 0.62);
-  --amb-sidebar-w: 236px;
-  --amb-header-h: 64px;
-  --amb-radius: 6px;
+  --amb-on-accent: #1a1304;
 
-  /* Feed the stock theme variables so every native widget follows. */
+  --amb-bg: #1f2326;
+  --amb-bg-rgb: 31 35 38;
+  --amb-bg-deep: #17191c;
+  --amb-surface: #282c30;
+  --amb-surface-2: #32373b;
+  --amb-border: #3c4146;
+  --amb-hairline: rgba(255, 255, 255, 0.07);
+  --amb-text: #f2f3f4;
+  --amb-text-2: #9ba0a4;
+  --amb-text-3: #6b7075;
+  --amb-success: #4caf50;
+  --amb-error: #e5484d;
+  --amb-scrim: rgba(0, 0, 0, 0.55);
+
+  --amb-font: 'Amberfin Inter', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --amb-radius-card: 6px;
+  --amb-radius: 8px;
+  --amb-radius-lg: 12px;
+  --amb-shadow-rest: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --amb-shadow-lift: 0 14px 32px rgba(0, 0, 0, 0.6);
+  --amb-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --amb-gutter: 40px;
+  --amb-sidebar-w: 240px;
+  --amb-top: 64px;
+
+  /* Feed the stock theme so native widgets follow. */
   --jf-palette-primary-main: var(--amb-accent);
   --jf-palette-primary-mainChannel: var(--amb-accent-rgb);
   --jf-palette-secondary-main: var(--amb-accent);
   --jf-palette-background-default: var(--amb-bg);
   --jf-palette-background-paper: var(--amb-surface);
-  --jf-palette-AppBar-defaultBg: var(--amb-bg);
+  --jf-palette-AppBar-defaultBg: var(--amb-bg-deep);
   --jf-palette-text-primary: var(--amb-text);
   --jf-palette-text-secondary: var(--amb-text-2);
-  --jf-card-borderRadius: var(--amb-radius);
+  --jf-palette-divider: var(--amb-hairline);
+  --jf-card-borderRadius: var(--amb-radius-card);
 
   background: var(--amb-bg);
   color: var(--amb-text-2);
+  font-family: var(--amb-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+@media (max-width: 800px) {
+  html.amberfin {
+    --amb-gutter: 16px;
+  }
+}
+
+html.amberfin body,
+html.amberfin button,
+html.amberfin input,
+html.amberfin select,
+html.amberfin textarea,
+html.amberfin .MuiTypography-root,
+html.amberfin .MuiButtonBase-root {
+  font-family: var(--amb-font) !important;
 }
 
 html.amberfin body {
-  background: radial-gradient(1200px 600px at 70% -10%, #23262b 0%, var(--amb-bg) 60%) fixed;
+  background: var(--amb-bg);
 }
-
 html.amberfin .backgroundContainer:not(.withBackdrop) {
-  background: transparent;
+  background: var(--amb-bg);
+}
+html.amberfin .backgroundContainer.withBackdrop {
+  background: linear-gradient(180deg, rgba(var(--amb-bg-rgb) / 0.55), rgba(var(--amb-bg-rgb) / 0.94) 55%, var(--amb-bg));
+  opacity: 1;
+}
+html.amberfin ::selection {
+  background: rgba(var(--amb-accent-rgb) / 0.35);
+  color: #fff;
+}
+html.amberfin * {
+  scrollbar-color: #3a3f44 transparent;
+}
+html.amberfin .emby-scroller,
+html.amberfin .scrollX {
+  scrollbar-width: none;
+}
+html.amberfin .emby-scroller::-webkit-scrollbar,
+html.amberfin .scrollX::-webkit-scrollbar {
+  display: none;
 }
 
-/* ---------- Header ---------- */
+/* =========================================================================
+   2. Header
+   ========================================================================= */
+html.amberfin .MuiAppBar-root,
 html.amberfin .skinHeader {
-  background: rgba(15, 16, 18, 0.92) !important;
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--amb-border);
+  background: rgba(23, 25, 28, 0.92) !important;
+  -webkit-backdrop-filter: saturate(140%) blur(20px);
+  backdrop-filter: saturate(140%) blur(20px);
+  border-bottom: 1px solid var(--amb-hairline);
   color: var(--amb-text);
+  box-shadow: none !important;
 }
-html.amberfin .skinHeader.semiTransparent {
-  background: linear-gradient(rgba(0, 0, 0, 0.7), transparent) !important;
-  border-bottom-color: transparent;
+html.amberfin .MuiAppBar-root > .MuiToolbar-root:first-child {
+  min-height: var(--amb-top);
+  gap: 0.5em;
 }
-html.amberfin .headerTop {
-  min-height: var(--amb-header-h);
-}
-html.amberfin .pageTitle {
-  color: var(--amb-text);
+html.amberfin .MuiAppBar-root .MuiButton-root {
+  color: var(--amb-text-2);
   font-weight: 600;
+  font-size: 15px;
+  text-transform: none;
+  letter-spacing: 0;
+  border-radius: var(--amb-radius);
 }
-html.amberfin .headerButton:hover {
-  color: var(--amb-accent) !important;
+html.amberfin .MuiAppBar-root .MuiStack-root > a:first-child {
+  color: var(--amb-text);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.2px;
 }
-html.amberfin .headerUserButtonRound img,
-html.amberfin .headerUserButton .material-icons {
-  border-radius: 50%;
+html.amberfin .MuiAppBar-root .MuiButton-root:hover,
+html.amberfin .MuiAppBar-root .MuiIconButton-root:hover {
+  color: var(--amb-text);
+  background: rgba(255, 255, 255, 0.06);
+}
+html.amberfin .MuiAppBar-root .MuiIconButton-root {
+  color: var(--amb-text-2);
+}
+html.amberfin .MuiAppBar-root .MuiAvatar-root {
+  width: 32px;
+  height: 32px;
+  background: var(--amb-surface-2);
+  color: var(--amb-text);
+  font-weight: 700;
+  font-size: 14px;
+}
+/* Library page sub-toolbar (tabs) */
+html.amberfin .MuiAppBar-root > .MuiToolbar-root + .MuiToolbar-root {
+  min-height: 48px;
+  border-top: 1px solid var(--amb-hairline);
+}
+html.amberfin .MuiTab-root {
+  color: var(--amb-text-2) !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  text-transform: none !important;
+  min-height: 48px !important;
+}
+html.amberfin .MuiTab-root.Mui-selected {
+  color: var(--amb-text) !important;
+}
+html.amberfin .MuiTabs-indicator {
+  background: var(--amb-accent) !important;
+  height: 2px !important;
 }
 
-/* Search box injected in the header */
+/* Search pill */
 html.amberfin .amb-search {
   display: flex;
   align-items: center;
-  gap: 0.5em;
-  margin: 0 1.2em;
-  padding: 0 0.9em;
-  height: 38px;
-  width: min(420px, 34vw);
-  border-radius: 19px;
-  background: rgba(255, 255, 255, 0.08);
+  gap: 8px;
+  margin: 0 12px;
+  padding: 0 14px;
+  height: 36px;
+  width: 260px;
+  border-radius: 999px;
+  background: var(--amb-surface-2);
   border: 1px solid transparent;
-  transition: background 0.15s, border-color 0.15s;
+  transition: width 0.2s var(--amb-ease), border-color 0.15s, background 0.15s;
+  cursor: text;
 }
 html.amberfin .amb-search:focus-within {
-  background: rgba(255, 255, 255, 0.13);
-  border-color: rgba(var(--amb-accent-rgb) / 0.6);
+  width: min(420px, 34vw);
+  border-color: var(--amb-accent);
+  background: #383d42;
 }
 html.amberfin .amb-search .material-icons {
-  font-size: 20px;
+  font-size: 18px;
   color: var(--amb-text-2);
 }
 html.amberfin .amb-search input {
@@ -95,37 +205,28 @@ html.amberfin .amb-search input {
   border: 0;
   outline: 0;
   color: var(--amb-text);
-  font: inherit;
-  font-size: 0.95em;
+  font: 500 14px var(--amb-font);
 }
 html.amberfin .amb-search input::placeholder {
-  color: var(--amb-text-2);
+  color: var(--amb-text-3);
+}
+html.amberfin .amb-search input::-webkit-search-cancel-button {
+  filter: invert(0.7);
 }
 html.amberfin.amb-has-search .headerSearchButton,
 html.amberfin.amb-has-search .amb-search-native {
   display: none !important;
 }
-
-/* ---------- Header (new MUI layout) ---------- */
-html.amberfin .MuiAppBar-root {
-  background: rgba(15, 16, 18, 0.92) !important;
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--amb-border);
-  color: var(--amb-text);
-}
-html.amberfin .MuiAppBar-root .MuiToolbar-root {
-  gap: 0.5em;
-}
-html.amberfin .MuiAppBar-root .MuiButton-root:hover,
-html.amberfin .MuiAppBar-root .MuiIconButton-root:hover {
-  color: var(--amb-accent);
-  background: rgba(255, 255, 255, 0.06);
-}
-html.amberfin .amb-hidden {
+html.amberfin body.amb-nodock .amb-search {
   display: none !important;
 }
+html.amberfin.amb-has-search body.amb-nodock .amb-search-native {
+  display: inline-flex !important;
+}
 
-/* ---------- Sidebar ---------- */
+/* =========================================================================
+   3. Sidebar
+   ========================================================================= */
 html.amberfin .amb-sidebar {
   display: none;
 }
@@ -135,286 +236,1082 @@ html.amberfin .amb-sidebar {
     flex-direction: column;
     position: fixed;
     left: 0;
-    top: var(--amb-top, 48px);
+    top: var(--amb-top-px, 64px);
     bottom: 0;
     width: var(--amb-sidebar-w);
-    padding: 0.8em 0.7em 1.5em;
+    padding: 16px 12px 24px;
     box-sizing: border-box;
     overflow-y: auto;
-    scrollbar-width: thin;
-    background: var(--amb-bg-2);
-    border-right: 1px solid var(--amb-border);
+    scrollbar-width: none;
+    background: var(--amb-bg-deep);
+    border-right: 1px solid var(--amb-hairline);
     z-index: 1000;
   }
   html.amberfin.amb-dock body:not(.amb-nodock) #reactRoot {
     padding-left: var(--amb-sidebar-w);
     box-sizing: border-box;
   }
-  /* The libraries are in the sidebar now: drop the duplicates in the header. */
   html.amberfin.amb-dock body:not(.amb-nodock) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a:not(:first-child),
   html.amberfin.amb-dock body:not(.amb-nodock) .skinHeader .mainDrawerButton {
     display: none !important;
   }
+  html.amberfin.amb-dock body:not(.amb-nodock) .MuiAppBar-root > .MuiToolbar-root + .MuiToolbar-root {
+    padding-left: calc(var(--amb-sidebar-w) + 24px);
+  }
 }
 html.amberfin .amb-nav-title {
-  color: var(--amb-text-2);
-  font-size: 0.7em;
-  font-weight: 600;
-  letter-spacing: 0.09em;
+  color: var(--amb-text-3);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin: 1.5em 0 0.45em 0.95em;
+  margin: 22px 0 8px 14px;
 }
 html.amberfin .amb-nav-link {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.85em;
-  padding: 0.6em 0.95em;
+  gap: 14px;
+  height: 40px;
+  padding: 0 14px;
   margin: 1px 0;
   border-radius: var(--amb-radius);
   color: var(--amb-text-2);
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: background 0.12s, color 0.12s;
+  transition: background 0.15s, color 0.15s;
 }
 html.amberfin .amb-nav-link .material-icons {
-  font-size: 1.35em;
+  font-size: 21px;
   flex: none;
 }
 html.amberfin .amb-nav-link:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--amb-text);
 }
 html.amberfin .amb-nav-link.is-active {
-  background: rgba(var(--amb-accent-rgb) / 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--amb-text);
+}
+html.amberfin .amb-nav-link.is-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--amb-accent);
+}
+html.amberfin .amb-nav-link.is-active .material-icons {
   color: var(--amb-accent);
 }
 
-/* Legacy drawer, still used by the classic layout on small screens */
-html.amberfin .mainDrawer {
-  background: var(--amb-bg-2) !important;
+/* Phone drawer and dashboard drawer (MUI) */
+html.amberfin .MuiDrawer-paper {
+  background: var(--amb-bg-deep) !important;
+  background-image: none !important;
+  border-right: 1px solid var(--amb-hairline) !important;
+  color: var(--amb-text);
 }
-html.amberfin .sidebarHeader {
-  color: var(--amb-text-2);
-  font-size: 0.72em;
+html.amberfin .MuiDrawer-paper .MuiListItemButton-root {
+  border-radius: var(--amb-radius);
+  margin: 1px 8px;
+}
+html.amberfin .MuiDrawer-paper .MuiListItemText-primary {
   font-weight: 600;
+  font-size: 14px;
+}
+html.amberfin .MuiDrawer-paper .Mui-selected {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+html.amberfin .MuiDrawer-paper .Mui-selected .MuiListItemIcon-root,
+html.amberfin .MuiDrawer-paper .Mui-selected .MuiSvgIcon-root {
+  color: var(--amb-accent) !important;
+}
+html.amberfin .MuiDrawer-paper .MuiListSubheader-root {
+  background: transparent;
+  color: var(--amb-text-3);
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+html.amberfin .MuiDivider-root {
+  border-color: var(--amb-hairline);
+}
+html.amberfin .MuiMenu-paper,
+html.amberfin .MuiPopover-paper {
+  background: var(--amb-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--amb-hairline);
+  border-radius: var(--amb-radius-lg) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55) !important;
+}
+html.amberfin .MuiMenuItem-root {
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  margin: 0 6px;
+}
+html.amberfin .mainDrawer {
+  background: var(--amb-bg-deep) !important;
+}
 html.amberfin .navMenuOption-selected {
-  background: rgba(var(--amb-accent-rgb) / 0.14) !important;
-  color: var(--amb-accent) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--amb-text) !important;
 }
 
-/* ---------- Section titles and rows ---------- */
+/* =========================================================================
+   4. Page transitions and image loading
+   ========================================================================= */
+@keyframes amb-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes amb-shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+html.amberfin .amb-page-enter {
+  animation: amb-page-in 0.25s ease-out both;
+}
+html.amberfin .cardImageContainer.lazy:not(.lazy-image-fadein-fast),
+html.amberfin .amb-skeleton {
+  background-color: var(--amb-surface) !important;
+  background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent) !important;
+  background-size: 200% 100% !important;
+  animation: amb-shimmer 1.4s linear infinite;
+}
+html.amberfin .lazy-image-fadein-fast {
+  animation-duration: 0.3s !important;
+}
+
+/* =========================================================================
+   5. Rows and section titles
+   ========================================================================= */
+html.amberfin .homePage .verticalSection,
+html.amberfin .homePage .section6 {
+  margin-bottom: 32px;
+}
+html.amberfin .sectionTitleContainer {
+  padding-top: 0;
+  margin-bottom: 12px;
+}
 html.amberfin .sectionTitle,
 html.amberfin .sectionTitle-cards {
   color: var(--amb-text);
-  font-size: 1.15em;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  margin: 0;
 }
-html.amberfin .sectionTitleTextButton .material-icons,
-html.amberfin .sectionTitleButton {
+html.amberfin .sectionTitleTextButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+html.amberfin .sectionTitleTextButton .material-icons {
   color: var(--amb-text-2);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s, transform 0.2s var(--amb-ease), color 0.15s;
+}
+html.amberfin .verticalSection:hover .sectionTitleTextButton .material-icons,
+html.amberfin .sectionTitleTextButton:focus .material-icons {
+  opacity: 1;
+  transform: none;
 }
 html.amberfin .sectionTitleTextButton:hover .sectionTitle,
 html.amberfin .sectionTitleTextButton:hover .material-icons {
   color: var(--amb-accent);
 }
-html.amberfin .homePage .verticalSection {
-  margin-bottom: 1.2em;
+html.amberfin .homeSectionsContainer .padded-left {
+  padding-left: var(--amb-gutter) !important;
 }
-html.amberfin .emby-scroller {
-  scrollbar-width: none;
+html.amberfin .homeSectionsContainer .padded-right {
+  padding-right: var(--amb-gutter) !important;
+}
+html.amberfin .homeSectionsContainer .emby-scroller {
+  padding-left: var(--amb-gutter) !important;
+  padding-right: var(--amb-gutter) !important;
+  scroll-padding-left: var(--amb-gutter);
+}
+html.amberfin .emby-scroller .itemsContainer {
+  padding-top: 8px;
+  padding-bottom: 14px;
+}
+/* Row scroll arrows: full-height gradient zones, visible on row hover */
+html.amberfin .emby-scrollbuttons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding: 0 !important;
+  display: block !important;
 }
 html.amberfin .emby-scrollbuttons-button {
-  background: rgba(0, 0, 0, 0.55) !important;
-  border-radius: 50%;
-  color: var(--amb-text) !important;
+  pointer-events: auto;
+  position: absolute !important;
+  top: 44px;
+  bottom: 34px;
+  width: 52px !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  opacity: 0;
+  color: #fff !important;
+  background: linear-gradient(90deg, rgba(var(--amb-bg-rgb) / 0.95), transparent) !important;
+  transition: opacity 0.2s;
+  z-index: 5;
+}
+html.amberfin .emby-scrollbuttons-button:last-child {
+  right: 0;
+  background: linear-gradient(270deg, rgba(var(--amb-bg-rgb) / 0.95), transparent) !important;
+}
+html.amberfin .emby-scrollbuttons-button:first-child {
+  left: 0;
+}
+html.amberfin .verticalSection:hover .emby-scrollbuttons-button:not([disabled]),
+html.amberfin .section6:hover .emby-scrollbuttons-button:not([disabled]) {
+  opacity: 1;
+}
+html.amberfin .emby-scrollbuttons-button .material-icons {
+  font-size: 30px;
+}
+html.amberfin .verticalSection,
+html.amberfin .section6 {
+  position: relative;
 }
 
-/* Hide the big "My Media" tiles: the sidebar already lists the libraries. */
-html.amberfin.amb-hide-mymedia .homePage .section0:has(.overflowBackdropCard[data-type='CollectionFolder']) {
+/* Hide the large "My Media" tiles row (the sidebar lists the libraries) */
+html.amberfin.amb-hide-mymedia .homePage .section0:has(.overflowBackdropCard[data-type='CollectionFolder']),
+html.amberfin.amb-hide-mymedia .homePage .section0:has(.overflowBackdropCard[data-type='UserView']) {
   display: none;
 }
 
-/* ---------- Cards ---------- */
-html.amberfin .cardScalable,
+/* =========================================================================
+   6. Cards
+   ========================================================================= */
+html.amberfin .cardBox {
+  margin: 6px !important;
+  border: 0 !important;
+  transition: transform 0.2s var(--amb-ease);
+}
+html.amberfin .cardScalable {
+  border-radius: var(--amb-radius-card) !important;
+  overflow: hidden;
+  background: var(--amb-surface);
+  box-shadow: var(--amb-shadow-rest);
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  transition: box-shadow 0.2s var(--amb-ease), outline-color 0.15s;
+}
 html.amberfin .cardImageContainer,
 html.amberfin .cardContent,
 html.amberfin .cardOverlayContainer,
 html.amberfin .blurhash-canvas {
-  border-radius: var(--amb-radius) !important;
+  border-radius: var(--amb-radius-card) !important;
 }
-html.amberfin .cardScalable {
-  overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-  outline: 2px solid transparent;
-  outline-offset: 2px;
-  transition: outline-color 0.15s, transform 0.15s;
+html.amberfin .defaultCardBackground {
+  background: var(--amb-surface-2) !important;
 }
-@media (hover: hover) and (pointer: fine) {
-  html.amberfin .card-hoverable:hover .cardScalable {
-    outline-color: var(--amb-accent);
-  }
-  html.amberfin .card-hoverable:hover .cardImageContainer {
-    filter: brightness(0.72);
-  }
+html.amberfin .cardImageIcon {
+  color: var(--amb-text-3);
 }
-html.amberfin .card:focus .cardScalable,
-html.amberfin .card.show-focus:focus .cardBox {
-  outline-color: var(--amb-accent);
-}
-html.amberfin .card:focus .cardBox {
-  transform: none;
-  border-color: transparent;
-}
+
+/* Overlay: dim + centred round play, small actions bottom-left */
 html.amberfin .cardOverlayContainer {
+  background: rgba(0, 0, 0, 0.4) !important;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+html.amberfin .cardOverlayFab-primary {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 48px !important;
+  height: 48px !important;
+  margin: -24px 0 0 -24px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: var(--amb-scrim) !important;
+  color: #fff !important;
+  border: 0 !important;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+html.amberfin .cardOverlayFab-primary .material-icons {
+  font-size: 30px !important;
+}
+html.amberfin .cardOverlayFab-primary:hover {
+  background: var(--amb-accent) !important;
+  color: var(--amb-on-accent) !important;
+  transform: scale(1.06);
+}
+html.amberfin .cardOverlayButton-br {
+  left: 6px;
+  right: auto !important;
+  bottom: 6px !important;
+}
+html.amberfin .cardOverlayButton-br .cardOverlayButton {
+  padding: 6px !important;
+  color: #fff !important;
+}
+html.amberfin .cardOverlayButton-br .cardOverlayButton .material-icons {
+  font-size: 20px !important;
+}
+html.amberfin .cardOverlayButton-br .cardOverlayButton:hover {
+  color: var(--amb-accent) !important;
   background: transparent !important;
 }
-html.amberfin .cardOverlayButton-hover {
-  color: #fff;
+html.amberfin.amb-mouse .card-hoverable:hover .cardBox {
+  transform: scale(1.05);
 }
-html.amberfin .cardOverlayFab-primary,
-html.amberfin .cardOverlayContainer .cardOverlayButton[data-action='resume'],
-html.amberfin .cardOverlayContainer .cardOverlayButton[data-action='play'] {
-  background: var(--amb-accent) !important;
-  color: #111 !important;
+html.amberfin.amb-mouse .card-hoverable:hover .cardScalable {
+  box-shadow: var(--amb-shadow-lift);
+  outline-color: rgba(255, 255, 255, 0.9);
 }
+html.amberfin.amb-mouse .card-hoverable:hover .cardOverlayContainer {
+  opacity: 1;
+}
+html.amberfin .card:focus .cardBox,
+html.amberfin .card.show-focus:focus .cardBox {
+  transform: scale(1.05);
+  border: 0;
+}
+html.amberfin .card:focus .cardScalable,
+html.amberfin .card.show-focus:focus .cardScalable {
+  outline: 3px solid var(--amb-accent);
+  box-shadow: var(--amb-shadow-lift);
+}
+
+/* Text under cards */
 html.amberfin .cardText {
   text-align: left !important;
-  padding-left: 0.15em !important;
-  padding-right: 0.15em !important;
+  padding-left: 2px !important;
+  padding-right: 2px !important;
 }
 html.amberfin .cardText-first {
   color: var(--amb-text);
-  font-weight: 500;
-  padding-top: 0.55em !important;
+  font-size: 14px;
+  font-weight: 600;
+  padding-top: 8px !important;
+}
+html.amberfin .cardText-first a {
+  color: inherit;
 }
 html.amberfin .cardText-secondary {
   color: var(--amb-text-2);
-  font-size: 0.86em;
+  font-size: 13px;
+  font-weight: 400;
+}
+html.amberfin .personCard .cardText {
+  text-align: center !important;
+}
+
+/* Progress, unwatched dot, counts */
+html.amberfin .itemProgressBar,
+html.amberfin .cardProgressBar {
+  height: 3px !important;
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-radius: 0 !important;
 }
 html.amberfin .itemProgressBarForeground,
 html.amberfin .itemProgressBarForeground-recording {
   background-color: var(--amb-accent) !important;
 }
-html.amberfin .itemProgressBar {
-  height: 4px;
-  background: rgba(0, 0, 0, 0.55);
+html.amberfin .cardIndicators {
+  top: 7px !important;
+  right: 7px !important;
 }
-html.amberfin .countIndicator,
-html.amberfin .playedIndicator,
-html.amberfin .indicator {
+html.amberfin .playedIndicator {
+  background: rgba(0, 0, 0, 0.6) !important;
+  color: #fff !important;
+  width: 22px !important;
+  height: 22px !important;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+html.amberfin .playedIndicator .material-icons {
+  font-size: 15px !important;
+}
+html.amberfin .countIndicator {
   background: var(--amb-accent) !important;
-  color: #111 !important;
+  color: var(--amb-on-accent) !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  min-width: 22px !important;
+  height: 22px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
-html.amberfin .defaultCardBackground {
-  background: var(--amb-surface-2) !important;
+html.amberfin .amb-unwatched-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--amb-accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+  pointer-events: none;
+}
+html.amberfin .amb-badge-new {
+  position: absolute;
+  left: 7px;
+  top: 7px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--amb-accent);
+  color: var(--amb-on-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  z-index: 2;
+  pointer-events: none;
+}
+html.amberfin .amb-time-left {
+  color: var(--amb-text-2);
+  font-size: 13px;
 }
 
-/* ---------- Buttons ---------- */
+/* Person cards: round avatars */
+html.amberfin .personCard .cardScalable,
+html.amberfin .personCard .cardImageContainer,
+html.amberfin .personCard .blurhash-canvas,
+html.amberfin .personCard .cardOverlayContainer {
+  border-radius: 50% !important;
+}
+
+/* =========================================================================
+   7. Top 10 row
+   ========================================================================= */
+html.amberfin .amb-top10 {
+  margin: 0 0 32px;
+}
+html.amberfin .amb-top10-title {
+  color: var(--amb-text);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  margin: 0 0 12px;
+  padding: 0 var(--amb-gutter);
+}
+html.amberfin .amb-top10-track {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 8px var(--amb-gutter) 14px;
+}
+html.amberfin .amb-top10-track::-webkit-scrollbar {
+  display: none;
+}
+html.amberfin .amb-top10-item {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  width: 232px;
+  height: 210px;
+  text-decoration: none;
+}
+html.amberfin .amb-top10-item:nth-child(10) {
+  width: 300px;
+}
+html.amberfin .amb-top10-num {
+  position: absolute;
+  left: 0;
+  bottom: -18px;
+  font-size: 210px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -14px;
+  color: var(--amb-bg);
+  -webkit-text-stroke: 4px #5a5f64;
+  paint-order: stroke fill;
+  user-select: none;
+  transition: -webkit-text-stroke-color 0.2s;
+}
+html.amberfin .amb-top10-item:hover .amb-top10-num,
+html.amberfin .amb-top10-item:focus .amb-top10-num {
+  -webkit-text-stroke-color: var(--amb-accent);
+}
+html.amberfin .amb-top10-poster {
+  position: relative;
+  margin-left: auto;
+  width: 140px;
+  height: 210px;
+  border-radius: var(--amb-radius-card);
+  background: var(--amb-surface) center / cover no-repeat;
+  box-shadow: var(--amb-shadow-rest);
+  outline: 2px solid transparent;
+  transition: transform 0.2s var(--amb-ease), box-shadow 0.2s, outline-color 0.15s;
+}
+html.amberfin .amb-top10-item:hover .amb-top10-poster,
+html.amberfin .amb-top10-item:focus .amb-top10-poster {
+  transform: scale(1.05);
+  box-shadow: var(--amb-shadow-lift);
+  outline-color: rgba(255, 255, 255, 0.9);
+}
+
+/* =========================================================================
+   8. Hover preview card (desktop)
+   ========================================================================= */
+html.amberfin .amb-preview {
+  position: fixed;
+  z-index: 1500;
+  width: 340px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--amb-surface);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  opacity: 0;
+  transform: scale(0.92);
+  transform-origin: center;
+  transition: opacity 0.18s ease, transform 0.22s var(--amb-ease);
+  pointer-events: none;
+  color: var(--amb-text);
+}
+html.amberfin .amb-preview.is-open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+html.amberfin .amb-preview-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: var(--amb-surface-2) center / cover no-repeat;
+}
+html.amberfin .amb-preview-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--amb-surface) 0%, transparent 55%);
+}
+html.amberfin .amb-preview-logo {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  max-width: 60%;
+  max-height: 56px;
+  object-fit: contain;
+  object-position: left bottom;
+  z-index: 1;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+}
+html.amberfin .amb-preview-body {
+  padding: 12px 16px 16px;
+}
+html.amberfin .amb-preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+html.amberfin .amb-preview-actions .amb-btn {
+  height: 36px;
+  padding: 0 14px 0 10px;
+  font-size: 14px;
+}
+html.amberfin .amb-preview-actions .amb-btn .material-icons {
+  font-size: 22px;
+}
+html.amberfin .amb-preview-actions .amb-icon-btn {
+  width: 36px;
+  height: 36px;
+}
+html.amberfin .amb-preview-actions .amb-icon-btn .material-icons {
+  font-size: 20px;
+}
+html.amberfin .amb-preview-actions .amb-icon-btn:last-child {
+  margin-left: auto;
+}
+html.amberfin .amb-preview-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+html.amberfin .amb-preview .amb-meta {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+html.amberfin .amb-preview-overview {
+  color: var(--amb-text-2);
+  font-size: 13px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+}
+html.amberfin .amb-preview-genres {
+  color: var(--amb-text-2);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* =========================================================================
+   9. Buttons, chips, meta line
+   ========================================================================= */
+html.amberfin .amb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 26px 0 20px;
+  border: 0;
+  border-radius: var(--amb-radius);
+  font: 700 15px var(--amb-font);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s, transform 0.1s, color 0.15s;
+}
+html.amberfin .amb-btn .material-icons {
+  font-size: 26px;
+}
+html.amberfin .amb-btn:active {
+  transform: scale(0.98);
+}
+html.amberfin .amb-btn-primary {
+  background: var(--amb-accent);
+  color: var(--amb-on-accent);
+}
+html.amberfin .amb-btn-primary:hover {
+  background: var(--amb-accent-hover);
+}
+html.amberfin .amb-btn-primary:active {
+  background: var(--amb-accent-pressed);
+}
+html.amberfin .amb-btn-ghost {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html.amberfin .amb-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+html.amberfin .amb-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--amb-radius);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+html.amberfin .amb-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+html.amberfin .amb-icon-btn.is-on {
+  color: var(--amb-accent);
+}
+html.amberfin .amb-icon-btn .material-icons {
+  font-size: 22px;
+}
+html.amberfin .amb-btn:focus-visible,
+html.amberfin .amb-icon-btn:focus-visible,
+html.amberfin .amb-nav-link:focus-visible {
+  outline: 2px solid var(--amb-accent);
+  outline-offset: 2px;
+}
+html.amberfin .amb-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  color: var(--amb-text-2);
+  font-size: 14px;
+  font-weight: 500;
+}
+html.amberfin .amb-meta > .amb-dot {
+  white-space: nowrap;
+}
+html.amberfin .amb-meta > .amb-dot::before {
+  content: '\00b7';
+  margin-right: 10px;
+  color: var(--amb-text-3);
+}
+html.amberfin .amb-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 5px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 3px;
+  color: var(--amb-text);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+html.amberfin .amb-star {
+  color: var(--amb-accent);
+}
+
+/* Stock buttons */
 html.amberfin .button-submit,
 html.amberfin .emby-button.button-submit {
   background: var(--amb-accent) !important;
-  color: #111 !important;
-  font-weight: 600;
-  border-radius: 4px;
+  color: var(--amb-on-accent) !important;
+  font-weight: 700;
+  border-radius: var(--amb-radius);
 }
 html.amberfin .button-submit:hover {
   background: var(--amb-accent-hover) !important;
 }
 html.amberfin .raised:not(.button-submit),
 html.amberfin .fab {
-  border-radius: 4px;
+  border-radius: var(--amb-radius);
+  background: var(--amb-surface-2);
+  color: var(--amb-text);
 }
-html.amberfin .emby-tab-button-active,
-html.amberfin .emby-tab-button.emby-button-active {
-  color: var(--amb-accent) !important;
-  border-bottom: 2px solid var(--amb-accent);
+html.amberfin .raised:not(.button-submit):hover {
+  background: #3d4247;
 }
 html.amberfin .emby-tab-button {
   color: var(--amb-text-2);
-  font-weight: 500;
+  font-weight: 600;
 }
 html.amberfin .emby-tab-button:hover {
   color: var(--amb-text);
+}
+html.amberfin .emby-tab-button-active,
+html.amberfin .emby-tab-button.emby-button-active {
+  color: var(--amb-text) !important;
+  box-shadow: inset 0 -2px 0 var(--amb-accent);
 }
 html.amberfin .emby-checkbox:checked + span + .checkboxOutline,
 html.amberfin .emby-checkbox:checked + .checkboxLabel + .checkboxOutline {
   background-color: var(--amb-accent) !important;
   border-color: var(--amb-accent) !important;
 }
+html.amberfin .emby-checkbox:checked + span + .checkboxOutline .checkboxIcon-checked {
+  color: var(--amb-on-accent) !important;
+}
+html.amberfin .emby-select-withcolor,
+html.amberfin .emby-input,
+html.amberfin .emby-textarea {
+  background: var(--amb-surface-2);
+  border: 1px solid transparent;
+  border-radius: var(--amb-radius);
+  color: var(--amb-text);
+}
 html.amberfin .emby-input:focus,
 html.amberfin .emby-select-withcolor:focus,
 html.amberfin .emby-textarea:focus {
   border-color: var(--amb-accent) !important;
 }
-html.amberfin .emby-select-withcolor,
-html.amberfin .emby-input,
-html.amberfin .emby-textarea {
-  background: var(--amb-surface);
-  border-color: var(--amb-border);
-  border-radius: 4px;
+html.amberfin .inputLabelFocused,
+html.amberfin .selectLabelFocused,
+html.amberfin .textareaLabelFocused {
+  color: var(--amb-accent) !important;
 }
 
-/* ---------- Item detail page ---------- */
-html.amberfin .itemDetailPage .detailPageWrapperContainer {
-  background: transparent;
+/* =========================================================================
+   10. Home spotlight
+   ========================================================================= */
+html.amberfin .amb-hero {
+  container-type: size;
+  position: relative;
+  height: clamp(420px, 66vh, 760px);
+  margin: 0 0 8px;
+  overflow: hidden;
+  color: #fff;
+  background: var(--amb-bg);
+}
+html.amberfin .amb-hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
+html.amberfin .amb-hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease;
+}
+html.amberfin .amb-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 22%;
+  transform: scale(1.02);
+  transition: transform 10s linear, opacity 0.8s ease;
+}
+html.amberfin .amb-hero-slide.is-active .amb-hero-bg {
+  transform: scale(1.08);
+}
+html.amberfin .amb-hero-video {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 177.78cqh);
+  height: max(100cqh, 56.25cqw);
+  transform: translate(-50%, -50%) scale(1.12);
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+html.amberfin .amb-hero-slide.is-trailer .amb-hero-video {
+  opacity: 1;
+}
+html.amberfin .amb-hero-slide.is-trailer .amb-hero-bg {
+  opacity: 0;
+}
+html.amberfin .amb-hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--amb-bg) 0%, rgba(var(--amb-bg-rgb) / 0.72) 32%, rgba(var(--amb-bg-rgb) / 0.15) 62%, transparent 78%),
+    linear-gradient(0deg, var(--amb-bg) 0%, rgba(var(--amb-bg-rgb) / 0.5) 22%, transparent 45%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, transparent 18%);
+}
+html.amberfin .amb-hero-body {
+  position: absolute;
+  left: var(--amb-gutter);
+  bottom: 15%;
+  width: min(560px, 44%);
+  z-index: 2;
+}
+html.amberfin .amb-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: var(--amb-accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+html.amberfin .amb-hero-logo {
+  display: block;
+  max-width: min(420px, 100%);
+  max-height: 150px;
+  margin-bottom: 18px;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.55));
+}
+html.amberfin .amb-hero-title {
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.04;
+  margin: 0 0 14px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+}
+html.amberfin .amb-hero .amb-meta {
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 14px;
+}
+html.amberfin .amb-hero-overview {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 15px;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0 0 24px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+html.amberfin .amb-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+html.amberfin .amb-hero-side {
+  position: absolute;
+  right: var(--amb-gutter);
+  bottom: 15%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 2;
+}
+html.amberfin .amb-hero-dots {
+  display: flex;
+  gap: 6px;
+}
+html.amberfin .amb-hero-dots button {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.32);
+  cursor: pointer;
+  transition: width 0.3s var(--amb-ease), background 0.3s;
+}
+html.amberfin .amb-hero-dots button.is-active {
+  width: 30px;
+  background: rgba(255, 255, 255, 0.28);
+}
+html.amberfin .amb-hero-dots button.is-active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--amb-accent);
+  transform-origin: left;
+  animation: amb-dot var(--amb-hero-interval, 9s) linear forwards;
+}
+html.amberfin .amb-hero.is-paused .amb-hero-dots button.is-active::after {
+  animation-play-state: paused;
+}
+@keyframes amb-dot {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+html.amberfin .amb-hero-mute {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(0, 0, 0, 0.25);
+  display: none;
+}
+html.amberfin .amb-hero.has-trailer .amb-hero-mute {
+  display: inline-flex;
+}
+html.amberfin .homePage.amb-with-hero {
+  padding-top: 0 !important;
+}
+html.amberfin .amb-hero + .homeSectionsContainer,
+html.amberfin .amb-hero + .amb-top10 {
+  margin-top: -64px;
+}
+html.amberfin .homePage.amb-with-hero .homeSectionsContainer,
+html.amberfin .homePage.amb-with-hero .amb-top10 {
+  position: relative;
+  z-index: 3;
+}
+
+/* =========================================================================
+   11. Details page
+   ========================================================================= */
+html.amberfin .itemDetailPage {
+  --amb-detail-h: clamp(460px, 72vh, 820px);
 }
 html.amberfin .itemBackdrop {
-  height: 62vh;
+  position: relative;
+  height: var(--amb-detail-h) !important;
   background-size: cover;
   background-position: center 20%;
-  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html.amberfin .itemBackdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(var(--amb-bg-rgb) / 0.97) 0%, rgba(var(--amb-bg-rgb) / 0.75) 30%, rgba(var(--amb-bg-rgb) / 0.2) 60%, transparent 80%),
+    linear-gradient(0deg, var(--amb-bg) 2%, rgba(var(--amb-bg-rgb) / 0.6) 24%, transparent 55%);
 }
 html.amberfin .detailPagePrimaryContainer,
-html.amberfin .detailRibbon {
+html.amberfin .detailRibbon,
+html.amberfin .detailPageWrapperContainer {
   background: transparent !important;
+}
+html.amberfin .itemDetailPage .detailLogo {
+  display: none !important;
+}
+html.amberfin .detailImageContainer .card .cardScalable {
+  border-radius: var(--amb-radius) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
 }
 html.amberfin .itemName.infoText,
 html.amberfin .parentName {
   color: #fff;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.5px;
 }
-html.amberfin .detailImageContainer .card .cardScalable {
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+html.amberfin .itemDetailPage .amb-detail-logo {
+  display: block;
+  max-width: min(480px, 90%);
+  max-height: 150px;
+  margin: 0 0 12px;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.6));
 }
-html.amberfin .mainDetailButtons .detailButton {
-  border-radius: 4px;
-}
-html.amberfin .mainDetailButtons .btnPlay,
-html.amberfin .mainDetailButtons .btnResume {
-  background: var(--amb-accent) !important;
-  color: #111 !important;
-  padding: 0.35em 1.3em 0.35em 0.9em !important;
-}
-html.amberfin .mainDetailButtons .btnPlay .detailButton-content,
-html.amberfin .mainDetailButtons .btnResume .detailButton-content {
-  flex-direction: row;
-  gap: 0.35em;
-}
-html.amberfin .mainDetailButtons .btnPlay .detailButton-icon,
-html.amberfin .mainDetailButtons .btnResume .detailButton-icon {
-  color: #111;
-}
-html.amberfin .mainDetailButtons .detailButton:not(.btnPlay):not(.btnResume) {
-  background: rgba(255, 255, 255, 0.1);
-}
-html.amberfin .mainDetailButtons .detailButton:not(.btnPlay):not(.btnResume):hover {
-  background: rgba(255, 255, 255, 0.18);
+html.amberfin .itemDetailPage.amb-has-logo .nameContainer .itemName:not(.originalTitle),
+html.amberfin .itemDetailPage.amb-has-logo .nameContainer .parentName {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
 }
 html.amberfin .itemMiscInfo,
 html.amberfin .itemMiscInfo-primary {
   color: var(--amb-text-2);
+  font-size: 14px;
+  font-weight: 500;
+}
+html.amberfin .mediaInfoOfficialRating {
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 3px !important;
+  padding: 0 5px !important;
+  font-size: 12px !important;
+  font-weight: 700;
+  color: var(--amb-text) !important;
 }
 html.amberfin .starRatingContainer .material-icons,
-html.amberfin .mediaInfoCriticRating {
-  color: var(--amb-accent);
+html.amberfin .starIcon {
+  color: var(--amb-accent) !important;
+}
+html.amberfin .amb-detail-chips {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 0;
+}
+html.amberfin .itemDetailPage .tagline {
+  color: var(--amb-text-2);
+  font-style: italic;
+  font-size: 16px;
+}
+html.amberfin .itemDetailPage .overview-controls,
+html.amberfin .itemDetailPage .itemOverview {
+  color: var(--amb-text);
+  font-size: 15px;
+  line-height: 1.55;
 }
 html.amberfin .itemGenres a,
 html.amberfin .itemTags a,
@@ -425,215 +1322,230 @@ html.amberfin .itemDetailsGroup a:hover,
 html.amberfin .overview-expand {
   color: var(--amb-accent) !important;
 }
-html.amberfin .overview-controls .emby-button,
-html.amberfin .itemOverview {
-  color: var(--amb-text);
-}
-html.amberfin .personCard .cardScalable {
-  border-radius: 50% !important;
-}
-html.amberfin .personCard .cardImageContainer,
-html.amberfin .personCard .blurhash-canvas {
-  border-radius: 50% !important;
-}
-html.amberfin .personCard .cardText {
-  text-align: center !important;
+html.amberfin .itemDetailsGroup .label {
+  color: var(--amb-text-3);
+  font-weight: 600;
 }
 
-/* ---------- Spotlight hero on the home page ---------- */
-html.amberfin .amb-hero {
-  position: relative;
-  height: min(58vh, 560px);
-  min-height: 360px;
-  margin: 0 0 1.6em;
-  overflow: hidden;
-  color: #fff;
-}
-html.amberfin .amb-hero-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.8s ease;
-  pointer-events: none;
-}
-html.amberfin .amb-hero-slide.is-active {
-  opacity: 1;
-  pointer-events: auto;
-}
-html.amberfin .amb-hero-bg {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center 20%;
-  transform: scale(1.03);
-  transition: transform 9s linear;
-}
-html.amberfin .amb-hero-slide.is-active .amb-hero-bg {
-  transform: scale(1.09);
-}
-html.amberfin .amb-hero-shade {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(15, 16, 18, 0.95) 0%, rgba(15, 16, 18, 0.55) 42%, transparent 75%),
-    linear-gradient(0deg, var(--amb-bg) 0%, transparent 40%);
-}
-html.amberfin .amb-hero-body {
-  position: absolute;
-  left: 3.3%;
-  bottom: 14%;
-  width: min(560px, 46%);
-}
-html.amberfin .amb-hero-logo {
-  display: block;
-  max-width: min(420px, 100%);
-  max-height: 130px;
-  margin-bottom: 0.9em;
-  object-fit: contain;
-  object-position: left bottom;
-}
-html.amberfin .amb-hero-title {
-  font-size: 2.6em;
-  font-weight: 800;
-  line-height: 1.05;
-  margin: 0 0 0.35em;
-}
-html.amberfin .amb-hero-meta {
+/* Action buttons: gold Play, 44px square ghost buttons */
+html.amberfin .mainDetailButtons {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9em;
+  gap: 10px;
   align-items: center;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 0.95em;
-  margin-bottom: 0.8em;
 }
-html.amberfin .amb-hero-meta .amb-pill {
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 3px;
-  padding: 0 0.4em;
-  font-size: 0.85em;
+html.amberfin .mainDetailButtons .detailButton {
+  margin: 0 !important;
 }
-html.amberfin .amb-hero-meta .amb-star {
-  color: var(--amb-accent);
-}
-html.amberfin .amb-hero-overview {
-  color: rgba(255, 255, 255, 0.85);
-  line-height: 1.5;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  margin: 0 0 1.3em;
-}
-html.amberfin .amb-hero-actions {
-  display: flex;
-  gap: 0.7em;
-}
-html.amberfin .amb-btn {
+html.amberfin .mainDetailButtons .detailButton:not(.btnPlay):not(.btnResume) {
+  width: 44px;
+  height: 44px;
+  padding: 0 !important;
+  border-radius: var(--amb-radius) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
   display: inline-flex;
   align-items: center;
-  gap: 0.35em;
-  height: 42px;
-  padding: 0 1.3em 0 1em;
-  border: 0;
-  border-radius: 4px;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  transition: background 0.15s;
-}
-html.amberfin .amb-btn-primary {
-  background: var(--amb-accent);
-  color: #111;
-}
-html.amberfin .amb-btn-primary:hover {
-  background: var(--amb-accent-hover);
-}
-html.amberfin .amb-btn-ghost {
-  background: rgba(255, 255, 255, 0.16);
+  justify-content: center;
   color: #fff;
 }
-html.amberfin .amb-btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.26);
+html.amberfin .mainDetailButtons .detailButton.hide {
+  display: none !important;
 }
-html.amberfin .amb-hero-dots {
-  position: absolute;
-  right: 3.3%;
-  bottom: 14%;
-  display: flex;
+html.amberfin .mainDetailButtons .detailButton:not(.btnPlay):not(.btnResume):hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+}
+html.amberfin .mainDetailButtons .detailButton:not(.btnPlay):not(.btnResume) .detailButton-content {
+  padding: 0;
+}
+html.amberfin .mainDetailButtons .detailButton-icon {
+  font-size: 22px;
+}
+html.amberfin .mainDetailButtons .btnPlay,
+html.amberfin .mainDetailButtons .btnResume {
+  height: 44px;
+  border-radius: var(--amb-radius) !important;
+  padding: 0 26px 0 18px !important;
+  background: var(--amb-accent) !important;
+  color: var(--amb-on-accent) !important;
+}
+html.amberfin .mainDetailButtons .btnPlay:hover,
+html.amberfin .mainDetailButtons .btnResume:hover {
+  background: var(--amb-accent-hover) !important;
+}
+html.amberfin .mainDetailButtons .btnPlay .detailButton-content,
+html.amberfin .mainDetailButtons .btnResume .detailButton-content {
+  flex-direction: row;
+  align-items: center;
   gap: 6px;
 }
-html.amberfin .amb-hero-dots button {
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  border: 0;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.35);
-  cursor: pointer;
-  transition: width 0.25s, background 0.25s;
+html.amberfin .mainDetailButtons .btnPlay .detailButton-icon,
+html.amberfin .mainDetailButtons .btnResume .detailButton-icon {
+  color: var(--amb-on-accent);
+  font-size: 26px;
 }
-html.amberfin .amb-hero-dots button.is-active {
-  width: 22px;
-  background: var(--amb-accent);
+html.amberfin .mainDetailButtons .amb-label {
+  font-weight: 700;
+  font-size: 15px;
 }
-html.amberfin .homePage.amb-with-hero {
-  padding-top: 0 !important;
-}
-html.amberfin .homePage.amb-with-hero .homeSectionsContainer {
-  margin-top: -6em;
-  position: relative;
-  z-index: 2;
+html.amberfin .playstatebutton-icon-played,
+html.amberfin .ratingbutton-icon-withrating {
+  color: var(--amb-accent) !important;
 }
 
-@media (max-width: 800px) {
-  html.amberfin .amb-search {
-    display: none;
+/* Cinematic layout on wide screens: no poster, title block over the
+   backdrop, like the premium services. */
+@media (min-width: 801px) {
+  html.amberfin:not(.layout-tv) .itemDetailPage .detailImageContainer {
+    display: none !important;
   }
-  html.amberfin.amb-has-search .headerSearchButton,
-  html.amberfin.amb-has-search .amb-search-native {
-    display: inline-flex !important;
+  html.amberfin:not(.layout-tv) .itemDetailPage .detailRibbon {
+    position: relative;
+    z-index: 2;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin-top: calc(-1 * min(300px, 34vh));
+    padding: 0 var(--amb-gutter) !important;
   }
-  html.amberfin .amb-hero-body {
-    width: 88%;
-    bottom: 18%;
+  html.amberfin:not(.layout-tv) .itemDetailPage .detailRibbon .infoWrapper {
+    position: static !important;
+    width: auto !important;
+    max-width: 760px;
+    margin: 0 !important;
+    padding: 0 !important;
   }
-  html.amberfin .amb-hero-title {
-    font-size: 1.8em;
+  html.amberfin:not(.layout-tv) .itemDetailPage .detailRibbon .nameContainer {
+    flex-direction: column;
+    align-items: flex-start;
+    width: auto !important;
   }
-  html.amberfin .amb-hero-dots {
-    top: 1em;
-    bottom: auto;
-    right: 1em;
+  html.amberfin:not(.layout-tv) .itemDetailPage .detailRibbon .itemName {
+    font-size: clamp(34px, 3.4vw, 52px);
+    line-height: 1.05;
+    margin: 0 0 10px;
+    white-space: normal;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
   }
-  html.amberfin .amb-hero-logo {
-    max-height: 90px;
+  html.amberfin:not(.layout-tv) .itemDetailPage .detailRibbon .parentName {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+  html.amberfin:not(.layout-tv) .itemDetailPage .amb-detail-logo {
+    max-height: 170px;
+    max-width: min(520px, 60vw);
+    margin-bottom: 18px;
+  }
+  html.amberfin:not(.layout-tv) .itemDetailPage .itemMiscInfo-primary {
+    font-size: 15px;
+    gap: 0 4px;
+  }
+  html.amberfin:not(.layout-tv) .itemDetailPage .mainDetailButtons {
+    position: static !important;
+    margin: 22px 0 0 !important;
+    padding: 0 !important;
+    justify-content: flex-start !important;
+  }
+  html.amberfin:not(.layout-tv) .itemDetailPage .detailPagePrimaryContent {
+    padding-left: var(--amb-gutter) !important;
+    padding-right: var(--amb-gutter) !important;
+  }
+  html.amberfin:not(.layout-tv) .itemDetailPage .detailPagePrimaryContent .detailSection {
+    max-width: 860px;
+    margin-left: 0 !important;
+  }
+  html.amberfin:not(.layout-tv) .itemDetailPage .detailPageSecondaryContainer {
+    padding-left: var(--amb-gutter) !important;
   }
 }
 
-/* ---------- Dialogs, menus, misc ---------- */
+/* Detail sections */
+html.amberfin .detailVerticalSection .sectionTitle {
+  font-size: 20px;
+}
+
+/* Episode list (season page and series episodes) */
+html.amberfin #childrenContent .listItem {
+  padding: 16px 12px !important;
+  border-radius: var(--amb-radius);
+  border-bottom: 1px solid var(--amb-hairline) !important;
+  transition: background 0.15s;
+}
+html.amberfin #childrenContent .listItem:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+html.amberfin .listItemImage {
+  border-radius: var(--amb-radius-card) !important;
+  overflow: hidden;
+}
+html.amberfin .listItem-overview {
+  color: var(--amb-text-2) !important;
+  font-size: 14px;
+  line-height: 1.5;
+}
+html.amberfin .listItem-border {
+  border-color: var(--amb-hairline) !important;
+}
+
+/* =========================================================================
+   12. Library grid
+   ========================================================================= */
+html.amberfin .alphaPicker .alphaPickerButton {
+  color: var(--amb-text-3) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  background: transparent !important;
+}
+html.amberfin .alphaPicker .alphaPickerButton:hover {
+  color: var(--amb-text) !important;
+}
+html.amberfin .alphaPicker .alphaPickerButton-selected {
+  color: var(--amb-accent) !important;
+}
+html.amberfin .paging,
+html.amberfin .listPaging {
+  color: var(--amb-text-2);
+  font-size: 13px;
+}
+
+/* =========================================================================
+   13. Dialogs, toasts, player bar
+   ========================================================================= */
 html.amberfin .dialog,
 html.amberfin .actionSheet {
   background: var(--amb-surface) !important;
-  border-radius: 8px;
+  border-radius: var(--amb-radius-lg) !important;
+  border: 1px solid var(--amb-hairline);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+}
+html.amberfin .dialog.dialog-fullscreen {
+  border-radius: 0 !important;
+  border: 0;
+}
+html.amberfin .actionSheetMenuItem {
+  border-radius: 6px;
 }
 html.amberfin .actionSheetMenuItem:hover,
 html.amberfin .listItem-button:hover {
   background: rgba(255, 255, 255, 0.06);
 }
-html.amberfin .listItem-border {
-  border-color: var(--amb-border) !important;
-}
-html.amberfin ::selection {
-  background: rgba(var(--amb-accent-rgb) / 0.35);
+html.amberfin .toast {
+  background: var(--amb-surface) !important;
+  color: var(--amb-text) !important;
+  border-radius: var(--amb-radius) !important;
+  border: 1px solid var(--amb-hairline);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  font-weight: 500;
 }
 html.amberfin .nowPlayingBar {
-  background: rgba(15, 16, 18, 0.96) !important;
-  border-top: 1px solid var(--amb-border);
+  background: rgba(23, 25, 28, 0.96) !important;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--amb-hairline);
 }
-html.amberfin .nowPlayingBar .sliderBubble,
-html.amberfin .mdl-slider-background-lower {
+html.amberfin .mdl-slider-background-lower,
+html.amberfin .sliderBubble {
   background: var(--amb-accent) !important;
 }
 html.amberfin .mdl-slider::-webkit-slider-thumb {
@@ -643,25 +1555,451 @@ html.amberfin .mdl-slider::-moz-range-thumb {
   background: var(--amb-accent) !important;
 }
 
-html.amberfin .mainDetailButtons .amb-label {
-  font-weight: 600;
-  font-size: 0.95em;
-  margin-left: 0.2em;
-}
-@media (min-width: 1000px) {
-  html.amberfin.amb-dock body:not(.amb-nodock) .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root {
-    padding-left: calc(var(--amb-sidebar-w) + 24px);
+/* =========================================================================
+   14. Search page
+   ========================================================================= */
+@media (min-width: 801px) {
+  html.amberfin.amb-has-search:not(.layout-tv) body:not(.amb-nodock) .searchPage .searchFields {
+    display: none !important;
   }
 }
-html.amberfin .MuiAppBar-root .MuiAvatar-root {
-  background: var(--amb-surface-2);
-  color: var(--amb-text);
+html.amberfin .searchPage {
+  padding-top: 16px;
 }
 
-/* Player and login screens: no sidebar, stock search button. */
-html.amberfin body.amb-nodock .amb-search {
+/* =========================================================================
+   15. Sign-in page
+   ========================================================================= */
+html.amberfin body.amb-login .backdropContainer,
+html.amberfin body.amb-login .backgroundContainer {
+  display: none;
+}
+html.amberfin .amb-login-bg {
+  display: none;
+}
+html.amberfin body.amb-login .MuiAppBar-root,
+html.amberfin body.amb-login .skinHeader {
+  background: linear-gradient(rgba(0, 0, 0, 0.55), transparent) !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: 0;
+}
+html.amberfin body.amb-login .amb-login-bg {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 600px at 15% 10%, rgba(var(--amb-accent-rgb) / 0.10), transparent 60%),
+    radial-gradient(800px 600px at 90% 100%, rgba(90, 110, 140, 0.12), transparent 60%),
+    var(--amb-bg-deep);
+}
+html.amberfin .amb-login-wall {
+  position: absolute;
+  inset: -12%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+  transform: rotate(-8deg) scale(1.1);
+  filter: blur(3px) brightness(0.4) saturate(1.1);
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+html.amberfin .amb-login-wall.is-ready {
+  opacity: 1;
+}
+html.amberfin .amb-login-wall span {
+  aspect-ratio: 2 / 3;
+  border-radius: 8px;
+  background: var(--amb-surface) center / cover no-repeat;
+}
+html.amberfin .amb-login-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(var(--amb-bg-rgb) / 0.35) 0%, rgba(23, 25, 28, 0.92) 75%);
+}
+html.amberfin #loginPage {
+  position: relative;
+  z-index: 1;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 0 !important;
+  box-sizing: border-box;
+  background: transparent !important;
+}
+html.amberfin #loginPage.hide {
   display: none !important;
 }
-html.amberfin.amb-has-search body.amb-nodock .amb-search-native {
-  display: inline-flex !important;
+html.amberfin .amb-login-card {
+  width: min(400px, calc(100vw - 32px));
+  margin: 0 auto !important;
+  padding: 40px 36px 24px !important;
+  box-sizing: border-box;
+  background: rgba(40, 44, 48, 0.88);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--amb-radius-lg);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  animation: amb-page-in 0.4s var(--amb-ease) both;
+}
+html.amberfin .amb-login-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+html.amberfin .amb-login-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: var(--amb-accent);
+  color: var(--amb-on-accent);
+  box-shadow: 0 6px 18px rgba(var(--amb-accent-rgb) / 0.35);
+}
+html.amberfin .amb-login-mark .material-icons {
+  font-size: 28px;
+}
+html.amberfin .amb-login-name {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  max-width: 14em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html.amberfin .amb-login-card .manualLoginForm,
+html.amberfin .amb-login-card .readOnlyContent,
+html.amberfin .amb-login-card .visualLoginForm {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+}
+html.amberfin .amb-login-card .manualLoginForm > div:first-child {
+  padding: 0 !important;
+  justify-content: flex-start !important;
+}
+html.amberfin .amb-login-card .sectionTitle,
+html.amberfin .amb-login-card .visualLoginForm h1 {
+  color: var(--amb-text);
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 20px !important;
+  text-align: left;
+  width: 100%;
+}
+html.amberfin .amb-login-card .inputContainer {
+  margin-bottom: 16px;
+}
+html.amberfin .amb-login-card .inputLabel {
+  color: var(--amb-text-2) !important;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+html.amberfin .amb-login-card .emby-input {
+  height: 44px;
+  padding: 0 14px;
+  font-size: 15px;
+  background: var(--amb-surface-2);
+  border: 1px solid transparent;
+  border-radius: var(--amb-radius);
+  color: #fff;
+  transition: border-color 0.15s, background 0.15s;
+}
+html.amberfin .amb-login-card .emby-input:focus {
+  background: #383d42;
+  border-color: var(--amb-accent) !important;
+  outline: none;
+}
+html.amberfin .amb-login-card .checkboxContainer {
+  margin: 4px 0 20px;
+}
+html.amberfin .amb-login-card .checkboxLabel {
+  color: var(--amb-text-2);
+  font-size: 14px;
+}
+html.amberfin .amb-login-card .button-submit {
+  height: 46px;
+  width: 100%;
+  margin: 0;
+  font-size: 15px;
+}
+html.amberfin .amb-login-card .readOnlyContent {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 18px;
+  margin: 20px 0 0 !important;
+  padding-top: 16px !important;
+  border-top: 1px solid var(--amb-hairline);
+}
+html.amberfin .amb-login-card .readOnlyContent > .emby-button {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 4px 2px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--amb-text-2) !important;
+  font-size: 13px;
+  font-weight: 600;
+}
+html.amberfin .amb-login-card .readOnlyContent > .emby-button:hover,
+html.amberfin .amb-login-card .readOnlyContent > .emby-button:focus {
+  color: var(--amb-accent) !important;
+}
+html.amberfin .amb-login-card .readOnlyContent > .emby-button.hide {
+  display: none !important;
+}
+html.amberfin .amb-login-card .loginDisclaimerContainer {
+  flex-basis: 100%;
+  margin-top: 8px;
+  color: var(--amb-text-3);
+  font-size: 12px;
+  text-align: center;
+}
+html.amberfin .amb-login-card .loginDisclaimerContainer:has(.loginDisclaimer:empty) {
+  display: none;
+}
+html.amberfin .amb-login-card .btnCancel:not(.hide) {
+  background: var(--amb-surface-2) !important;
+  margin-top: 8px;
+}
+/* "Who's watching?" user tiles */
+html.amberfin .amb-login-card:has(.visualLoginForm:not(.hide)) {
+  width: min(680px, calc(100vw - 32px));
+}
+html.amberfin .amb-login-card .visualLoginForm h1 {
+  text-align: center;
+  font-size: 26px;
+}
+html.amberfin .amb-login-card #divUsers {
+  justify-content: center;
+  gap: 24px;
+}
+html.amberfin .amb-login-card .visualLoginForm .card {
+  width: 120px !important;
+}
+html.amberfin .amb-login-card .visualLoginForm .cardScalable,
+html.amberfin .amb-login-card .visualLoginForm .cardImageContainer {
+  border-radius: 50% !important;
+}
+html.amberfin .amb-login-card .visualLoginForm .card:hover .cardBox {
+  transform: scale(1.08);
+}
+html.amberfin .amb-login-card .visualLoginForm .card:hover .cardScalable {
+  outline: 3px solid #fff;
+}
+html.amberfin .amb-login-card .visualLoginForm .cardText {
+  text-align: center !important;
+  font-size: 15px;
+}
+
+/* =========================================================================
+   16. Phones
+   ========================================================================= */
+@media (max-width: 800px) {
+  html.amberfin .amb-search {
+    display: none;
+  }
+  html.amberfin.amb-has-search .headerSearchButton,
+  html.amberfin.amb-has-search .amb-search-native {
+    display: inline-flex !important;
+  }
+  html.amberfin .amb-hero {
+    height: 72vh;
+    min-height: 460px;
+  }
+  html.amberfin .amb-hero-shade {
+    background:
+      linear-gradient(0deg, var(--amb-bg) 0%, rgba(var(--amb-bg-rgb) / 0.75) 34%, transparent 70%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, transparent 22%);
+  }
+  html.amberfin .amb-hero-body {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    bottom: 80px;
+    text-align: center;
+  }
+  html.amberfin .amb-hero-logo {
+    margin: 0 auto 14px;
+    max-height: 96px;
+    object-position: center bottom;
+  }
+  html.amberfin .amb-hero .amb-meta,
+  html.amberfin .amb-hero-actions {
+    justify-content: center;
+  }
+  html.amberfin .amb-hero-overview {
+    display: none;
+  }
+  html.amberfin .amb-hero-side {
+    left: 0;
+    right: 0;
+    bottom: 52px;
+    justify-content: center;
+  }
+  html.amberfin .amb-hero-kicker {
+    justify-content: center;
+    width: 100%;
+  }
+  html.amberfin .amb-hero + .homeSectionsContainer,
+  html.amberfin .amb-hero + .amb-top10 {
+    margin-top: -24px;
+  }
+  html.amberfin .amb-top10-item {
+    width: 172px;
+    height: 160px;
+  }
+  html.amberfin .amb-top10-num {
+    font-size: 150px;
+    -webkit-text-stroke-width: 3px;
+    letter-spacing: -10px;
+    bottom: -12px;
+  }
+  html.amberfin .amb-top10-poster {
+    width: 106px;
+    height: 160px;
+  }
+  /* Details page: the stock layout overflows on phones */
+  html.amberfin .itemDetailPage {
+    --amb-detail-h: 42vh;
+  }
+  html.amberfin .itemBackdrop::after {
+    background: linear-gradient(0deg, var(--amb-bg) 4%, rgba(var(--amb-bg-rgb) / 0.4) 50%, transparent 80%);
+  }
+  html.amberfin .detailRibbon {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    height: auto !important;
+    padding: 0 16px !important;
+    margin-top: -80px;
+    position: relative;
+    z-index: 2;
+  }
+  html.amberfin .itemDetailPage .detailImageContainer {
+    display: none !important;
+  }
+  html.amberfin .detailRibbon .infoWrapper {
+    position: static !important;
+    width: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  html.amberfin .detailRibbon .nameContainer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  html.amberfin .itemDetailPage .amb-detail-logo {
+    margin-bottom: 12px;
+  }
+  html.amberfin .detailRibbon .nameContainer {
+    width: auto !important;
+  }
+  html.amberfin .detailRibbon .itemName {
+    font-size: 28px;
+    white-space: normal;
+  }
+  html.amberfin .itemDetailPage .amb-detail-logo {
+    max-height: 90px;
+  }
+  html.amberfin .detailRibbon .itemMiscInfo {
+    flex-wrap: wrap;
+    gap: 2px 0;
+  }
+  html.amberfin .mainDetailButtons {
+    justify-content: flex-start !important;
+    margin: 14px 0 6px !important;
+    padding: 0 !important;
+    position: static !important;
+  }
+  html.amberfin .mainDetailButtons .btnPlay,
+  html.amberfin .mainDetailButtons .btnResume {
+    flex: 1 0 100%;
+    justify-content: center;
+  }
+  html.amberfin .detailPagePrimaryContent {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+/* =========================================================================
+   17. TV layout (remote control)
+   ========================================================================= */
+html.amberfin.layout-tv {
+  --amb-gutter: 4%;
+}
+html.amberfin.layout-tv .skinHeader {
+  background: linear-gradient(rgba(23, 25, 28, 0.96), rgba(23, 25, 28, 0.6)) !important;
+  border-bottom: 0;
+}
+html.amberfin.layout-tv .amb-hero {
+  height: 84vh;
+}
+html.amberfin.layout-tv .amb-hero-body {
+  bottom: 14%;
+  width: min(620px, 48%);
+}
+html.amberfin.layout-tv .amb-hero-logo {
+  max-height: 130px;
+}
+html.amberfin.layout-tv .amb-btn:focus,
+html.amberfin.layout-tv .amb-icon-btn:focus {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+html.amberfin .amb-top10-item:focus {
+  outline: none;
+}
+html.amberfin .amb-top10-item:focus .amb-top10-poster {
+  outline: 3px solid var(--amb-accent);
+  outline-offset: 3px;
+}
+html.amberfin.layout-tv .amb-btn:focus {
+  transform: scale(1.06);
+}
+html.amberfin.layout-tv .card:focus .cardScalable,
+html.amberfin.layout-tv .card.show-focus:focus .cardScalable {
+  outline: 3px solid var(--amb-accent);
+  outline-offset: 3px;
+}
+html.amberfin.layout-tv .emby-tab-button:focus {
+  color: var(--amb-accent) !important;
+}
+html.amberfin.layout-tv .amb-login-card {
+  width: min(520px, 90vw);
+  font-size: 1.1em;
+}
+html.amberfin.layout-tv .amb-preview {
+  display: none !important;
+}
+
+/* =========================================================================
+   18. Reduced motion
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html.amberfin *,
+  html.amberfin *::before,
+  html.amberfin *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html.amberfin .card-hoverable:hover .cardBox,
+  html.amberfin .amb-hero-slide.is-active .amb-hero-bg {
+    transform: none !important;
+  }
 }
