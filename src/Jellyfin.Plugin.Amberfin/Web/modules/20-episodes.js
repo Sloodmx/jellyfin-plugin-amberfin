@@ -26,7 +26,7 @@
     if (c && (c.pending || Date.now() - c.at < TTL)) { return c; }
     var api = A.api();
     if (!api) { return null; }
-    c = cache[parentId] = { at: Date.now(), map: c ? c.map : null, pending: true };
+    c = cache[parentId] = { at: Date.now(), map: c ? c.map : null, gen: c ? c.gen : 0, pending: true };
     try {
       api.getItems(api.getCurrentUserId(), {
         ParentId: parentId,
@@ -40,7 +40,8 @@
         c.pending = false;
         c.at = Date.now();
         c.gen = (c.gen || 0) + 1;
-        window.requestAnimationFrame(function () { decorateAll(); });
+        try { decorateAll(); } catch (e) { /* silent */ }
+        if (A.schedule) { A.schedule(); }
       }, function () { c.pending = false; });
     } catch (e) { c.pending = false; }
     return c;

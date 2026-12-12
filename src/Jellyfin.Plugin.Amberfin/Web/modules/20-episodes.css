@@ -152,6 +152,17 @@ html.amberfin.amb-episodes .amb-ep-played .amb-ep-thumb {
   opacity: .82;
 }
 
+/* TV layout: the row is a button without the .listItem-content wrapper */
+html.amberfin.amb-episodes .amb-ep .listItemImage.amb-ep-thumb {
+  align-self: center;
+  height: auto !important;
+}
+html.amberfin.amb-episodes.layout-tv .listItem.amb-ep {
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
 /* TV focus */
 html.amberfin.amb-episodes.layout-tv .listItem.amb-ep:focus,
 html.amberfin.amb-episodes.layout-tv .listItem.amb-ep:focus-within {
@@ -175,6 +186,7 @@ html.amberfin.amb-episodes.layout-tv .amb-ep .listItemImageButton:focus {
   html.amberfin.amb-episodes .amb-ep .listItemImage.amb-ep-thumb {
     flex-basis: 128px;
     width: 128px;
+    align-self: flex-start;
   }
   html.amberfin.amb-episodes .amb-ep .amb-ep-thumb .listItemImageButton {
     width: 36px;
@@ -191,6 +203,12 @@ html.amberfin.amb-episodes.layout-tv .amb-ep .listItemImageButton:focus {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
+  }
+  html.amberfin.amb-episodes .amb-ep .listItemMediaInfo {
+    display: flex !important;
+    flex-wrap: wrap;
+    font-size: 12px;
+    margin-bottom: 0;
   }
   html.amberfin.amb-episodes .amb-ep .listItemMediaInfo .starRatingContainer {
     display: none;

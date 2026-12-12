@@ -19,6 +19,11 @@ html.amberfin.amb-player-skin .skinHeader.osdHeader .pageTitle {
 }
 html.amberfin.amb-player-skin .skinHeader.osdHeader .videoOsd-appBar > .MuiTypography-root {
   visibility: hidden;
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
 }
 html.amberfin.amb-player-skin .skinHeader.osdHeader .videoOsd-appBar .MuiIconButton-root {
   color: #fff;
@@ -253,13 +258,21 @@ html.amberfin .amb-un-ep {
   display: none;
 }
 html.amberfin.amb-player-skin .upNextContainer.upNextDialog {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  top: auto;
+  display: flex;
   flex-direction: column !important;
   width: 22em;
   max-width: calc(100vw - 2em);
   padding: 0;
   margin: 0 1.6em 9em 0;
   overflow: hidden;
-  background: rgba(var(--amb-bg-rgb), 0.92);
+  color: #fff;
+  transition: opacity 300ms ease-out;
+  background: rgba(var(--amb-bg-rgb) / 0.94);
   border: 1px solid var(--amb-hairline);
   border-radius: var(--amb-radius-lg);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
@@ -500,8 +513,12 @@ html.amberfin .amb-pause-overview {
   html.amberfin.amb-player-skin .skip-button {
     margin-right: 1rem;
   }
+  html.amberfin.amb-pause-screen .amb-pause {
+    align-items: flex-end;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.7) 45%, rgba(0, 0, 0, 0.2) 100%);
+  }
   html.amberfin .amb-pause-inner {
-    padding: 0 1.4em;
+    padding: 0 1.4em calc(env(safe-area-inset-bottom, 0px) + 3em);
   }
   html.amberfin .amb-pause-title {
     font-size: 2em;

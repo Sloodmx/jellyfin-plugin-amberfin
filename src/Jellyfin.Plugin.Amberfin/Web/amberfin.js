@@ -1324,7 +1324,7 @@
       return;
     }
     page.setAttribute('data-amb-id', id);
-    page.classList.remove('amb-has-logo');
+    page.classList.remove('amb-has-logo', 'amb-has-parent-logo');
     page.querySelectorAll('.amb-detail-logo, .amb-detail-chips').forEach(function (n) {
       n.remove();
     });
@@ -1343,6 +1343,8 @@
         id: id,
         logo: item.Type !== 'Episode' && item.Type !== 'Person' ? logoOf(item, 960) : null,
         name: item.Name,
+        // Seasons inherit the series logo: keep their own "Season 1" title.
+        logoClass: item.Type === 'Season' ? 'amb-has-parent-logo' : 'amb-has-logo',
         chips: qualityChips(item)
       };
       placeDetailExtras(page, page._amb);
@@ -1359,12 +1361,12 @@
       img.alt = st.name;
       img.src = st.logo;
       img.addEventListener('load', function () {
-        page.classList.add('amb-has-logo');
+        page.classList.add(st.logoClass || 'amb-has-logo');
       });
       img.addEventListener('error', function () {
         st.logo = null;
         img.remove();
-        page.classList.remove('amb-has-logo');
+        page.classList.remove('amb-has-logo', 'amb-has-parent-logo');
       });
       name.insertBefore(img, name.firstChild);
     }

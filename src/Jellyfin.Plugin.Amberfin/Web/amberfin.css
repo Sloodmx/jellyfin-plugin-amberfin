@@ -1279,6 +1279,18 @@ html.amberfin .itemDetailPage.amb-has-logo .nameContainer .parentName {
   overflow: hidden;
   clip: rect(0 0 0 0);
 }
+html.amberfin .itemDetailPage.amb-has-parent-logo .nameContainer .parentName {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+html.amberfin .itemDetailPage.amb-has-parent-logo .nameContainer .itemName {
+  font-size: 22px !important;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
 html.amberfin .itemMiscInfo,
 html.amberfin .itemMiscInfo-primary {
   color: var(--amb-text-2);
