@@ -14,34 +14,38 @@
    1. Design tokens
    ========================================================================= */
 html.amberfin {
-  --amb-accent: #e5a00d;
-  --amb-accent-hover: #f0b52a;
-  --amb-accent-pressed: #c98a09;
-  --amb-accent-rgb: 229 160 13;
-  --amb-on-accent: #1a1304;
+  /* Netflix palette: white is the interactive colour, red (--amb-brand)
+     only marks the logo, progress bars and badges. */
+  --amb-brand: #e50914;
+  --amb-brand-rgb: 229 9 20;
+  --amb-accent: #ffffff;
+  --amb-accent-hover: rgba(255, 255, 255, 0.75);
+  --amb-accent-pressed: rgba(255, 255, 255, 0.6);
+  --amb-accent-rgb: 255 255 255;
+  --amb-on-accent: #000000;
 
-  --amb-bg: #1f2326;
-  --amb-bg-rgb: 31 35 38;
-  --amb-bg-deep: #17191c;
-  --amb-surface: #282c30;
-  --amb-surface-2: #32373b;
-  --amb-border: #3c4146;
-  --amb-hairline: rgba(255, 255, 255, 0.07);
-  --amb-text: #f2f3f4;
-  --amb-text-2: #9ba0a4;
-  --amb-text-3: #6b7075;
-  --amb-success: #4caf50;
-  --amb-error: #e5484d;
-  --amb-scrim: rgba(0, 0, 0, 0.55);
+  --amb-bg: #141414;
+  --amb-bg-rgb: 20 20 20;
+  --amb-bg-deep: #141414;
+  --amb-surface: #181818;
+  --amb-surface-2: #2f2f2f;
+  --amb-border: #404040;
+  --amb-hairline: rgba(255, 255, 255, 0.1);
+  --amb-text: #ffffff;
+  --amb-text-2: #e5e5e5;
+  --amb-text-3: #808080;
+  --amb-success: #46d369;
+  --amb-error: #e87c03;
+  --amb-scrim: rgba(0, 0, 0, 0.7);
 
-  --amb-font: 'Amberfin Inter', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --amb-radius-card: 6px;
-  --amb-radius: 8px;
-  --amb-radius-lg: 12px;
-  --amb-shadow-rest: 0 2px 8px rgba(0, 0, 0, 0.35);
-  --amb-shadow-lift: 0 14px 32px rgba(0, 0, 0, 0.6);
-  --amb-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --amb-gutter: 40px;
+  --amb-font: 'Amberfin Inter', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --amb-radius-card: 4px;
+  --amb-radius: 4px;
+  --amb-radius-lg: 6px;
+  --amb-shadow-rest: none;
+  --amb-shadow-lift: 0 3px 10px rgba(0, 0, 0, 0.75);
+  --amb-ease: cubic-bezier(0.5, 0, 0.1, 1);
+  --amb-gutter: 4%;
   --amb-sidebar-w: 240px;
   --amb-top: 64px;
 
@@ -68,7 +72,7 @@ html.amberfin {
 
 @media (max-width: 800px) {
   html.amberfin {
-    --amb-gutter: 16px;
+    --amb-gutter: 4%;
   }
 }
 
@@ -113,10 +117,8 @@ html.amberfin .scrollX::-webkit-scrollbar {
    ========================================================================= */
 html.amberfin .MuiAppBar-root,
 html.amberfin .skinHeader {
-  background: rgba(23, 25, 28, 0.92) !important;
-  -webkit-backdrop-filter: saturate(140%) blur(20px);
-  backdrop-filter: saturate(140%) blur(20px);
-  border-bottom: 1px solid var(--amb-hairline);
+  background: transparent !important;
+  border-bottom: 0;
   color: var(--amb-text);
   box-shadow: none !important;
 }
@@ -551,8 +553,6 @@ html.amberfin .cardOverlayFab-primary {
   background: var(--amb-scrim) !important;
   color: #fff !important;
   border: 0 !important;
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
   transition: background 0.15s, color 0.15s, transform 0.15s;
 }
 html.amberfin .cardOverlayFab-primary .material-icons {
@@ -644,8 +644,6 @@ html.amberfin .playedIndicator {
   color: #fff !important;
   width: 22px !important;
   height: 22px !important;
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
 }
 html.amberfin .playedIndicator .material-icons {
   font-size: 15px !important;
@@ -907,8 +905,6 @@ html.amberfin .amb-btn-primary:active {
 html.amberfin .amb-btn-ghost {
   background: rgba(255, 255, 255, 0.14);
   color: #fff;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
 }
 html.amberfin .amb-btn-ghost:hover {
   background: rgba(255, 255, 255, 0.24);
@@ -1552,8 +1548,6 @@ html.amberfin .toast {
 }
 html.amberfin .nowPlayingBar {
   background: rgba(23, 25, 28, 0.96) !important;
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
   border-top: 1px solid var(--amb-hairline);
 }
 html.amberfin .mdl-slider-background-lower,
@@ -1592,8 +1586,6 @@ html.amberfin .amb-login-bg {
 html.amberfin body.amb-login .MuiAppBar-root,
 html.amberfin body.amb-login .skinHeader {
   background: linear-gradient(rgba(0, 0, 0, 0.55), transparent) !important;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
   border-bottom: 0;
 }
 html.amberfin body.amb-login.amb-login-own-bg .amb-login-bg {
@@ -1653,8 +1645,6 @@ html.amberfin .amb-login-card {
   padding: 40px 36px 24px !important;
   box-sizing: border-box;
   background: rgba(40, 44, 48, 0.88);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  backdrop-filter: blur(20px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--amb-radius-lg);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
@@ -2053,8 +2043,6 @@ html.amberfin .amb-login-card.amb-login-profiles {
   background: transparent;
   border-color: transparent;
   box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 html.amberfin .amb-login-profiles .amb-who {
   color: #fff;

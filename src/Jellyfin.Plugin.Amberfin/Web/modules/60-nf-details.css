@@ -1,0 +1,423 @@
+/* Amberfin module: nf-details (Netflix preview modal look, full page) */
+html.amberfin .itemDetailPage.amb-nf {
+  --amb-detail-h: min(56.25vw, 82vh);
+  background: #141414 !important;
+  color: #fff;
+}
+html.amberfin .itemDetailPage.amb-nf .detailPageWrapperContainer,
+html.amberfin .itemDetailPage.amb-nf .detailPageSecondaryContainer {
+  background: #141414 !important;
+}
+html.amberfin body:has(.itemDetailPage.amb-nf:not(.hide)) .backdropContainer {
+  display: none;
+}
+html.amberfin .itemDetailPage.amb-nf .itemBackdrop {
+  height: var(--amb-detail-h) !important;
+  background-position: center top;
+}
+html.amberfin .itemDetailPage.amb-nf .itemBackdrop::after {
+  background:
+    linear-gradient(0deg, #141414 0%, rgba(20, 20, 20, 0.85) 18%, rgba(20, 20, 20, 0.4) 38%, transparent 60%),
+    linear-gradient(90deg, rgba(20, 20, 20, 0.55) 0%, transparent 45%);
+}
+
+/* Title block over the image */
+html.amberfin .itemDetailPage.amb-nf .itemMiscInfo-primary,
+html.amberfin .itemDetailPage.amb-nf .amb-detail-chips,
+html.amberfin .itemDetailPage.amb-nf .detailRibbon .itemMiscInfo {
+  display: none !important;
+}
+html.amberfin .itemDetailPage.amb-nf .amb-detail-logo {
+  filter: none;
+  max-height: 160px;
+  max-width: min(460px, 42vw);
+  margin-bottom: 22px;
+}
+html.amberfin .itemDetailPage.amb-nf .detailRibbon .itemName {
+  text-shadow: none;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Buttons: white Play, round outlined icon buttons */
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons {
+  gap: 8px;
+}
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .btnPlay,
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .btnResume {
+  order: 0;
+  height: 42px;
+  padding: 0 24px 0 16px !important;
+  border-radius: 4px !important;
+  background: #fff !important;
+  color: #000 !important;
+  box-shadow: none !important;
+  margin-right: 4px !important;
+}
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .btnPlay:hover,
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .btnResume:hover {
+  background: rgba(255, 255, 255, 0.75) !important;
+}
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .btnPlay .detailButton-icon,
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .btnResume .detailButton-icon {
+  color: #000 !important;
+  font-size: 30px;
+}
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .amb-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000;
+}
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .detailButton:not(.btnPlay):not(.btnResume) {
+  width: 42px;
+  height: 42px;
+  border-radius: 50% !important;
+  border: 2px solid rgba(255, 255, 255, 0.5) !important;
+  background: rgba(42, 42, 42, 0.6) !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  box-sizing: border-box;
+  order: 5;
+}
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .detailButton:not(.btnPlay):not(.btnResume):hover,
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .detailButton:not(.btnPlay):not(.btnResume):focus-visible {
+  border-color: #fff !important;
+  background: rgba(42, 42, 42, 0.6) !important;
+}
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .detailButton-icon {
+  font-size: 22px;
+  color: #fff !important;
+}
+/* The heart is Jellyfin's favorite = My List: show it as + / check */
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .btnUserRating {
+  order: 1 !important;
+}
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .btnPlaystate {
+  order: 2 !important;
+}
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .btnUserRating .detailButton-icon {
+  font-size: 0 !important;
+  width: 24px;
+  height: 24px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .btnUserRating .detailButton-icon::before {
+  content: 'add';
+  font-family: 'Material Icons';
+  font-size: 24px;
+  color: #fff;
+}
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .btnUserRating .ratingbutton-icon-withrating::before {
+  content: 'check';
+}
+html.amberfin .itemDetailPage.amb-nf .playstatebutton-icon-played,
+html.amberfin .itemDetailPage.amb-nf .ratingbutton-icon-withrating {
+  color: #fff !important;
+}
+
+/* Two-column info block */
+html.amberfin .itemDetailPage.amb-nf .amb-nf-info {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  column-gap: 32px;
+  max-width: 1100px;
+  margin: 8px 0 20px;
+}
+html.amberfin .itemDetailPage.amb-nf .detailPagePrimaryContent .detailSection {
+  max-width: 1100px;
+}
+html.amberfin .amb-nf-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  color: #bcbcbc;
+  font-size: 16px;
+  margin: 0 0 14px;
+}
+html.amberfin .amb-nf-year {
+  color: #bcbcbc;
+}
+html.amberfin .amb-nf-box {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  padding: 0 6px;
+  font-size: 13px;
+  line-height: 20px;
+}
+html.amberfin .amb-nf-hd {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 3px;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 0 5px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+}
+html.amberfin .amb-nf-tagline {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+html.amberfin .amb-nf-overview {
+  margin: 0;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.5;
+}
+html.amberfin .amb-nf-right {
+  font-size: 14px;
+  line-height: 20px;
+  color: #fff;
+}
+html.amberfin .amb-nf-row {
+  margin: 0 0 10px;
+  word-break: break-word;
+}
+html.amberfin .amb-nf-label {
+  color: #777;
+}
+html.amberfin .amb-nf-link {
+  color: #fff !important;
+  text-decoration: none;
+}
+html.amberfin .amb-nf-link:hover,
+html.amberfin .amb-nf-link:focus-visible {
+  text-decoration: underline;
+}
+html.amberfin .amb-nf-morecast {
+  font-style: italic;
+}
+
+/* Native clutter replaced by the block above (kept in the DOM) */
+html.amberfin .itemDetailPage.amb-nf .detailSectionContent .itemGenres,
+html.amberfin .itemDetailPage.amb-nf .detailSectionContent .tagline,
+html.amberfin .itemDetailPage.amb-nf .detailSectionContent .overview,
+html.amberfin .itemDetailPage.amb-nf .detailSectionContent .overview-controls,
+html.amberfin .itemDetailPage.amb-nf .detailSectionContent .itemTags,
+html.amberfin .itemDetailPage.amb-nf .detailSectionContent .itemExternalLinks,
+html.amberfin .itemDetailPage.amb-nf .itemDetailsGroup,
+html.amberfin .itemDetailPage.amb-nf .amb-nf-hidden {
+  display: none !important;
+}
+/* Track pickers stay usable, but quiet */
+html.amberfin .itemDetailPage.amb-nf .trackSelections {
+  max-width: 1100px;
+  margin: 0 0 12px !important;
+  font-size: 13px;
+  color: #808080;
+}
+html.amberfin .itemDetailPage.amb-nf .trackSelections .selectLabel,
+html.amberfin .itemDetailPage.amb-nf .trackSelections .selectContainer > label {
+  color: #777;
+}
+html.amberfin .itemDetailPage.amb-nf .trackSelections select {
+  color: #bcbcbc;
+  font-size: 13px;
+}
+
+/* Section titles */
+html.amberfin .itemDetailPage.amb-nf .detailVerticalSection .sectionTitle,
+html.amberfin .amb-nf-h2 {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+/* Cast row: small */
+html.amberfin .itemDetailPage.amb-nf .amb-nf-cast .card {
+  width: 110px !important;
+}
+html.amberfin .itemDetailPage.amb-nf .amb-nf-cast .cardScalable {
+  border-radius: 4px !important;
+}
+html.amberfin .itemDetailPage.amb-nf .amb-nf-cast .sectionTitle {
+  font-size: 18px;
+}
+
+/* More Like This */
+html.amberfin .amb-nf-more {
+  max-width: 1100px;
+  margin: 24px 0 48px;
+  padding-right: var(--amb-gutter);
+}
+html.amberfin .amb-nf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+html.amberfin .amb-nf-card {
+  background: #2f2f2f;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+html.amberfin .amb-nf-card-img {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: #232323 center / cover no-repeat;
+}
+html.amberfin .amb-nf-card-img.is-poster {
+  background-size: contain;
+}
+html.amberfin .amb-nf-card-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, transparent 40%);
+}
+html.amberfin .amb-nf-card-logo {
+  position: absolute;
+  z-index: 1;
+  left: 10px;
+  bottom: 8px;
+  max-width: 55%;
+  max-height: 34%;
+  object-fit: contain;
+  object-position: left bottom;
+}
+html.amberfin .amb-nf-card-name {
+  position: absolute;
+  z-index: 1;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+}
+html.amberfin .amb-nf-card-rt {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+html.amberfin .amb-nf-card-body {
+  padding: 14px 14px 18px;
+}
+html.amberfin .amb-nf-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+html.amberfin .amb-nf-card-top .amb-nf-meta {
+  margin: 0;
+  font-size: 15px;
+}
+html.amberfin .amb-nf-round {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: rgba(42, 42, 42, 0.6);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+html.amberfin .amb-nf-round:hover,
+html.amberfin .amb-nf-round:focus-visible {
+  border-color: #fff;
+  outline: none;
+}
+html.amberfin .amb-nf-round .material-icons {
+  font-size: 22px;
+}
+html.amberfin .amb-nf-card-ov {
+  margin: 0;
+  color: #d2d2d2;
+  font-size: 14px;
+  line-height: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Phone */
+@media (max-width: 800px) {
+  html.amberfin .itemDetailPage.amb-nf {
+    --amb-detail-h: 56.25vw;
+  }
+  html.amberfin .itemDetailPage.amb-nf .itemBackdrop::after {
+    background: linear-gradient(0deg, #141414 0%, transparent 45%);
+  }
+  html.amberfin .itemDetailPage.amb-nf .detailRibbon {
+    margin-top: 8px !important;
+  }
+  html.amberfin .itemDetailPage.amb-nf .amb-detail-logo {
+    max-height: 70px;
+    max-width: 70vw;
+    margin-bottom: 12px;
+  }
+  html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .btnPlay,
+  html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .btnResume {
+    flex: 1 0 100%;
+    justify-content: center;
+    margin-right: 0 !important;
+  }
+  html.amberfin .itemDetailPage.amb-nf .amb-nf-info {
+    grid-template-columns: 1fr;
+    row-gap: 14px;
+  }
+  html.amberfin .amb-nf-overview {
+    font-size: 15px;
+  }
+  html.amberfin .amb-nf-more {
+    padding-right: 16px;
+  }
+  html.amberfin .amb-nf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  html.amberfin .amb-nf-card-body {
+    padding: 10px;
+  }
+  html.amberfin .amb-nf-card-ov {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  html.amberfin .amb-nf-round {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
+}
+
+/* TV: keep the remote focus obvious (white ring, no glow) */
+html.amberfin.layout-tv .itemDetailPage.amb-nf .mainDetailButtons .detailButton:focus,
+html.amberfin.layout-tv .amb-nf-round:focus,
+html.amberfin.layout-tv .amb-nf-link:focus {
+  outline: 3px solid #fff !important;
+  outline-offset: 2px;
+  border-color: #fff !important;
+}
+html.amberfin.layout-tv .amb-nf-card-img:focus {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}
+html.amberfin.layout-tv .amb-nf-card:focus-within {
+  background: #3a3a3a;
+}
+html.amberfin.layout-tv .itemDetailPage.amb-nf .mainDetailButtons .btnPlay:focus,
+html.amberfin.layout-tv .itemDetailPage.amb-nf .mainDetailButtons .btnResume:focus {
+  outline-color: #fff !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+}

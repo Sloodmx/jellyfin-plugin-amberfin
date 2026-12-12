@@ -1,130 +1,140 @@
-/* Amberfin module: episodes */
+/* Amberfin module: episodes (Netflix "Episodes" list) */
 
 /* ---------- Season page episode rows ---------- */
 html.amberfin.amb-episodes .itemDetailPage #childrenContent .vertical-list {
   padding-right: 0;
+  border-top: 1px solid #404040;
 }
 html.amberfin.amb-episodes .listItem.amb-ep {
   border: 0;
-  border-bottom: 1px solid var(--amb-hairline);
-  border-radius: var(--amb-radius);
+  border-bottom: 1px solid #404040;
+  border-radius: 0;
   background: transparent;
-  padding: 16px 12px;
+  padding: 1em 2em;
   margin: 0;
-  transition: background-color .18s var(--amb-ease);
-}
-html.amberfin.amb-episodes .listItem.amb-ep:last-child {
-  border-bottom-color: transparent;
+  min-height: 8em;
+  transition: background-color .15s ease;
 }
 html.amberfin.amb-episodes .listItem.amb-ep:hover,
 html.amberfin.amb-episodes .listItem.amb-ep:focus-within {
-  background: var(--amb-surface);
+  background: #333;
+  border-radius: 4px;
 }
 html.amberfin.amb-episodes .listItem.amb-ep .listItem-content {
   align-items: center;
-  gap: 20px;
+  gap: 0;
+}
+html.amberfin.amb-episodes .amb-ep-num {
+  flex: 0 0 7%;
+  min-width: 2em;
+  text-align: center;
+  font-size: 24px;
+  color: #d2d2d2;
+  font-variant-numeric: tabular-nums;
 }
 html.amberfin.amb-episodes .amb-ep .listItemImage.amb-ep-thumb {
   position: relative;
-  flex: 0 0 240px;
-  width: 240px;
+  flex: 0 0 200px;
+  width: 200px;
   height: auto;
   aspect-ratio: 16 / 9;
-  margin: 0;
-  border-radius: var(--amb-radius);
+  margin: 0 1em 0 0;
+  border-radius: 4px;
   background-size: cover;
   background-position: center;
-  background-color: var(--amb-surface-2);
+  background-color: #2f2f2f;
   overflow: hidden;
-  box-shadow: var(--amb-shadow-rest);
+  box-shadow: none;
 }
 html.amberfin.amb-episodes .amb-ep .amb-ep-thumb .listItemIndicators {
   display: none;
 }
-/* Centered play icon on hover */
+/* Centered play icon on hover (Netflix: white ring, transparent) */
 html.amberfin.amb-episodes .amb-ep .amb-ep-thumb .listItemImageButton {
   position: absolute;
   inset: 0;
   margin: auto;
-  width: 52px;
-  height: 52px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, .55);
-  border: 2px solid rgba(255, 255, 255, .85);
+  background: rgba(30, 30, 20, .5);
+  border: 1px solid #fff;
   color: #fff;
   opacity: 0;
-  transform: scale(.9);
-  transition: opacity .18s var(--amb-ease), transform .18s var(--amb-ease), background-color .18s;
+  transition: opacity .15s ease;
   z-index: 3;
 }
 html.amberfin.amb-episodes .amb-ep .amb-ep-thumb .listItemImageButton-icon {
-  font-size: 30px;
+  font-size: 28px;
 }
 html.amberfin.amb-episodes .amb-ep:hover .amb-ep-thumb .listItemImageButton,
 html.amberfin.amb-episodes .amb-ep .amb-ep-thumb .listItemImageButton:focus,
 html.amberfin.amb-episodes .amb-ep:focus-within .amb-ep-thumb .listItemImageButton {
   opacity: 1;
-  transform: none;
 }
 html.amberfin.amb-episodes .amb-ep .amb-ep-thumb .listItemImageButton:hover {
-  background: var(--amb-accent);
-  border-color: var(--amb-accent);
-  color: var(--amb-on-accent);
+  background: rgba(30, 30, 20, .7);
 }
-/* Progress bar */
+/* Progress bar under the thumb */
 html.amberfin.amb-episodes .amb-ep-bar {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   height: 4px;
-  background: rgba(255, 255, 255, .25);
+  background: #808080;
   z-index: 2;
 }
 html.amberfin.amb-episodes .amb-ep-bar-fill {
   height: 100%;
-  background: var(--amb-accent);
+  background: #e50914;
 }
 /* Text block */
 html.amberfin.amb-episodes .amb-ep .listItemBody {
-  padding: 0;
+  padding: 0 0 0 .5em;
   min-width: 0;
+  flex: 1 1 auto;
 }
 html.amberfin.amb-episodes .amb-ep-label {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--amb-text-3);
-  margin-bottom: 4px;
+  display: none;
 }
 html.amberfin.amb-episodes .amb-ep .amb-ep-title {
+  display: flex;
+  align-items: baseline;
+  gap: 1em;
   font-size: 16px;
   font-weight: 700;
-  color: var(--amb-text);
-  margin: 0 0 4px;
+  color: #fff;
+  margin: 0 0 6px;
+}
+html.amberfin.amb-episodes .amb-ep .amb-ep-title bdi {
+  flex: 1 1 auto;
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-html.amberfin.amb-episodes .amb-ep .listItemMediaInfo {
-  font-size: 13px;
-  color: var(--amb-text-2);
-  margin-bottom: 6px;
+html.amberfin.amb-episodes .amb-ep .amb-ep-dur {
+  flex: 0 0 auto;
+  font-size: 16px;
+  font-weight: 400;
+  color: #fff;
 }
-html.amberfin.amb-episodes .amb-ep .listItemMediaInfo .endsAt {
+html.amberfin.amb-episodes .amb-ep .amb-ep-dur:empty {
   display: none;
+}
+html.amberfin.amb-episodes .amb-ep .listItemMediaInfo {
+  display: none !important;
 }
 html.amberfin.amb-episodes .amb-ep .listItem-overview {
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   white-space: normal;
   font-size: 14px;
-  line-height: 1.45;
-  color: var(--amb-text-2);
-  max-width: 72ch;
+  line-height: 20px;
+  color: #d2d2d2;
 }
 html.amberfin.amb-episodes .amb-ep .listItem-overview p {
   margin: 0;
@@ -133,23 +143,29 @@ html.amberfin.amb-episodes .amb-ep .listItem-overview p {
 html.amberfin.amb-episodes .amb-ep .listItem-bottomoverview {
   display: none;
 }
-/* Right side buttons: keep watched check prominent, others subtle */
 html.amberfin.amb-episodes .amb-ep .listViewUserDataButtons {
   align-self: center;
 }
+@media (hover: hover) and (min-width: 801px) {
+  html.amberfin.amb-episodes .amb-ep .listViewUserDataButtons {
+    opacity: 0;
+    transition: opacity .15s ease;
+  }
+  html.amberfin.amb-episodes .amb-ep:hover .listViewUserDataButtons,
+  html.amberfin.amb-episodes .amb-ep:focus-within .listViewUserDataButtons {
+    opacity: 1;
+  }
+}
 html.amberfin.amb-episodes .amb-ep .listViewUserDataButtons .listItemButton {
-  color: var(--amb-text-3);
+  color: #808080;
 }
 html.amberfin.amb-episodes .amb-ep .listViewUserDataButtons .listItemButton:hover,
 html.amberfin.amb-episodes .amb-ep .listViewUserDataButtons .listItemButton:focus {
-  color: var(--amb-text);
+  color: #fff;
 }
 html.amberfin.amb-episodes .amb-ep .playstatebutton-played,
 html.amberfin.amb-episodes .amb-ep .playstatebutton-played .playstatebutton-icon-played {
-  color: var(--amb-accent) !important;
-}
-html.amberfin.amb-episodes .amb-ep-played .amb-ep-thumb {
-  opacity: .82;
+  color: #fff !important;
 }
 
 /* TV layout: the row is a button without the .listItem-content wrapper */
@@ -159,71 +175,68 @@ html.amberfin.amb-episodes .amb-ep .listItemImage.amb-ep-thumb {
 }
 html.amberfin.amb-episodes.layout-tv .listItem.amb-ep {
   align-items: center;
-  gap: 24px;
   width: 100%;
 }
-
-/* TV focus */
 html.amberfin.amb-episodes.layout-tv .listItem.amb-ep:focus,
 html.amberfin.amb-episodes.layout-tv .listItem.amb-ep:focus-within {
-  background: var(--amb-surface-2);
-  box-shadow: inset 0 0 0 2px var(--amb-accent);
+  background: #333;
+  box-shadow: inset 0 0 0 2px #fff;
 }
 html.amberfin.amb-episodes.layout-tv .amb-ep .listItemButton:focus,
 html.amberfin.amb-episodes.layout-tv .amb-ep .listItemImageButton:focus {
-  box-shadow: 0 0 0 3px var(--amb-accent);
+  box-shadow: 0 0 0 2px #fff;
 }
 
-/* Phone */
+/* Phone: Netflix mobile list (thumb + title/duration, synopsis below) */
 @media (max-width: 800px) {
   html.amberfin.amb-episodes .listItem.amb-ep {
-    padding: 12px 6px;
+    padding: 12px 4px;
+    min-height: 0;
+  }
+  html.amberfin.amb-episodes .amb-ep-num {
+    display: none;
   }
   html.amberfin.amb-episodes .listItem.amb-ep .listItem-content {
     gap: 12px;
     align-items: flex-start;
   }
   html.amberfin.amb-episodes .amb-ep .listItemImage.amb-ep-thumb {
-    flex-basis: 128px;
-    width: 128px;
+    flex-basis: 130px;
+    width: 130px;
+    margin: 0;
     align-self: flex-start;
   }
   html.amberfin.amb-episodes .amb-ep .amb-ep-thumb .listItemImageButton {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     opacity: .9;
-    transform: none;
   }
   html.amberfin.amb-episodes .amb-ep .amb-ep-thumb .listItemImageButton-icon {
-    font-size: 22px;
+    font-size: 20px;
   }
   html.amberfin.amb-episodes .amb-ep .amb-ep-title {
+    flex-direction: column;
+    gap: 2px;
     font-size: 15px;
+  }
+  html.amberfin.amb-episodes .amb-ep .amb-ep-title bdi {
     white-space: normal;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
   }
-  html.amberfin.amb-episodes .amb-ep .listItemMediaInfo {
-    display: flex !important;
-    flex-wrap: wrap;
-    font-size: 12px;
-    margin-bottom: 0;
-  }
-  html.amberfin.amb-episodes .amb-ep .listItemMediaInfo .starRatingContainer {
-    display: none;
+  html.amberfin.amb-episodes .amb-ep .amb-ep-dur {
+    font-size: 13px;
+    color: #a3a3a3;
   }
   html.amberfin.amb-episodes .amb-ep .listItemBody > .listItem-overview {
     display: none;
   }
   html.amberfin.amb-episodes .amb-ep .listItem-bottomoverview {
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.4;
-    color: var(--amb-text-2);
+    color: #a3a3a3;
     margin: 8px 0 0;
     padding: 0;
   }
@@ -238,37 +251,30 @@ html.amberfin.amb-episodes.layout-tv .amb-ep .listItemImageButton:focus {
 
 /* ---------- Series page: season cards ---------- */
 html.amberfin.amb-episodes .amb-season-card .cardScalable {
-  border-radius: var(--amb-radius);
+  border-radius: 4px;
   overflow: hidden;
-  transition: transform .2s var(--amb-ease), box-shadow .2s var(--amb-ease);
-}
-html.amberfin.amb-episodes .amb-season-card:hover .cardScalable,
-html.amberfin.amb-episodes .amb-season-card:focus-within .cardScalable {
-  box-shadow: var(--amb-shadow-lift);
 }
 html.amberfin.amb-episodes .amb-season-card .cardText-first {
   font-weight: 700;
-  color: var(--amb-text);
+  color: #fff;
 }
 html.amberfin.amb-episodes .amb-season-card .amb-season-count {
   font-size: 12px;
-  color: var(--amb-text-3);
+  color: #a3a3a3;
 }
 html.amberfin.amb-episodes .amb-season-card .amb-season-count:empty {
   display: none;
 }
-/* Next Up card on the series page */
 html.amberfin.amb-episodes .itemDetailPage #nextUpItems .card .cardScalable {
-  border-radius: var(--amb-radius);
+  border-radius: 4px;
   overflow: hidden;
-  box-shadow: var(--amb-shadow-rest);
+  box-shadow: none;
 }
 html.amberfin.amb-episodes .itemDetailPage #nextUpItems .cardText-first {
   font-weight: 700;
 }
 
-/* ---------- Spoiler blur ---------- */
-/* Blur via an overlay so the play button stays sharp and edges stay clean */
+/* ---------- Spoiler blur (neutral) ---------- */
 html.amberfin.amb-spoiler .amb-ep-unwatched .amb-ep-thumb::before {
   content: '';
   position: absolute;
@@ -276,14 +282,14 @@ html.amberfin.amb-spoiler .amb-ep-unwatched .amb-ep-thumb::before {
   z-index: 1;
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  background: rgba(var(--amb-bg-rgb), .15);
-  transition: opacity .25s var(--amb-ease);
+  background: rgba(20, 20, 20, .2);
+  transition: opacity .2s ease;
   pointer-events: none;
 }
 html.amberfin.amb-spoiler-text .amb-ep-unwatched .listItem-overview,
 html.amberfin.amb-spoiler-text .amb-ep-unwatched .listItem-bottomoverview {
   filter: blur(5px);
-  transition: filter .25s var(--amb-ease);
+  transition: filter .2s ease;
 }
 html.amberfin.amb-spoiler .amb-ep-unwatched:hover .amb-ep-thumb::before,
 html.amberfin.amb-spoiler .amb-ep-unwatched:focus-within .amb-ep-thumb::before,

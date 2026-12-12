@@ -1,18 +1,24 @@
-/* Amberfin module: player (OSD skin, skip button, Up Next card, pause screen) */
+/* Amberfin module: player (OSD skin, skip button, Up Next card, pause screen).
+   Netflix player look: red progress, plain white icons, centred title. */
 
 /* ---------------- OSD: scrims and top bar ---------------- */
+/* The OSD page sits above the video: it must never get the page colour. */
+html.amberfin #videoOsdPage,
+html.amberfin #videoOsdPage.page {
+  background: transparent !important;
+}
 html.amberfin.amb-player-skin .videoOsdBottom {
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0) 100%);
-  padding-top: 9em;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.35) 50%, rgba(0, 0, 0, 0) 100%);
+  padding-top: 7em;
   font-family: var(--amb-font);
 }
 html.amberfin.amb-player-skin .skinHeader.osdHeader {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0) 100%) !important;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 100%) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   border: 0 !important;
   box-shadow: none !important;
-  height: 9em;
+  height: 7em;
 }
 html.amberfin.amb-player-skin .skinHeader.osdHeader .pageTitle {
   display: none !important;
@@ -25,90 +31,81 @@ html.amberfin.amb-player-skin .skinHeader.osdHeader .videoOsd-appBar > .MuiTypog
   overflow: hidden;
   white-space: nowrap;
 }
-html.amberfin.amb-player-skin .skinHeader.osdHeader .videoOsd-appBar .MuiIconButton-root {
+html.amberfin.amb-player-skin .skinHeader.osdHeader .videoOsd-appBar .MuiIconButton-root,
+html.amberfin.amb-player-skin .skinHeader.osdHeader .headerButton {
   color: #fff;
-  background: rgba(255, 255, 255, 0.08);
+  background: transparent !important;
   margin: 0.15em;
-  transition: background 0.2s var(--amb-ease), color 0.2s var(--amb-ease);
+  transition: transform 0.15s ease;
 }
 html.amberfin.amb-player-skin .skinHeader.osdHeader .videoOsd-appBar .MuiIconButton-root:hover,
-html.amberfin.amb-player-skin .skinHeader.osdHeader .videoOsd-appBar .MuiIconButton-root:focus-visible {
-  background: rgba(255, 255, 255, 0.18);
-  color: var(--amb-accent);
-}
-html.amberfin.amb-player-skin .skinHeader.osdHeader .headerBackButton {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
-  transition: background 0.2s var(--amb-ease), color 0.2s var(--amb-ease);
-}
+html.amberfin.amb-player-skin .skinHeader.osdHeader .videoOsd-appBar .MuiIconButton-root:focus-visible,
 html.amberfin.amb-player-skin .skinHeader.osdHeader .headerButton:hover,
 html.amberfin.amb-player-skin .skinHeader.osdHeader .headerButton:focus {
-  background: rgba(255, 255, 255, 0.18);
-  color: var(--amb-accent);
+  background: transparent !important;
+  color: #fff;
+  transform: scale(1.2);
+}
+html.amberfin.amb-player-skin .skinHeader.osdHeader .headerBackButton {
+  width: 52px;
+  height: 52px;
+  margin-left: 0.6em;
+}
+html.amberfin.amb-player-skin .skinHeader.osdHeader .headerBackButton .material-icons,
+html.amberfin.amb-player-skin .skinHeader.osdHeader .headerBackButton .material-icons::before {
+  font-size: 40px !important;
 }
 
-/* Title block at top-left (fades together with the bottom controls) */
+/* Title centred in the bottom control row: "Series  E3 Episode name" */
 html.amberfin .amb-osd-info {
   display: none;
 }
 html.amberfin.amb-player-skin #videoOsdPage .amb-osd-info {
   display: block;
   position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 4.2em);
-  left: calc(env(safe-area-inset-left, 0px) + 1.6em);
-  right: 30%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 48px);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 40vw;
   z-index: 2;
   color: #fff;
   pointer-events: none;
   font-family: var(--amb-font);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  font-size: 1.15em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
   transition: opacity 0.3s ease-out;
 }
 html.amberfin.amb-player-skin #videoOsdPage .amb-osd-info:has(~ .videoOsdBottom-hidden) {
   opacity: 0;
 }
 html.amberfin.amb-player-skin .amb-osd-title {
-  font-size: 1.9em;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 html.amberfin.amb-player-skin .amb-osd-sub {
-  margin-top: 0.3em;
-  font-size: 1.05em;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.78);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  margin-left: 0.7em;
+  font-weight: 400;
 }
 html.amberfin.amb-player-skin .amb-osd-sub:empty {
   display: none;
 }
-html.amberfin.amb-player-skin #videoOsdPage .osdMainTextContainer .osdTitle:empty {
-  display: none;
-}
+html.amberfin.amb-player-skin #videoOsdPage .osdMainTextContainer,
 html.amberfin.amb-player-skin #videoOsdPage .osdSecondaryMediaInfo {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.9em;
+  display: none !important;
 }
 
 /* ---------------- OSD: seek bar ---------------- */
 html.amberfin.amb-player-skin .videoOsdBottom .osdControls {
-  padding: 0 1.6em;
+  padding: 0 1.6em 0.4em;
 }
 html.amberfin.amb-player-skin .videoOsdBottom .osdPositionText,
 html.amberfin.amb-player-skin .videoOsdBottom .osdDurationText {
-  font-size: 0.85em;
-  font-weight: 600;
+  font-size: 0.95em;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
-  color: rgba(255, 255, 255, 0.85);
+  color: #fff;
   min-width: 3.6em;
 }
 html.amberfin.amb-player-skin .videoOsdBottom .osdDurationText {
@@ -120,139 +117,139 @@ html.amberfin.amb-player-skin .videoOsdBottom .sliderContainer:not(.osdVolumeSli
 html.amberfin.amb-player-skin .videoOsdBottom .mdl-slider-background-flex {
   height: 4px;
   margin-top: -2px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.22);
-  transition: height 0.15s var(--amb-ease), margin 0.15s var(--amb-ease);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.2);
+  transition: height 0.1s ease, margin 0.1s ease;
 }
 html.amberfin.amb-player-skin .videoOsdBottom .mdl-slider-background-upper {
   background: rgba(255, 255, 255, 0.35) !important;
 }
 html.amberfin.amb-player-skin .videoOsdBottom .mdl-slider-background-lower {
-  background: var(--amb-accent) !important;
+  background: #e50914 !important;
 }
 html.amberfin.amb-player-skin .videoOsdBottom .sliderContainer:hover .mdl-slider-background-flex {
   height: 6px;
   margin-top: -3px;
 }
 html.amberfin.amb-player-skin .videoOsdBottom .mdl-slider::-webkit-slider-thumb {
-  width: 14px;
-  height: 14px;
-  background: var(--amb-accent) !important;
-  box-shadow: 0 0 0 0 rgba(229, 160, 13, 0.35);
-  transition: transform 0.15s var(--amb-ease), box-shadow 0.15s var(--amb-ease);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #e50914 !important;
+  box-shadow: none !important;
+  transition: transform 0.1s ease;
 }
 html.amberfin.amb-player-skin .videoOsdBottom .mdl-slider::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  background: var(--amb-accent) !important;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #e50914 !important;
+  box-shadow: none;
 }
 html.amberfin.amb-player-skin .videoOsdBottom .mdl-slider:hover::-webkit-slider-thumb,
 html.amberfin.amb-player-skin .videoOsdBottom .mdl-slider:focus::-webkit-slider-thumb {
-  transform: scale(1.45);
-  box-shadow: 0 0 0 5px rgba(229, 160, 13, 0.25);
+  transform: scale(1.3);
 }
 html.amberfin.amb-player-skin .videoOsdBottom .mdl-slider:hover::-moz-range-thumb {
-  transform: scale(1.45);
+  transform: scale(1.3);
+}
+html.amberfin.amb-player-skin .videoOsdBottom .osdVolumeSliderContainer .mdl-slider-background-lower {
+  background: #fff !important;
+}
+html.amberfin.amb-player-skin .videoOsdBottom .osdVolumeSliderContainer .mdl-slider::-webkit-slider-thumb {
+  background: #fff !important;
 }
 html.amberfin.amb-player-skin .videoOsdBottom .sliderBubble {
-  background: var(--amb-surface) !important;
+  background: #262626 !important;
   color: #fff;
-  border-radius: var(--amb-radius);
-  box-shadow: var(--amb-shadow-lift);
-  border: 1px solid var(--amb-hairline);
-  font-weight: 600;
+  border-radius: 4px;
+  box-shadow: none;
+  border: 0;
+  font-weight: 400;
 }
 html.amberfin.amb-player-skin .videoOsdBottom .sliderMarker {
   background: rgba(255, 255, 255, 0.6);
 }
 
-/* ---------------- OSD: buttons ---------------- */
+/* ---------------- OSD: buttons (large white glyphs, no discs) ---------------- */
 html.amberfin.amb-player-skin .videoOsdBottom .buttons {
-  gap: 0.15em;
-  padding-top: 0.15em;
+  gap: 0.6em;
+  padding-top: 0.2em;
 }
 html.amberfin.amb-player-skin .videoOsdBottom .buttons > div[dir] {
   display: flex;
   align-items: center;
-  gap: 0.25em;
+  gap: 0.6em;
 }
 html.amberfin.amb-player-skin .videoOsdBottom .osdTimeText {
   flex-grow: 1;
-  padding: 0 0.8em;
-  font-size: 0.85em;
-  color: rgba(255, 255, 255, 0.6);
-  font-variant-numeric: tabular-nums;
+  visibility: hidden;
 }
 html.amberfin.amb-player-skin .videoOsdBottom .paper-icon-button-light {
-  color: rgba(255, 255, 255, 0.88);
-  border-radius: 50%;
-  transition: background 0.2s var(--amb-ease), color 0.2s var(--amb-ease), transform 0.2s var(--amb-ease);
+  color: #fff;
+  background: transparent !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  transition: transform 0.15s ease;
 }
 html.amberfin.amb-player-skin .videoOsdBottom .paper-icon-button-light:hover,
 html.amberfin.amb-player-skin .videoOsdBottom .paper-icon-button-light:focus {
-  color: var(--amb-accent);
-  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  background: transparent !important;
+  transform: scale(1.25);
 }
+html.amberfin.amb-player-skin .videoOsdBottom .paper-icon-button-light .material-icons,
 html.amberfin.amb-player-skin .videoOsdBottom .paper-icon-button-light .xlargePaperIconButton,
 html.amberfin.amb-player-skin .videoOsdBottom .paper-icon-button-light .largePaperIconButton {
-  font-size: 1.75em;
+  font-size: 2.1em;
 }
 html.amberfin.amb-player-skin .videoOsdBottom .btnPause {
-  width: 3.4em;
-  height: 3.4em;
-  margin: 0 0.35em;
-  background: #fff;
-  color: #000 !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  width: auto;
+  height: auto;
+  margin: 0 0.2em;
+  background: transparent !important;
+  color: #fff !important;
 }
 html.amberfin.amb-player-skin .videoOsdBottom .btnPause .material-icons {
-  font-size: 2em !important;
-}
-html.amberfin.amb-player-skin .videoOsdBottom .btnPause:hover,
-html.amberfin.amb-player-skin .videoOsdBottom .btnPause:focus {
-  background: var(--amb-accent) !important;
-  color: var(--amb-on-accent) !important;
-  transform: scale(1.06);
+  font-size: 2.6em !important;
 }
 html.amberfin.amb-player-skin .videoOsdBottom .osdVolumeSliderContainer {
   width: 6.5em;
 }
 html.amberfin.amb-player-skin.layout-tv .videoOsdBottom .paper-icon-button-light:focus {
-  box-shadow: 0 0 0 3px var(--amb-accent);
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
-/* ---------------- Skip segment button (unverified: needs media segments) ---------------- */
+/* ---------------- Skip Intro (grey translucent box, white border) ---------------- */
 html.amberfin.amb-player-skin .skip-button-container {
-  bottom: 9.5rem;
+  bottom: 9rem;
 }
 html.amberfin.amb-player-skin .skip-button {
-  margin-right: 2.5rem;
-  padding: 0.7em 1.3em 0.7em 1.5em;
+  margin-right: 3rem;
+  padding: 0.75em 1.6em;
   gap: 0.4em;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  color: #111;
+  border-radius: 4px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: rgba(42, 42, 42, 0.6);
+  color: #fff;
   font-family: var(--amb-font);
-  font-size: 1.05em;
+  font-size: 1.1em;
   font-weight: 700;
-  letter-spacing: 0.01em;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  transition: opacity 200ms ease-out, background 0.2s var(--amb-ease), transform 0.2s var(--amb-ease);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: opacity 200ms ease-out, background 0.15s ease, color 0.15s ease;
 }
 html.amberfin.amb-player-skin .skip-button:hover,
 html.amberfin.amb-player-skin .skip-button:focus {
-  background: var(--amb-accent);
-  color: var(--amb-on-accent);
-  transform: scale(1.04);
+  background: #fff;
+  color: #000;
   outline: none;
-}
-html.amberfin.amb-player-skin.layout-tv .skip-button:focus {
-  box-shadow: 0 0 0 3px #fff, 0 10px 30px rgba(0, 0, 0, 0.45);
+  transform: none;
 }
 
-/* ---------------- Up Next card ---------------- */
+/* ---------------- Next Episode card (bottom right) ---------------- */
 html.amberfin .amb-un-thumb,
 html.amberfin .amb-un-ep {
   display: none;
@@ -268,16 +265,16 @@ html.amberfin.amb-player-skin .upNextContainer.upNextDialog {
   width: 22em;
   max-width: calc(100vw - 2em);
   padding: 0;
-  margin: 0 1.6em 9em 0;
+  margin: 0 3em 8.5em 0;
   overflow: hidden;
   color: #fff;
   transition: opacity 300ms ease-out;
-  background: rgba(var(--amb-bg-rgb) / 0.94);
-  border: 1px solid var(--amb-hairline);
-  border-radius: var(--amb-radius-lg);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  background: #181818;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   font-family: var(--amb-font);
   z-index: 3;
 }
@@ -285,7 +282,7 @@ html.amberfin.amb-player-skin .upNextDialog .amb-un-thumb {
   display: block;
   position: relative;
   aspect-ratio: 16 / 9;
-  background: var(--amb-surface-2) center / cover no-repeat;
+  background: #2f2f2f center / cover no-repeat;
 }
 html.amberfin.amb-player-skin .upNextDialog .amb-un-thumb::after {
   content: '';
@@ -293,37 +290,38 @@ html.amberfin.amb-player-skin .upNextDialog .amb-un-thumb::after {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 4px;
+  height: 3px;
   background: rgba(255, 255, 255, 0.2);
 }
 html.amberfin.amb-player-skin .upNextDialog .amb-un-bar {
   position: absolute;
   left: 0;
   bottom: 0;
-  height: 4px;
+  height: 3px;
   width: 0;
   z-index: 1;
-  background: var(--amb-accent);
+  background: #e50914;
   transition: width 1s linear;
 }
 html.amberfin.amb-player-skin .upNextDialog > .flex {
-  padding: 0.9em 1.1em 1.1em;
+  padding: 0.9em 1em 1em;
   min-width: 0;
 }
 html.amberfin.amb-player-skin .upNextDialog-nextVideoText {
-  font-size: 0.75em !important;
+  font-size: 0.95em !important;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--amb-accent);
+  text-transform: none;
+  letter-spacing: 0;
+  color: #fff;
   margin: 0 0 0.35em !important;
 }
 html.amberfin.amb-player-skin .upNextDialog-countdownText {
-  color: #fff;
+  color: #bcbcbc;
+  font-weight: 400;
 }
 html.amberfin.amb-player-skin .upNextDialog-title {
   width: auto;
-  font-size: 1.05em !important;
+  font-size: 1em !important;
   font-weight: 700;
   margin: 0 !important;
   color: #fff;
@@ -332,7 +330,7 @@ html.amberfin.amb-player-skin .upNextDialog .amb-un-ep {
   display: block;
   margin-top: 0.2em;
   font-size: 0.88em;
-  color: var(--amb-text-2);
+  color: #bcbcbc;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -343,7 +341,7 @@ html.amberfin.amb-player-skin .upNextDialog .amb-un-ep:empty {
 html.amberfin.amb-player-skin .upNextDialog-mediainfo {
   margin-top: 0.4em;
   font-size: 0.8em;
-  color: var(--amb-text-3);
+  color: #bcbcbc;
   flex-wrap: wrap;
 }
 html.amberfin.amb-player-skin .upNextDialog-buttons {
@@ -354,34 +352,35 @@ html.amberfin.amb-player-skin .upNextDialog-buttons {
 }
 html.amberfin.amb-player-skin .upNextDialog-button {
   margin: 0 !important;
-  padding: 0.55em 1.1em !important;
-  border-radius: 999px !important;
+  padding: 0.5em 1.2em !important;
+  border-radius: 4px !important;
   font-weight: 700;
-  font-size: 0.9em;
-  transition: background 0.2s var(--amb-ease), color 0.2s var(--amb-ease);
+  font-size: 0.95em;
+  box-shadow: none !important;
 }
 html.amberfin.amb-player-skin .upNextDialog .btnStartNow {
-  background: var(--amb-accent) !important;
-  color: var(--amb-on-accent) !important;
+  background: #fff !important;
+  color: #000 !important;
   flex-grow: 1;
 }
 html.amberfin.amb-player-skin .upNextDialog .btnStartNow:hover,
 html.amberfin.amb-player-skin .upNextDialog .btnStartNow:focus {
-  background: var(--amb-accent-hover) !important;
+  background: rgba(255, 255, 255, 0.75) !important;
 }
 html.amberfin.amb-player-skin .upNextDialog .btnHide {
-  background: rgba(255, 255, 255, 0.08) !important;
+  background: rgba(109, 109, 110, 0.7) !important;
   color: #fff !important;
 }
 html.amberfin.amb-player-skin .upNextDialog .btnHide:hover,
 html.amberfin.amb-player-skin .upNextDialog .btnHide:focus {
-  background: rgba(255, 255, 255, 0.18) !important;
+  background: rgba(109, 109, 110, 0.4) !important;
 }
 html.amberfin.amb-player-skin.layout-tv .upNextDialog-button:focus {
-  box-shadow: 0 0 0 3px #fff;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
-/* ---------------- Pause screen ---------------- */
+/* ---------------- Pause screen ("You're watching") ---------------- */
 html.amberfin .amb-pause {
   display: none;
 }
@@ -395,50 +394,42 @@ html.amberfin.amb-pause-screen .amb-pause {
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.15s ease-out, visibility 0s linear 0.15s;
-  background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.6) 40%, rgba(0, 0, 0, 0.15) 75%, rgba(0, 0, 0, 0.05) 100%),
-    linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 40%);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.6) 35%, rgba(0, 0, 0, 0) 70%);
   font-family: var(--amb-font);
   color: #fff;
 }
 html.amberfin.amb-pause-screen .amb-pause.is-on {
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.8s ease-out, visibility 0s;
+  transition: opacity 0.6s ease-out, visibility 0s;
 }
 html.amberfin .amb-pause-inner {
-  max-width: 38em;
-  padding: 0 4.5vw;
-  transform: translateY(12px);
-  transition: transform 0.8s var(--amb-ease);
-}
-html.amberfin .amb-pause.is-on .amb-pause-inner {
-  transform: none;
+  max-width: 40%;
+  padding: 0 0 0 7vw;
 }
 html.amberfin .amb-pause-kicker {
-  font-size: 0.95em;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.65);
-  margin-bottom: 0.8em;
+  font-size: 18px;
+  font-weight: 400;
+  color: #bcbcbc;
+  margin-bottom: 12px;
 }
 html.amberfin .amb-pause-logo {
   display: block;
   max-width: min(26em, 70vw);
-  max-height: 9em;
+  max-height: 8em;
   object-fit: contain;
   object-position: left center;
-  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.5));
 }
 html.amberfin .amb-pause-title {
-  font-size: 3em;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.1;
   margin: 0;
 }
 html.amberfin .amb-pause-ep {
-  margin-top: 0.9em;
-  font-size: 1.35em;
+  margin-top: 16px;
+  font-size: 24px;
   font-weight: 700;
 }
 html.amberfin .amb-pause-ep:empty {
@@ -448,45 +439,46 @@ html.amberfin .amb-pause-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5em;
-  margin-top: 0.6em;
-  font-size: 0.95em;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.75);
+  margin-top: 10px;
+  font-size: 18px;
+  color: #bcbcbc;
 }
 html.amberfin .amb-pause-dot {
-  color: var(--amb-accent);
+  color: #bcbcbc;
 }
 html.amberfin .amb-pause-overview {
-  margin: 0.9em 0 0;
-  font-size: 1.05em;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.85);
+  margin: 14px 0 0;
+  font-size: 18px;
+  line-height: 1.4;
+  color: #fff;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+html.amberfin .amb-pause-flag {
+  position: absolute;
+  right: 4vw;
+  bottom: 5vh;
+  font-size: 18px;
+  color: #bcbcbc;
+}
 @media (prefers-reduced-motion: reduce) {
-  html.amberfin .amb-pause,
-  html.amberfin .amb-pause-inner {
+  html.amberfin .amb-pause {
     transition: none !important;
-    transform: none !important;
   }
 }
 
 /* ---------------- Phones ---------------- */
-@media (max-width: 800px) {
+@media (max-width: 1000px) {
   html.amberfin.amb-player-skin #videoOsdPage .amb-osd-info {
-    left: 1em;
-    right: 1em;
-    top: calc(env(safe-area-inset-top, 0px) + 3.8em);
+    bottom: auto;
+    top: calc(env(safe-area-inset-top, 0px) + 1.2em);
+    max-width: 60vw;
+    font-size: 1em;
   }
-  html.amberfin.amb-player-skin .amb-osd-title {
-    font-size: 1.35em;
-  }
-  html.amberfin.amb-player-skin .amb-osd-sub {
-    font-size: 0.9em;
-  }
+}
+@media (max-width: 800px) {
   html.amberfin.amb-player-skin .videoOsdBottom .osdControls {
     padding: 0 0.8em;
   }
@@ -496,10 +488,6 @@ html.amberfin .amb-pause-overview {
   html.amberfin.amb-player-skin .videoOsdBottom .osdTimeText,
   html.amberfin.amb-player-skin .videoOsdBottom .volumeButtons {
     display: none;
-  }
-  html.amberfin.amb-player-skin .videoOsdBottom .btnPause {
-    width: 3em;
-    height: 3em;
   }
   html.amberfin.amb-player-skin .upNextContainer.upNextDialog {
     left: 0.75em;
@@ -515,21 +503,28 @@ html.amberfin .amb-pause-overview {
   }
   html.amberfin.amb-pause-screen .amb-pause {
     align-items: flex-end;
-    background: linear-gradient(0deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.7) 45%, rgba(0, 0, 0, 0.2) 100%);
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 50%, rgba(0, 0, 0, 0.2) 100%);
   }
   html.amberfin .amb-pause-inner {
-    padding: 0 1.4em calc(env(safe-area-inset-bottom, 0px) + 3em);
+    max-width: none;
+    padding: 0 1.4em calc(env(safe-area-inset-bottom, 0px) + 4em);
+  }
+  html.amberfin .amb-pause-kicker,
+  html.amberfin .amb-pause-meta,
+  html.amberfin .amb-pause-flag {
+    font-size: 14px;
   }
   html.amberfin .amb-pause-title {
-    font-size: 2em;
-  }
-  html.amberfin .amb-pause-logo {
-    max-height: 5em;
+    font-size: 30px;
   }
   html.amberfin .amb-pause-ep {
-    font-size: 1.1em;
+    font-size: 17px;
   }
   html.amberfin .amb-pause-overview {
-    font-size: 0.92em;
+    font-size: 14px;
+    -webkit-line-clamp: 3;
+  }
+  html.amberfin .amb-pause-flag {
+    bottom: 1.4em;
   }
 }

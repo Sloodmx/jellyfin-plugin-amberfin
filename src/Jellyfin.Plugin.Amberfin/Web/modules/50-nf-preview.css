@@ -1,0 +1,180 @@
+/* Amberfin module: nf-preview (Netflix hover mini card) */
+html.amberfin .amb-preview {
+  display: none !important;
+}
+html.amberfin .amb-nfp {
+  position: fixed;
+  z-index: 1200;
+  left: 0;
+  top: 0;
+  background: #181818;
+  border-radius: 6px;
+  box-shadow: rgba(0, 0, 0, 0.75) 0 3px 10px;
+  overflow: hidden;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(var(--nfp-from, 0.66));
+  transition: transform 0.25s cubic-bezier(0.2, 0, 0.2, 1), opacity 0.15s linear;
+  font-family: inherit;
+}
+html.amberfin .amb-nfp.is-open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+html.amberfin .amb-nfp-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: #232323 center / cover no-repeat;
+  border-radius: 6px 6px 0 0;
+}
+html.amberfin .amb-nfp-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(24, 24, 24, 0.55) 0%, transparent 40%);
+}
+html.amberfin .amb-nfp-logo {
+  position: absolute;
+  z-index: 1;
+  left: 14px;
+  bottom: 10px;
+  max-width: 55%;
+  max-height: 38%;
+  object-fit: contain;
+  object-position: left bottom;
+}
+html.amberfin .amb-nfp-name {
+  position: absolute;
+  z-index: 1;
+  left: 14px;
+  right: 14px;
+  bottom: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+html.amberfin .amb-nfp-body {
+  padding: 14px 16px 18px;
+}
+html.amberfin .amb-nfp-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+html.amberfin .amb-nfp-spacer {
+  flex: 1;
+}
+html.amberfin .amb-nfp-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: rgba(42, 42, 42, 0.6);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+html.amberfin .amb-nfp-btn:hover,
+html.amberfin .amb-nfp-btn:focus-visible {
+  border-color: #fff;
+  outline: none;
+}
+html.amberfin .amb-nfp-btn .material-icons {
+  font-size: 22px;
+}
+html.amberfin .amb-nfp-btn.amb-nfp-play {
+  background: #fff;
+  border-color: #fff;
+  color: #000;
+}
+html.amberfin .amb-nfp-btn.amb-nfp-play:hover {
+  background: rgba(255, 255, 255, 0.75);
+}
+html.amberfin .amb-nfp-btn.amb-nfp-play .material-icons {
+  font-size: 28px;
+}
+html.amberfin .amb-nfp-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.amberfin .amb-nfp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-size: 14px;
+  color: #bcbcbc;
+  margin-bottom: 10px;
+}
+html.amberfin .amb-nfp-box {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  padding: 0 5px;
+  font-size: 12px;
+  line-height: 18px;
+}
+html.amberfin .amb-nfp-hd {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 3px;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+}
+html.amberfin .amb-nfp-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #bcbcbc;
+}
+html.amberfin .amb-nfp-bar {
+  flex: 1;
+  height: 2px;
+  background: #4d4d4d;
+}
+html.amberfin .amb-nfp-bar span {
+  display: block;
+  height: 100%;
+  background: #e50914;
+}
+html.amberfin .amb-nfp-genres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+  font-size: 14px;
+  color: #fff;
+}
+html.amberfin .amb-nfp-sep {
+  color: #646464;
+  font-size: 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.amberfin .amb-nfp {
+    transition: opacity 0.1s linear;
+    transform: none;
+  }
+}
+html.amberfin.layout-tv .amb-nfp {
+  display: none !important;
+}

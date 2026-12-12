@@ -5,10 +5,10 @@
   if (!A) { return; }
 
   A.addStrings({
-    en: { plWatching: 'You are watching', plUpNext: 'Up next', plPlayNow: 'Play now', plEp: 'S{0}:E{1}' },
-    fr: { plWatching: 'Vous regardez', plUpNext: 'A suivre', plPlayNow: 'Lire maintenant', plEp: 'S{0}:E{1}' },
-    de: { plWatching: 'Sie sehen gerade', plUpNext: 'Als N\u00e4chstes', plPlayNow: 'Jetzt abspielen', plEp: 'S{0}:F{1}' },
-    es: { plWatching: 'Est\u00e1s viendo', plUpNext: 'A continuaci\u00f3n', plPlayNow: 'Reproducir ahora', plEp: 'T{0}:E{1}' }
+    en: { plWatching: 'You\u2019re watching', plUpNext: 'Next Episode', plPlayNow: 'Play', plEp: 'S{0}:E{1}', plE: 'E{0}', plSeasonEp: 'Season {0}: Ep. {1}', plPaused: 'Paused' },
+    fr: { plWatching: 'Vous regardez', plUpNext: '\u00c9pisode suivant', plPlayNow: 'Lecture', plEp: 'S{0}:E{1}', plE: '\u00c9{0}', plSeasonEp: 'Saison {0} : \u00e9p. {1}', plPaused: 'En pause' },
+    de: { plWatching: 'Sie sehen gerade', plUpNext: 'N\u00e4chste Folge', plPlayNow: 'Abspielen', plEp: 'S{0}:F{1}', plE: 'F{0}', plSeasonEp: 'Staffel {0}: F. {1}', plPaused: 'Pausiert' },
+    es: { plWatching: 'Est\u00e1s viendo', plUpNext: 'Siguiente episodio', plPlayNow: 'Reproducir', plEp: 'T{0}:E{1}', plE: 'E{0}', plSeasonEp: 'Temporada {0}: ep. {1}', plPaused: 'En pausa' }
   });
 
   var root = document.documentElement;
@@ -97,8 +97,8 @@
     var box = page.querySelector('.amb-osd-info');
     if (!box) {
       box = A.el('div', 'amb-osd-info');
-      box.appendChild(A.el('div', 'amb-osd-title'));
-      box.appendChild(A.el('div', 'amb-osd-sub'));
+      box.appendChild(A.el('span', 'amb-osd-title'));
+      box.appendChild(A.el('span', 'amb-osd-sub'));
       var bottom = page.querySelector('.videoOsdBottom');
       page.insertBefore(box, bottom || null);
     }
@@ -107,8 +107,10 @@
     if (box.getAttribute('data-id') === key) { return; }
     box.setAttribute('data-id', key);
     box.querySelector('.amb-osd-title').textContent = titleOf(item);
-    var sub = epLabel(item);
-    if (!sub && item && item.ProductionYear) { sub = String(item.ProductionYear); }
+    var sub = '';
+    if (item && item.Type === 'Episode') {
+      sub = (item.IndexNumber != null ? A.t('plE', item.IndexNumber) + ' ' : '') + (item.Name || '');
+    }
     box.querySelector('.amb-osd-sub').textContent = sub;
   }
 
@@ -188,7 +190,7 @@
     var v = state.video;
     if (!v || !v.paused || !on(cfg().PauseScreen)) { return; }
     var d = parseInt(cfg().PauseScreenDelay, 10);
-    if (isNaN(d) || d < 0) { d = 5; }
+    if (isNaN(d) || d < 0) { d = 10; }
     state.timer = setTimeout(function () {
       state.timer = null;
       var vv = state.video;
@@ -207,6 +209,7 @@
     inner.appendChild(A.el('div', 'amb-pause-meta'));
     inner.appendChild(A.el('p', 'amb-pause-overview'));
     ov.appendChild(inner);
+    ov.appendChild(A.el('div', 'amb-pause-flag', A.t('plPaused')));
     host.appendChild(ov);
     return ov;
   }
@@ -218,7 +221,9 @@
     var brand = ov.querySelector('.amb-pause-brand');
     brand.textContent = '';
     var logo = null;
-    try { logo = A.logoOf(item, 600); } catch (e) { logo = null; }
+    if (item.Type !== 'Episode') {
+      try { logo = A.logoOf(item, 600); } catch (e) { logo = null; }
+    }
     if (logo) {
       var img = A.el('img', 'amb-pause-logo');
       img.alt = titleOf(item);
@@ -231,14 +236,19 @@
     } else {
       brand.appendChild(A.el('h1', 'amb-pause-title', titleOf(item)));
     }
-    ov.querySelector('.amb-pause-ep').textContent = epLabel(item);
+    var ep = '';
+    if (item.Type === 'Episode') {
+      ep = (item.ParentIndexNumber != null && item.IndexNumber != null ?
+        A.t('plSeasonEp', item.ParentIndexNumber).replace('{1}', item.IndexNumber) + ' ' : '') +
+        '\u201c' + (item.Name || '') + '\u201d';
+    }
+    ov.querySelector('.amb-pause-ep').textContent = ep;
     var meta = ov.querySelector('.amb-pause-meta');
     meta.textContent = '';
     var parts = [];
     if (item.ProductionYear) { parts.push(String(item.ProductionYear)); }
     if (item.OfficialRating) { parts.push(item.OfficialRating); }
     if (item.RunTimeTicks) { parts.push(A.duration(item.RunTimeTicks)); }
-    if (item.CommunityRating) { parts.push('\u2605 ' + Number(item.CommunityRating).toFixed(1)); }
     parts.forEach(function (p, i) {
       if (i) { meta.appendChild(A.el('span', 'amb-pause-dot', '\u00b7')); }
       meta.appendChild(A.el('span', null, p));

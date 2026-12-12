@@ -96,7 +96,30 @@
       var m = /^(\d+)\.\s+(.*)$/.exec(title.textContent);
       if (m) { label.textContent = A.t('epLabel', m[1]); title.textContent = m[2]; }
     }
-    if (title && title.parentNode) { title.parentNode.classList.add('amb-ep-title'); }
+    if (title && title.parentNode) {
+      title.parentNode.classList.add('amb-ep-title');
+      /* Netflix: duration right-aligned on the title line */
+      var dur = title.parentNode.querySelector('.amb-ep-dur');
+      if (!dur) {
+        dur = A.el('span', 'amb-ep-dur');
+        title.parentNode.appendChild(dur);
+      }
+      dur.textContent = item && item.RunTimeTicks ? (A.duration(item.RunTimeTicks) || '') : '';
+    }
+    /* Netflix: large episode index left of the thumbnail */
+    var num = row.querySelector('.amb-ep-num');
+    if (!num && img && img.parentNode) {
+      num = A.el('div', 'amb-ep-num');
+      img.parentNode.insertBefore(num, img);
+    }
+    if (num) {
+      var n = item ? item.IndexNumber : null;
+      if (n == null) {
+        var lm = /(\d+)/.exec(label.textContent || '');
+        n = lm ? lm[1] : '';
+      }
+      num.textContent = n != null ? String(n) : '';
+    }
 
     /* Air date in media info line */
     var info = body.querySelector('.listItemMediaInfo');

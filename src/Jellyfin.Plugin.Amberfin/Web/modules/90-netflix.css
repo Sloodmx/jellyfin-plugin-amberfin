@@ -1,0 +1,511 @@
+/* Amberfin module: netflix
+   Last sheet in the bundle: Netflix web look for the global chrome, the
+   header, the billboard, the Top 10 row and the home page layout.
+   Rules: #141414 page, white/grey text, red only for brand marks,
+   progress and badges, no blur, no glow, 4px radius, 4% gutters. */
+
+/* ---------- global ---------- */
+html.amberfin,
+html.amberfin body,
+html.amberfin .backgroundContainer:not(.withBackdrop),
+html.amberfin .mainAnimatedPage,
+html.amberfin .page {
+  background-color: #141414;
+}
+html.amberfin *,
+html.amberfin *::before,
+html.amberfin *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html.amberfin ::selection {
+  background: rgba(255, 255, 255, 0.3);
+}
+html.amberfin .amb-skeleton,
+html.amberfin .nf-skel {
+  background: #2f2f2f;
+}
+
+/* ---------- header ---------- */
+html.amberfin .skinHeader,
+html.amberfin .MuiAppBar-root {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 10%, transparent) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transition: background-color 0.4s;
+}
+html.amberfin.nf-scrolled .skinHeader,
+html.amberfin.nf-scrolled .MuiAppBar-root,
+html.amberfin body:not(.amb-login) .skinHeader:not(.semiTransparent):has(~ * .itemDetailPage:not(.hide)) {
+  background: #141414 !important;
+}
+html.amberfin.nf-topnav .skinHeader .headerTop {
+  min-height: 68px;
+  padding: 0 4%;
+}
+html.amberfin.nf-topnav .skinHeader .headerLeft {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+/* MUI app bar (Jellyfin 12) */
+html.amberfin.nf-topnav .MuiAppBar-root > .MuiToolbar-root:first-child {
+  min-height: 68px;
+  padding-left: 4%;
+  padding-right: 4%;
+}
+html.amberfin.nf-topnav .MuiToolbar-root:has(> .nf-nav) > .MuiStack-root > :not(:first-child) {
+  display: none !important;
+}
+html.amberfin .MuiAppBar-root .MuiStack-root > a:first-child {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  padding-left: 0;
+}
+html.amberfin .MuiAppBar-root .MuiStack-root > a:first-child:hover {
+  background: transparent;
+}
+html.amberfin .MuiAppBar-root .MuiIconButton-root {
+  color: #fff;
+}
+html.amberfin .MuiAppBar-root .MuiIconButton-root:hover {
+  background: transparent;
+  color: #b3b3b3;
+}
+html.amberfin .MuiAppBar-root .MuiAvatar-root {
+  border-radius: 4px;
+  background: #2f2f2f;
+}
+html.amberfin .skinHeader .pageTitle {
+  color: #fff;
+  font-weight: 700;
+}
+html.amberfin .nf-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-left: 25px;
+  min-width: 0;
+  white-space: nowrap;
+}
+html.amberfin .nf-nav-link {
+  color: #e5e5e5;
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 0.4s;
+}
+html.amberfin .nf-nav-link:hover {
+  color: #b3b3b3;
+}
+html.amberfin .nf-nav-link.is-active {
+  color: #fff;
+  font-weight: 700;
+  cursor: default;
+}
+/* the top nav replaces the Home / Favorites tabs and the drawer button */
+html.amberfin.nf-topnav .homePage ~ * .headerTabs,
+html.amberfin.nf-topnav .skinHeader:has(.nf-nav) .headerTabs:has(.emby-tab-button[data-index='1']):not(:has(.emby-tab-button[data-index='2'])) {
+  display: none !important;
+}
+@media (min-width: 1000px) {
+  html.amberfin.nf-topnav .skinHeader:has(.nf-nav) .mainDrawerButton {
+    display: none;
+  }
+}
+@media (max-width: 999px) {
+  html.amberfin .nf-nav {
+    display: none;
+  }
+}
+html.amberfin .skinHeader .headerButton {
+  color: #fff;
+}
+html.amberfin .skinHeader .headerButton:hover {
+  background: transparent;
+  color: #b3b3b3;
+}
+html.amberfin .skinHeader .headerUserButton {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin-left: 8px;
+  border-radius: 4px;
+  background: #2f2f2f;
+}
+html.amberfin .skinHeader .headerUserButton .material-icons {
+  font-size: 22px;
+}
+/* search: icon that opens into a black box with a white border */
+html.amberfin .amb-search {
+  width: 36px;
+  height: 34px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: width 0.3s, border-color 0.3s, background-color 0.3s;
+  overflow: hidden;
+  cursor: pointer;
+}
+html.amberfin .amb-search .material-icons {
+  color: #fff;
+  font-size: 24px;
+}
+html.amberfin .amb-search input {
+  color: #fff;
+  font-size: 14px;
+}
+html.amberfin .amb-search:focus-within,
+html.amberfin body:not(.amb-nodock) .amb-search:focus-within {
+  width: 270px;
+  border-color: rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.75) !important;
+}
+html.amberfin.nf-topnav .skinHeader .amb-search,
+html.amberfin.nf-topnav .MuiToolbar-root > .nf-nav + .amb-search {
+  margin-left: auto !important;
+}
+html.amberfin.nf-topnav .MuiToolbar-root > .nf-nav + .amb-search + * {
+  flex-grow: 0 !important;
+}
+/* the billboard starts under the transparent bar: collapse the toolbar spacer */
+html.amberfin body:has(.homePage.amb-with-hero:not(.hide) .amb-hero) div:has(+ main.MuiBox-root) {
+  min-height: 0 !important;
+  height: 0 !important;
+}
+
+/* ---------- buttons ---------- */
+html.amberfin .amb-btn {
+  height: auto;
+  min-height: 0;
+  padding: 0.8rem 2rem 0.8rem 1.6rem;
+  border: 0;
+  border-radius: 4px;
+  font-size: clamp(14px, 1.2vw, 20px);
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: none;
+  gap: 0.6em;
+}
+html.amberfin .amb-btn .material-icons {
+  font-size: 1.6em;
+  margin: -0.3em 0;
+}
+html.amberfin .amb-btn-primary {
+  background: #fff;
+  color: #000;
+}
+html.amberfin .amb-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.75);
+  color: #000;
+}
+html.amberfin .amb-btn-ghost {
+  background: rgba(109, 109, 110, 0.7);
+  color: #fff;
+}
+html.amberfin .amb-btn-ghost:hover {
+  background: rgba(109, 109, 110, 0.4);
+}
+html.amberfin .amb-btn:focus-visible,
+html.amberfin.layout-tv .amb-btn:focus {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ---------- billboard ---------- */
+html.amberfin .amb-hero {
+  height: min(56.25vw, 90vh);
+  min-height: 420px;
+  margin: 0;
+  background: #141414;
+}
+html.amberfin .amb-hero-bg {
+  transform: none !important;
+  transition: opacity 0.8s ease;
+  background-position: center top;
+}
+html.amberfin .amb-hero-shade {
+  background:
+    linear-gradient(180deg, rgba(20, 20, 20, 0) 0%, rgba(20, 20, 20, 0) 74%, rgba(20, 20, 20, 0.15) 78%, rgba(20, 20, 20, 0.35) 82%, rgba(20, 20, 20, 0.58) 87%, #141414 95%, #141414 100%),
+    linear-gradient(77deg, rgba(0, 0, 0, 0.6) 0%, transparent 85%);
+}
+html.amberfin .amb-hero-body {
+  left: 4%;
+  bottom: 32%;
+  width: 36%;
+}
+html.amberfin .amb-hero-kicker {
+  display: none;
+}
+html.amberfin .amb-hero-logo {
+  width: auto;
+  max-width: 100%;
+  max-height: 14vw;
+  margin-bottom: 1.2vw;
+  filter: none;
+}
+html.amberfin .amb-hero-title {
+  font-size: clamp(28px, 4vw, 72px);
+  font-weight: 700;
+  margin-bottom: 1.2vw;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.45);
+}
+html.amberfin .amb-hero .amb-meta {
+  display: none;
+}
+html.amberfin .amb-hero-overview {
+  color: #fff;
+  font-size: clamp(14px, 1.2vw, 22px);
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 0 0 1.5vw;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.45);
+}
+html.amberfin .amb-hero-actions {
+  gap: 0.8vw;
+}
+html.amberfin .amb-hero-list {
+  display: none !important;
+}
+html.amberfin .amb-hero-side {
+  right: 0;
+  bottom: 32%;
+  gap: 1.1vw;
+}
+html.amberfin .amb-hero-dots {
+  display: none;
+}
+html.amberfin .amb-hero-mute {
+  width: clamp(32px, 2.6vw, 46px);
+  height: clamp(32px, 2.6vw, 46px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: transparent;
+  color: #fff;
+}
+html.amberfin .amb-hero-mute:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+html.amberfin .nf-maturity {
+  display: inline-flex;
+  align-items: center;
+  min-width: 7vw;
+  padding: 0.5vw 3.5vw 0.5vw 0.8vw;
+  border-left: 3px solid #dcdcdc;
+  background: rgba(51, 51, 51, 0.6);
+  color: #fff;
+  font-size: clamp(12px, 1.1vw, 20px);
+  font-weight: 400;
+  box-sizing: border-box;
+}
+html.amberfin .nf-maturity[hidden] {
+  display: none;
+}
+
+/* ---------- home layout: rows overlap the billboard ---------- */
+html.amberfin.nf-home .homePage .homeSectionsContainer:has(~ .nf-rows) {
+  display: none !important;
+}
+html.amberfin .homePage.amb-with-hero .amb-hero + .amb-top10,
+html.amberfin .homePage.amb-with-hero .amb-hero + .homeSectionsContainer {
+  margin-top: -10vw;
+}
+html.amberfin.nf-home .homePage.amb-with-hero .amb-hero + .homeSectionsContainer:has(~ .nf-rows) + .nf-rows,
+html.amberfin.nf-home .homePage.amb-with-hero .amb-hero + .amb-top10[hidden] + .homeSectionsContainer + .nf-rows {
+  margin-top: -10vw;
+}
+html.amberfin.nf-home .homePage:not(.amb-with-hero) .tabContent > .amb-top10:first-child,
+html.amberfin.nf-home .homePage:not(.amb-with-hero) .nf-rows {
+  padding-top: 0;
+}
+
+/* ---------- Top 10 ---------- */
+html.amberfin .amb-top10 {
+  --nf-per: 6;
+  --nf-gap: 0.4vw;
+  position: relative;
+  z-index: 3;
+  margin: 0 0 3vw;
+}
+@media (max-width: 1399px) {
+  html.amberfin .amb-top10 {
+    --nf-per: 5;
+  }
+}
+@media (max-width: 1099px) {
+  html.amberfin .amb-top10 {
+    --nf-per: 4;
+  }
+}
+@media (max-width: 799px) {
+  html.amberfin .amb-top10 {
+    --nf-per: 3;
+  }
+}
+@media (max-width: 499px) {
+  html.amberfin .amb-top10 {
+    --nf-per: 2.3;
+    --nf-gap: 6px;
+  }
+}
+html.amberfin .amb-top10-title {
+  margin: 0 0 0.5em;
+  padding: 0 4%;
+  color: #e5e5e5;
+  font-size: clamp(14px, 1.4vw, 24px);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+html.amberfin .amb-top10-track {
+  gap: var(--nf-gap);
+  padding: 1.5vw 4%;
+  margin: -1.5vw 0;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 4%;
+}
+html.amberfin .amb-top10-item,
+html.amberfin .amb-top10-item:nth-child(10) {
+  flex: 0 0 calc((100% - (var(--nf-per) - 1) * var(--nf-gap)) / var(--nf-per));
+  width: auto;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  scroll-snap-align: start;
+  overflow: visible;
+  transition: transform 0.3s var(--amb-ease, ease) 0.1s;
+}
+html.amberfin .amb-top10-num {
+  left: -2%;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  width: 60%;
+  text-align: center;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: calc(80vw / var(--nf-per));
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.08em;
+  color: #141414;
+  -webkit-text-stroke: clamp(2px, 0.3vw, 5px) #595959;
+  paint-order: stroke fill;
+}
+html.amberfin .amb-top10-item:nth-child(10) .amb-top10-num {
+  left: -8%;
+  width: 70%;
+  letter-spacing: -0.14em;
+}
+html.amberfin .amb-top10-item:hover .amb-top10-num,
+html.amberfin .amb-top10-item:focus .amb-top10-num {
+  -webkit-text-stroke-color: #595959;
+}
+html.amberfin .amb-top10-poster {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  height: 100%;
+  margin: 0;
+  border-radius: 4px;
+  background-color: #2f2f2f;
+  box-shadow: none;
+  outline: 0;
+  transform: none !important;
+}
+html.amberfin .amb-top10-item:hover .amb-top10-poster,
+html.amberfin .amb-top10-item:focus .amb-top10-poster {
+  box-shadow: none;
+  outline: 0;
+}
+html.amberfin.amb-mouse .amb-top10-item:hover {
+  transform: scale(1.06);
+  z-index: 5;
+}
+html.amberfin .amb-top10-item:focus-visible {
+  outline: 0;
+}
+html.amberfin .amb-top10-item:focus-visible .amb-top10-poster,
+html.amberfin.layout-tv .amb-top10-item:focus .amb-top10-poster {
+  outline: 3px solid #fff;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 799px) {
+  html.amberfin .amb-hero {
+    height: 130vw;
+    max-height: 80vh;
+    min-height: 0;
+  }
+  html.amberfin .amb-hero-shade {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, transparent 20%, transparent 55%, #141414 100%);
+  }
+  html.amberfin .amb-hero-body {
+    left: 4%;
+    right: 4%;
+    bottom: 6%;
+    width: auto;
+    text-align: center;
+  }
+  html.amberfin .amb-hero-logo {
+    max-height: 26vw;
+    margin: 0 auto 12px;
+    object-position: center bottom;
+  }
+  html.amberfin .amb-hero-overview,
+  html.amberfin .amb-hero-side {
+    display: none;
+  }
+  html.amberfin .amb-hero-actions {
+    justify-content: center;
+    gap: 10px;
+  }
+  html.amberfin .amb-hero-actions .amb-btn {
+    flex: 1 1 0;
+    justify-content: center;
+    font-size: 15px;
+    padding: 9px 12px;
+  }
+  html.amberfin .homePage.amb-with-hero .amb-hero + .amb-top10,
+  html.amberfin.nf-home .homePage.amb-with-hero .amb-hero + .homeSectionsContainer:has(~ .nf-rows) + .nf-rows {
+    margin-top: 0;
+  }
+  html.amberfin .amb-top10-title {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  html.amberfin .amb-top10-track {
+    padding: 8px 4%;
+    margin: -8px 0;
+  }
+  html.amberfin .amb-top10-num {
+    font-size: 30vw;
+  }
+}
+
+/* ---------- TV ---------- */
+html.amberfin.layout-tv .amb-hero {
+  height: 72vh;
+}
+html.amberfin.layout-tv .amb-hero-body {
+  bottom: 26%;
+}
+html.amberfin.layout-tv .amb-top10 {
+  --nf-per: 4.3;
+  --nf-gap: 16px;
+}
+html.amberfin.layout-tv .amb-top10-title {
+  font-size: 26px;
+}
+html.amberfin.layout-tv .amb-top10-num {
+  font-size: 13vw;
+}
+html.amberfin.layout-tv .amb-top10-item:focus {
+  transform: scale(1.06);
+  z-index: 5;
+}
+html.amberfin.layout-tv .homePage.amb-with-hero .amb-hero + .amb-top10 {
+  margin-top: -6vw;
+}

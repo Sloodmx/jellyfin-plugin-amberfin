@@ -30,12 +30,12 @@ public class PluginConfiguration : BasePluginConfiguration
     /// <summary>
     /// Gets or sets the accent color, as #rrggbb.
     /// </summary>
-    public string AccentColor { get; set; } = "#e5a00d";
+    public string AccentColor { get; set; } = "#e50914";
 
     /// <summary>
     /// Gets or sets a value indicating whether the side menu stays docked on wide screens.
     /// </summary>
-    public bool DockSidebar { get; set; } = true;
+    public bool DockSidebar { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether a search box is shown in the header.
@@ -46,6 +46,11 @@ public class PluginConfiguration : BasePluginConfiguration
     /// Gets or sets a value indicating whether the home page shows a spotlight carousel.
     /// </summary>
     public bool ShowHero { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the home page uses streaming-style rows instead of the stock sections.
+    /// </summary>
+    public bool StreamingHome { get; set; } = true;
 
     /// <summary>
     /// Gets or sets the number of spotlight items.
@@ -62,10 +67,6 @@ public class PluginConfiguration : BasePluginConfiguration
     /// </summary>
     public HeroSource HeroSource { get; set; } = HeroSource.Latest;
 
-    /// <summary>
-    /// Gets or sets a value indicating whether the page is tinted with the colours of the artwork on screen.
-    /// </summary>
-    public bool AmbientColors { get; set; } = true;
 
     /// <summary>
     /// Gets or sets a value indicating whether the spotlight is also shown on phones.
@@ -90,7 +91,7 @@ public class PluginConfiguration : BasePluginConfiguration
     /// <summary>
     /// Gets or sets a value indicating whether unwatched movies and episodes get an accent dot.
     /// </summary>
-    public bool UnwatchedDots { get; set; } = true;
+    public bool UnwatchedDots { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether the video player controls are restyled.
@@ -105,7 +106,7 @@ public class PluginConfiguration : BasePluginConfiguration
     /// <summary>
     /// Gets or sets the pause screen delay, in seconds.
     /// </summary>
-    public int PauseScreenDelay { get; set; } = 5;
+    public int PauseScreenDelay { get; set; } = 10;
 
     /// <summary>
     /// Gets or sets a value indicating whether season pages show the redesigned episode list.
@@ -162,10 +163,6 @@ public class PluginConfiguration : BasePluginConfiguration
     /// </summary>
     public int NewBadgeDays { get; set; } = 14;
 
-    /// <summary>
-    /// Gets or sets a value indicating whether typing in the header search shows results instantly.
-    /// </summary>
-    public bool InstantSearch { get; set; } = true;
 
     /// <summary>
     /// Gets or sets a value indicating whether a "My List" button is shown in the spotlight and previews.

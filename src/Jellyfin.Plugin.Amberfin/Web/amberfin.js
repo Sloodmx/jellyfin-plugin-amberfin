@@ -16,8 +16,9 @@
   var base = script && script.src ? script.src.replace(/Amberfin\/amberfin\.js.*$/, '') : '/';
   var root = document.documentElement;
   var defaults = {
-    AccentColor: '#e5a00d',
-    DockSidebar: true,
+    AccentColor: '#e50914',
+    DockSidebar: false,
+    StreamingHome: true,
     ShowSearchBox: true,
     ShowHero: true,
     HeroItemCount: 8,
@@ -26,7 +27,7 @@
     HeroTrailers: true,
     ShowTop10: true,
     HoverPreview: true,
-    UnwatchedDots: true,
+    UnwatchedDots: false,
     HideMyMediaRow: true,
     HeroOnPhone: false,
     LoginBackdrops: false
@@ -83,13 +84,14 @@
   function applyConfig() {
     var rgb = hexToRgbChannels(cfg.AccentColor);
     if (rgb) {
-      root.style.setProperty('--amb-accent', cfg.AccentColor);
-      root.style.setProperty('--amb-accent-rgb', rgb);
-      root.style.setProperty('--amb-accent-hover', mix(cfg.AccentColor, 0.18, 255));
-      root.style.setProperty('--amb-accent-pressed', mix(cfg.AccentColor, 0.14, 0));
+      // Netflix look: the brand colour (red by default) is only used for the
+      // logo, progress bars and badges; buttons and focus stay white.
+      root.style.setProperty('--amb-brand', cfg.AccentColor);
+      root.style.setProperty('--amb-brand-rgb', rgb);
     }
     root.style.setProperty('--amb-hero-interval', Math.max(4, cfg.HeroIntervalSeconds | 0 || 9) + 's');
     root.classList.toggle('amb-dock', !!cfg.DockSidebar);
+    root.classList.toggle('nf-topnav', !cfg.DockSidebar);
     root.classList.toggle('amb-hero-phone', !!cfg.HeroOnPhone);
     root.classList.toggle('amb-hide-mymedia', !!cfg.HideMyMediaRow);
     root.classList.remove('amb-size-small', 'amb-size-large');
@@ -98,7 +100,7 @@
     }
     var meta = document.getElementById('themeColor');
     if (meta) {
-      meta.setAttribute('content', '#17191c');
+      meta.setAttribute('content', '#141414');
     }
   }
 
@@ -164,28 +166,28 @@
   var strings = {
     en: {
       search: 'Search', play: 'Play', resume: 'Resume', more: 'More info', season: 'Season', seasons: 'Seasons',
-      home: 'Home', favorites: 'Favorites', libraries: 'Libraries', admin: 'Administration', dashboard: 'Dashboard',
+      home: 'Home', myList: 'My List', favorites: 'Favorites', libraries: 'Libraries', admin: 'Administration', dashboard: 'Dashboard',
       metadata: 'Metadata', newly: 'Recently added', featured: 'Featured', top10: 'Top 10 on {0}',
       left: '{0} left', min: 'min', h: 'h', mute: 'Unmute', unmute: 'Mute', played: 'Mark as watched',
       unplayed: 'Mark as unwatched', fav: 'Add to favorites', unfav: 'Remove from favorites', episode: 'E{0}', list: 'Add to My List', unlist: 'Remove from My List', showpw: 'Show password', hidepw: 'Hide password', caps: 'Caps Lock is on', who: 'Who\u2019s watching?', manual: 'Sign in with a password'
     },
     fr: {
       search: 'Rechercher', play: 'Lecture', resume: 'Reprendre', more: 'Plus d\u2019infos', season: 'Saison', seasons: 'Saisons',
-      home: 'Accueil', favorites: 'Favoris', libraries: 'Biblioth\u00e8ques', admin: 'Administration', dashboard: 'Tableau de bord',
+      home: 'Accueil', myList: 'Ma liste', favorites: 'Favoris', libraries: 'Biblioth\u00e8ques', admin: 'Administration', dashboard: 'Tableau de bord',
       metadata: 'M\u00e9tadonn\u00e9es', newly: 'Ajout r\u00e9cent', featured: '\u00c0 la une', top10: 'Top 10 sur {0}',
       left: '{0} restantes', min: 'min', h: 'h', mute: 'Activer le son', unmute: 'Couper le son', played: 'Marquer comme vu',
       unplayed: 'Marquer comme non vu', fav: 'Ajouter aux favoris', unfav: 'Retirer des favoris', episode: '\u00c9{0}', list: 'Ajouter \u00e0 ma liste', unlist: 'Retirer de ma liste', showpw: 'Afficher le mot de passe', hidepw: 'Masquer le mot de passe', caps: 'Verr. Maj activ\u00e9', who: 'Qui regarde ?', manual: 'Se connecter avec un mot de passe'
     },
     de: {
       search: 'Suchen', play: 'Abspielen', resume: 'Fortsetzen', more: 'Mehr Infos', season: 'Staffel', seasons: 'Staffeln',
-      home: 'Startseite', favorites: 'Favoriten', libraries: 'Bibliotheken', admin: 'Verwaltung', dashboard: 'Dashboard',
+      home: 'Startseite', myList: 'Meine Liste', favorites: 'Favoriten', libraries: 'Bibliotheken', admin: 'Verwaltung', dashboard: 'Dashboard',
       metadata: 'Metadaten', newly: 'Neu hinzugef\u00fcgt', featured: 'Empfohlen', top10: 'Top 10 auf {0}',
       left: 'noch {0}', min: 'Min.', h: 'Std.', mute: 'Ton an', unmute: 'Ton aus', played: 'Als gesehen markieren',
       unplayed: 'Als ungesehen markieren', fav: 'Zu Favoriten', unfav: 'Aus Favoriten entfernen', episode: 'F{0}', list: 'Zu Meiner Liste', unlist: 'Aus Meiner Liste entfernen', showpw: 'Passwort anzeigen', hidepw: 'Passwort verbergen', caps: 'Feststelltaste ist aktiv', who: 'Wer schaut gerade?', manual: 'Mit Passwort anmelden'
     },
     es: {
       search: 'Buscar', play: 'Reproducir', resume: 'Reanudar', more: 'M\u00e1s info', season: 'Temporada', seasons: 'Temporadas',
-      home: 'Inicio', favorites: 'Favoritos', libraries: 'Bibliotecas', admin: 'Administraci\u00f3n', dashboard: 'Panel',
+      home: 'Inicio', myList: 'Mi lista', favorites: 'Favoritos', libraries: 'Bibliotecas', admin: 'Administraci\u00f3n', dashboard: 'Panel',
       metadata: 'Metadatos', newly: 'A\u00f1adido recientemente', featured: 'Destacado', top10: 'Top 10 en {0}',
       left: 'quedan {0}', min: 'min', h: 'h', mute: 'Activar sonido', unmute: 'Silenciar', played: 'Marcar como visto',
       unplayed: 'Marcar como no visto', fav: 'A\u00f1adir a favoritos', unfav: 'Quitar de favoritos', episode: 'E{0}', list: 'A\u00f1adir a Mi lista', unlist: 'Quitar de Mi lista', showpw: 'Mostrar contrase\u00f1a', hidepw: 'Ocultar contrase\u00f1a', caps: 'Bloq May\u00fas activado', who: '\u00bfQui\u00e9n est\u00e1 viendo?', manual: 'Iniciar sesi\u00f3n con contrase\u00f1a'
@@ -426,6 +428,7 @@
       viewsUser = uid;
       viewsLoading = false;
       buildSidebar();
+      buildTopNav();
     }).catch(function () {
       viewsLoading = false;
     });
@@ -471,8 +474,8 @@
   }
 
   function markActive() {
-    var nav = document.querySelector('.amb-sidebar');
-    if (!nav) {
+    var navs = document.querySelectorAll('.amb-sidebar, .nf-nav');
+    if (!navs.length) {
       return;
     }
     var r = route();
@@ -488,7 +491,7 @@
     } else if (/^\/metadata/.test(r)) {
       key = 'metadata';
     }
-    nav.querySelectorAll('.amb-nav-link').forEach(function (a) {
+    Array.prototype.forEach.call(document.querySelectorAll('.amb-sidebar .amb-nav-link, .nf-nav .nf-nav-link'), function (a) {
       var on = a.getAttribute('data-key') === key;
       a.classList.toggle('is-active', on);
       if (on) {
@@ -498,6 +501,75 @@
       }
     });
   }
+
+  /* Netflix-style top navigation: text links in the header when the side
+     menu is not docked. */
+  function buildTopNav() {
+    // Jellyfin 12 uses the MUI app bar; older layouts the legacy skinHeader.
+    // The nav goes next to React's own Stack, never inside it.
+    var stack = document.querySelector('.MuiAppBar-root .MuiToolbar-root > .MuiStack-root');
+    var left = stack ? stack.parentNode : document.querySelector('.skinHeader .headerLeft');
+    var nav = document.querySelector('.nf-nav');
+    if (cfg.DockSidebar || isTv() || !api() || !left) {
+      if (nav) {
+        nav.remove();
+      }
+      return;
+    }
+    if (!viewsCache) {
+      loadViews();
+      return;
+    }
+    if (nav && nav.parentNode === left && nav.getAttribute('data-user') === viewsUser
+      && (!stack || nav.previousElementSibling === stack)) {
+      return;
+    }
+    if (nav) {
+      nav.remove();
+    }
+    nav = el('nav', 'nf-nav');
+    nav.setAttribute('aria-label', t('libraries'));
+    nav.setAttribute('data-user', viewsUser);
+    function link(href, label, key) {
+      var a = el('a', 'nf-nav-link', label);
+      a.href = href;
+      a.setAttribute('data-key', key);
+      nav.appendChild(a);
+    }
+    link('#/home', t('home'), 'home');
+    var views = viewsCache.views;
+    var order = ['tvshows', 'movies'];
+    order.forEach(function (ct) {
+      views.filter(function (v) {
+        return v.CollectionType === ct;
+      }).forEach(function (v) {
+        link(viewHref(v), v.Name, v.Id);
+      });
+    });
+    link('#/home?tab=1', t('myList'), 'favorites');
+    views.filter(function (v) {
+      return order.indexOf(v.CollectionType) < 0;
+    }).forEach(function (v) {
+      link(viewHref(v), v.Name, v.Id);
+    });
+    var title = stack || left.querySelector(':scope > .pageTitle');
+    if (title) {
+      title.insertAdjacentElement('afterend', nav);
+    } else {
+      left.appendChild(nav);
+    }
+    markActive();
+  }
+
+  function onScrollChrome() {
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    var sc = document.querySelector('.page:not(.hide) .scrollY, .mainAnimatedPage:not(.hide).scrollY');
+    if (sc && sc.scrollTop > y) {
+      y = sc.scrollTop;
+    }
+    root.classList.toggle('nf-scrolled', y > 8);
+  }
+  window.addEventListener('scroll', onScrollChrome, { passive: true, capture: true });
 
   function headerHeight() {
     var h = document.querySelector('.MuiAppBar-root .MuiToolbar-root') || document.querySelector('.skinHeader');
@@ -520,9 +592,11 @@
     document.body.classList.toggle('amb-login', loginRoutes.test(r));
     if (loggedIn && !noDockRoutes.test(r)) {
       buildSidebar();
+      buildTopNav();
       headerHeight();
     }
     markActive();
+    onScrollChrome();
   }
 
   /* =======================================================================
@@ -577,8 +651,11 @@
       box.appendChild(icon('search'));
       box.appendChild(input);
     }
-    if (box.parentNode !== host || (mui && box.previousElementSibling && !box.previousElementSibling.classList.contains('MuiStack-root'))) {
-      var stack = mui && mui.querySelector(':scope > .MuiStack-root');
+    var anchorOk = function (n) {
+      return n && (n.classList.contains('nf-nav') || (n.classList.contains('MuiStack-root') && !mui.querySelector(':scope > .nf-nav')));
+    };
+    if (box.parentNode !== host || (mui && !anchorOk(box.previousElementSibling))) {
+      var stack = mui && (mui.querySelector(':scope > .nf-nav') || mui.querySelector(':scope > .MuiStack-root'));
       if (stack) {
         stack.insertAdjacentElement('afterend', box);
       } else {
@@ -713,7 +790,6 @@
     hero.node = node;
     hero.slides = [];
     hero.current = 0;
-    var weekAgo = Date.now() - 14 * 864e5;
     items.forEach(function (item) {
       var s = el('div', 'amb-hero-slide');
       s.setAttribute('role', 'group');
@@ -727,9 +803,6 @@
       s.appendChild(el('div', 'amb-hero-shade'));
 
       var body = el('div', 'amb-hero-body');
-      var created = item.DateCreated ? Date.parse(item.DateCreated) : 0;
-      var kicker = el('div', 'amb-hero-kicker', created > weekAgo ? t('newly') : t('featured'));
-      body.appendChild(kicker);
       var logo = logoOf(item, 800);
       if (logo) {
         var l = el('img', 'amb-hero-logo');
@@ -785,6 +858,9 @@
     });
     side.appendChild(mute);
     hero.mute = mute;
+    var rating = el('span', 'nf-maturity');
+    side.appendChild(rating);
+    hero.rating = rating;
 
     var dots = el('div', 'amb-hero-dots');
     if (items.length > 1) {
@@ -898,6 +974,10 @@
       });
     }
     var slide = slides[hero.current];
+    if (hero.rating) {
+      hero.rating.textContent = slide._item.OfficialRating || '';
+      hero.rating.hidden = !slide._item.OfficialRating;
+    }
     if (focusIndex >= 0 && focused.closest('.amb-hero-actions')) {
       var target = slide.querySelector('.amb-hero-actions').children[focusIndex];
       if (target) {
@@ -1119,6 +1199,10 @@
   var previewTypes = { Movie: 1, Series: 1, Episode: 1, Season: 1, BoxSet: 1, MusicVideo: 1, Video: 1 };
 
   function previewEnabled() {
+    // The nf-preview module owns the hover card when it is loaded.
+    if (window.Amberfin && window.Amberfin.hoverOwner) {
+      return false;
+    }
     return cfg.HoverPreview && finePointer && !isTv() && !isPhone();
   }
 
@@ -1499,7 +1583,7 @@
     }
     // Profiles without a picture get a coloured tile with their initial,
     // like streaming services, instead of the grey person icon.
-    var palette = ['#e5a00d', '#e5484d', '#3e9bf0', '#30a46c', '#8e4ec6', '#f76b15', '#12a594', '#d6409f'];
+    var palette = ['#0071eb', '#e50914', '#2f9e44', '#8e4ec6', '#d6409f', '#12a594', '#c2410c', '#4b5563'];
     page.querySelectorAll('#divUsers .card:not(.amb-avatar)').forEach(function (u) {
       u.classList.add('amb-avatar');
       var iconNode = u.querySelector('.cardImageIcon');
@@ -1617,6 +1701,22 @@
         caps.hidden = true;
       });
     }
+    // Netflix heading: reuse the localized "Sign In" button label.
+    var head = page.querySelector('.manualLoginForm .sectionTitle');
+    var submitLabel = page.querySelector('.manualLoginForm .button-submit span');
+    if (head && submitLabel && !head.classList.contains('amb-login-title') && submitLabel.textContent.trim()) {
+      head.classList.add('amb-login-title');
+      head.textContent = submitLabel.textContent.trim();
+    }
+    // A blank placeholder lets the CSS float the labels (:placeholder-shown).
+    page.querySelectorAll('.manualLoginForm .emby-input').forEach(function (inp) {
+      if (!inp.hasAttribute('placeholder')) {
+        inp.setAttribute('placeholder', ' ');
+        if (inp.parentNode) {
+          inp.parentNode.classList.add('amb-float');
+        }
+      }
+    });
     var forgot = page.querySelector('.btnForgotPassword');
     if (forgot && !forgot.classList.contains('amb-forgot')) {
       forgot.classList.add('amb-forgot');
