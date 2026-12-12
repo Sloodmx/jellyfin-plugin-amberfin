@@ -585,3 +585,8 @@ html.amberfin.layout-tv .amb-eps-opt:focus {
   outline: 3px solid #fff;
   outline-offset: -3px;
 }
+
+/* Series page: the season dropdown in "Episodes" replaces the season cards. */
+html.amberfin .itemDetailPage.amb-eps-on #listChildrenCollapsible {
+  display: none !important;
+}

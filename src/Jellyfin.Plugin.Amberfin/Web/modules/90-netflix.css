@@ -1223,13 +1223,15 @@ html.amberfin.layout-tv .homePage.amb-with-hero .amb-hero + .amb-top10 {
    ========================================================================= */
 
 /* ---------- hero: badge row, big text title, progress, pill buttons ----- */
-html.amberfin .amb-hero-body {
-  left: 4%;
-  bottom: auto;
-  top: 50%;
-  transform: translateY(-46%);
-  width: min(46%, 760px);
-  max-width: 760px;
+@media (min-width: 800px) {
+  html.amberfin .amb-hero-body {
+    left: 4%;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-46%);
+    width: min(46%, 760px);
+    max-width: 760px;
+  }
 }
 html.amberfin .amb-hero-badges {
   display: flex;
@@ -1486,16 +1488,12 @@ html.amberfin .amb-top10-rank {
     --nf-per: 2.4;
     --nf-gap: 8px;
   }
-  html.amberfin .amb-hero-body {
-    top: auto;
-    bottom: 12%;
-    transform: none;
-    width: 88%;
+  html.amberfin .amb-hero-actions .amb-hero-round {
+    flex: 0 0 44px;
+    width: 44px;
   }
-  html.amberfin .amb-hero-title {
-    font-size: 9vw;
-  }
-  html.amberfin .amb-hero-overview {
+  html.amberfin .amb-hero-badges,
+  html.amberfin .amb-hero-progress {
     display: none;
   }
 }
@@ -1567,4 +1565,158 @@ html.amberfin .nf-nav-link.is-active {
   color: #fff;
   font-weight: 700;
   background: rgba(255, 255, 255, 0.16);
+}
+
+/* =========================================================================
+   Visual fixes (pass 1)
+   ========================================================================= */
+
+/* Scrolled header: fully opaque, so row titles never show through it. */
+html.amberfin.nf-scrolled .skinHeader,
+html.amberfin.nf-scrolled .MuiAppBar-root {
+  background: #141414 !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Hero: genres and rating already sit in the meta line. */
+@media (min-width: 801px) {
+  html.amberfin .amb-hero-genres {
+    display: none !important;
+  }
+}
+html.amberfin .amb-hero-side .nf-maturity {
+  display: none !important;
+}
+html.amberfin .amb-hero-side {
+  pointer-events: none;
+}
+html.amberfin .amb-hero-side .amb-hero-mute {
+  pointer-events: auto;
+}
+
+/* Hero paging sits on the action row, clear of the first content row. */
+html.amberfin .amb-hero-nav {
+  bottom: auto;
+  top: calc(50% + 8vw);
+}
+
+/* Top 10: numeral anchored to the bottom of the poster, never clipped. */
+html.amberfin .amb-top10-track {
+  padding-top: 10px;
+  gap: 0.6vw;
+}
+html.amberfin .amb-top10-item {
+  align-items: flex-end;
+  padding-left: 4.4vw;
+}
+html.amberfin .amb-top10-num {
+  top: auto;
+  bottom: -0.12em;
+  transform: none;
+  line-height: 1;
+  font-size: 13vw;
+}
+html.amberfin .amb-top10-rank {
+  left: 4.4vw;
+}
+
+/* Sign-in: neutral focus ring, no coloured glow. */
+html.amberfin .amb-login-card .emby-input:focus {
+  box-shadow: none !important;
+}
+
+/* Phone billboard card: text title (no logo image) pinned to the bottom. */
+@media (max-width: 800px) {
+  html.amberfin .amb-hero-slide .amb-hero-body {
+    position: absolute !important;
+    top: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    transform: none !important;
+    display: block;
+  }
+  html.amberfin .amb-hero-slide .amb-hero-title {
+    display: block !important;
+    margin: 0 0 6px;
+    font-size: clamp(24px, 8vw, 34px);
+    line-height: 1.02;
+    text-align: center;
+  }
+  html.amberfin .amb-hero-actions {
+    display: flex;
+  }
+}
+
+/* Phone: Top 10 posters at a readable size, compact card captions. */
+@media (max-width: 800px) {
+  html.amberfin .amb-top10-track {
+    gap: 2vw;
+  }
+  html.amberfin .amb-top10-item {
+    padding-left: 11vw;
+  }
+  html.amberfin .amb-top10-poster {
+    width: 27vw;
+  }
+  html.amberfin .amb-top10-num {
+    font-size: 34vw;
+    -webkit-text-stroke-width: 2px;
+  }
+  html.amberfin .amb-top10-rank {
+    left: 11vw;
+    top: 6px;
+    font-size: 10px;
+  }
+  html.amberfin .nf-card-title {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    font-size: 13px;
+    -webkit-line-clamp: 1;
+  }
+  html.amberfin .nf-card:has(.nf-card-sub) .nf-card-title {
+    bottom: 24px;
+  }
+  html.amberfin .nf-card-sub {
+    left: 8px;
+    bottom: 8px;
+    font-size: 11px;
+  }
+  html.amberfin .nf-ribbon {
+    left: 6px;
+    top: 6px;
+    padding: 2px 5px;
+    font-size: 9px;
+  }
+}
+
+/* TV: keep the billboard text clear of Jellyfin's TV header. */
+html.amberfin.layout-tv .amb-hero {
+  height: 90vh;
+  max-height: none;
+}
+html.amberfin.layout-tv .amb-hero-slide .amb-hero-body {
+  position: absolute;
+  left: 4%;
+  top: auto;
+  bottom: 8%;
+  transform: none;
+  width: min(50vw, 680px);
+}
+html.amberfin.layout-tv .amb-hero-nav {
+  display: none;
+}
+html.amberfin.layout-tv.nf-home .homePage.amb-with-hero .amb-hero + .amb-top10,
+html.amberfin.layout-tv.nf-home .homePage.amb-with-hero .amb-hero ~ .nf-rows {
+  margin-top: 0 !important;
+}
+html.amberfin.layout-tv.nf-home .homePage .tabContent > .nf-rows,
+html.amberfin.layout-tv.nf-home .homePage .tabContent > .amb-top10,
+html.amberfin.layout-tv.nf-home .homePage .nf-rows,
+html.amberfin.layout-tv.nf-home .homePage .amb-top10 {
+  margin-top: 0 !important;
+}
+html.amberfin.layout-tv .homePage .amb-hero {
+  margin-bottom: 0 !important;
 }

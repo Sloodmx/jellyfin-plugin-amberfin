@@ -8,7 +8,7 @@
 
   A.addStrings({
     en: { epTitle: 'Episodes', epLabel: 'Episode {0}', epSpecial: 'Special', epCount: '{0} episodes', epCount1: '1 episode', epLeft: '{0} left' },
-    fr: { epTitle: '\u00c9pisodes', epLabel: 'Épisode {0}', epSpecial: 'Spécial', epCount: '{0} épisodes', epCount1: '1 épisode', epLeft: '{0} restant' },
+    fr: { epTitle: '\u00c9pisodes', epLabel: 'Épisode {0}', epSpecial: 'Spécial', epCount: '{0} épisodes', epCount1: '1 épisode', epLeft: '{0} \u00e0 voir' },
     de: { epTitle: 'Folgen', epLabel: 'Folge {0}', epSpecial: 'Special', epCount: '{0} Folgen', epCount1: '1 Folge', epLeft: 'noch {0}' },
     es: { epTitle: 'Episodios', epLabel: 'Episodio {0}', epSpecial: 'Especial', epCount: '{0} episodios', epCount1: '1 episodio', epLeft: 'quedan {0}' }
   });

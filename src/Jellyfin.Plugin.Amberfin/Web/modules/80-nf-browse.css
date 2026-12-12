@@ -1028,3 +1028,58 @@ html.amberfin .dialog .button-cancel:focus {
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
+
+/* =========================================================================
+   Visual fixes (pass 1): poster grids like StreamFlix, no boxed captions.
+   ========================================================================= */
+html.amberfin.amb-r-library .cardBox,
+html.amberfin.amb-r-search .cardBox {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+html.amberfin.amb-r-library .cardScalable,
+html.amberfin.amb-r-search .cardScalable {
+  border-radius: 8px;
+  overflow: hidden;
+}
+html.amberfin.amb-r-library .card:hover .cardBox,
+html.amberfin.amb-r-library .card:focus .cardBox,
+html.amberfin.amb-r-search .card:hover .cardBox,
+html.amberfin.amb-r-search .card:focus .cardBox {
+  transform: none;
+  box-shadow: none;
+}
+html.amberfin.amb-mouse.amb-r-library .card:hover .cardScalable,
+html.amberfin.amb-mouse.amb-r-search .card:hover .cardScalable {
+  transform: scale(1.03);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+html.amberfin.amb-r-library .cardScalable,
+html.amberfin.amb-r-search .cardScalable {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+html.amberfin.amb-r-library .cardFooter,
+html.amberfin.amb-r-search .cardFooter {
+  padding: 8px 2px 4px;
+}
+html.amberfin.amb-r-library .cardText,
+html.amberfin.amb-r-search .cardText {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f2f2f2;
+}
+html.amberfin.amb-r-library .cardText-secondary,
+html.amberfin.amb-r-search .cardText-secondary {
+  font-size: 13px;
+  font-weight: 400;
+  color: #9a9a9a !important;
+}
+
+/* Search page: same 4% gutter as the header and the home rows. */
+html.amberfin.amb-r-search .searchResults .sectionTitle,
+html.amberfin.amb-r-search .amb-explore,
+html.amberfin.amb-r-search [class*='nfb-explore'] {
+  padding-left: 4% !important;
+}

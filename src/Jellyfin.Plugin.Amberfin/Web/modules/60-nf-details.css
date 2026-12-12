@@ -682,3 +682,52 @@ html.amberfin.layout-tv .itemDetailPage.amb-nf .mainDetailButtons .btnResume:foc
   outline-color: #fff !important;
   background: rgba(255, 255, 255, 0.85) !important;
 }
+
+/* Badge row moved above the title (StreamFlix order). */
+html.amberfin .itemDetailPage.amb-nf .amb-nf-badge-top {
+  margin: 0 0 14px;
+}
+
+/* Our AUDIO / SUBTITLES pickers drive the native selects: hide the duplicates. */
+html.amberfin .itemDetailPage.amb-nf:has(.amb-nf-tracks) .trackSelections {
+  display: none !important;
+}
+html.amberfin .amb-nf-track-opt.is-on {
+  color: #fff;
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--amb-brand, #e50914);
+}
+
+/* Similar titles use the full content width: 4 columns on large screens. */
+html.amberfin .amb-nf-more {
+  max-width: none;
+  padding-right: 4%;
+}
+html.amberfin .amb-nf-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1200px) {
+  html.amberfin .amb-nf-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  html.amberfin .amb-nf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+html.amberfin .itemDetailPage.amb-nf .amb-nf-badge-top {
+  margin-bottom: 20px !important;
+}
+
+/* Episode pages: series name above, episode title flush left. */
+html.amberfin .itemDetailPage.amb-nf .nameContainer .itemName {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+html.amberfin .itemDetailPage.amb-nf .nameContainer .parentName {
+  margin: 0 0 4px;
+  color: #d6d6d6;
+  font-size: clamp(16px, 1.3vw, 22px);
+  font-weight: 600;
+}

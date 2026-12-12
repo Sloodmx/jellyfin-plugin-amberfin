@@ -10,10 +10,10 @@
     en: { nfdCast: 'Cast:', nfdGenres: 'Genres:', nfdDirector: 'Director:',
           nfdWriter: 'Writers:', nfdStudio: 'Studio:', nfdMore: 'More Like This',
           nfdMoreCast: 'more', nfdAudio: 'Audio', nfdSubtitles: 'Subtitles',
-          nfdRestantes: '{0} restantes', nfdTop10: 'TOP 10', nfdRank: '#{0} Today',
+          nfdRestantes: '{0} left', nfdTop10: 'TOP 10', nfdRank: '#{0} Today',
           nfdResume: 'Resume', nfdPlay: 'Play', nfdPlusInfos: 'More Info' },
     fr: { nfdCast: 'Distribution :', nfdGenres: 'Genres :',
-          nfdDirector: 'Realisation :', nfdWriter: 'Scenario :',
+          nfdDirector: 'R\u00e9alisation :', nfdWriter: 'Sc\u00e9nario :',
           nfdStudio: 'Studio :', nfdMore: 'Titres similaires',
           nfdMoreCast: 'plus', nfdAudio: 'Audio', nfdSubtitles: 'Sous-titres',
           nfdRestantes: '{0} restantes', nfdTop10: 'TOP 10',
@@ -21,21 +21,21 @@
           nfdPlay: 'Lecture', nfdPlusInfos: 'Plus d\u2019infos' },
     de: { nfdCast: 'Besetzung:', nfdGenres: 'Genres:',
           nfdDirector: 'Regie:', nfdWriter: 'Drehbuch:', nfdStudio: 'Studio:',
-          nfdMore: 'Aehnliche Titel', nfdMoreCast: 'mehr',
+          nfdMore: '\u00c4hnliche Titel', nfdMoreCast: 'mehr',
           nfdAudio: 'Audio', nfdSubtitles: 'Untertitel',
           nfdRestantes: '{0} verbleiben', nfdTop10: 'TOP 10',
           nfdRank: 'Nr. {0} heute', nfdResume: 'Fortsetzen',
           nfdPlay: 'Wiedergabe', nfdPlusInfos: 'Mehr Infos' },
-    es: { nfdCast: 'Reparto:', nfdGenres: 'Generos:',
+    es: { nfdCast: 'Reparto:', nfdGenres: 'G\u00e9neros:',
           nfdDirector: 'Direccion:', nfdWriter: 'Guion:', nfdStudio: 'Estudio:',
           nfdMore: 'Titulos similares', nfdMoreCast: 'mas',
           nfdAudio: 'Audio', nfdSubtitles: 'Subtitulos',
-          nfdRestantes: '{0} restantes', nfdTop10: 'TOP 10',
+          nfdRestantes: 'quedan {0}', nfdTop10: 'TOP 10',
           nfdRank: 'N.\u00b0{0} hoy', nfdResume: 'Reanudar',
-          nfdPlay: 'Reproducir', nfdPlusInfos: 'Mas info' }
+          nfdPlay: 'Reproducir', nfdPlusInfos: 'M\u00e1s info' }
   });
 
-  var TYPES = { Movie: 1, Series: 1, Video: 1, MusicVideo: 1, BoxSet: 1 };
+  var TYPES = { Movie: 1, Series: 1, Episode: 1, Video: 1, MusicVideo: 1, BoxSet: 1 };
   var CARD_FIELDS = 'Overview,ProductionYear,RunTimeTicks,OfficialRating,ChildCount,UserData,PrimaryImageAspectRatio';
 
   function activePage() {
@@ -53,10 +53,7 @@
     var out = [];
 
     /* match percentage */
-    if (src.Size && item.RunTimeTicks) {
-      var bits = src.Size * 8 * 10000000 / item.RunTimeTicks;
-      if (bits > 0) { out.push({ kind: 'pct', label: Math.round(bits / 1000000) + ' Mbps' }); }
-    }
+    if (item.CriticRating) { out.push({ kind: 'pct', label: item.CriticRating + '%' }); }
     /* resolution */
     if (video) {
       var w = video.Width || 0;
@@ -75,7 +72,13 @@
     });
     /* closed captions */
     if (subs.length) { out.push({ kind: 'cc', label: 'CC' }); }
-    return out;
+    /* One badge per label (two AAC tracks show a single AAC). */
+    var seen = {};
+    return out.filter(function (b) {
+      if (seen[b.label]) { return false; }
+      seen[b.label] = 1;
+      return true;
+    });
   }
 
   /* ---- audio / subtitle tracks ---- */
@@ -91,54 +94,111 @@
     return (src.MediaStreams || []).filter(function (s) { return s.Type === 'Subtitle'; });
   }
 
-  function trackName(track) {
-    var title = track.Title || track.DisplayTitle || '';
-    var lang = track.Language || '';
-    var codec = (track.Codec || '').toUpperCase();
-    if (title && lang) { return title + ' (' + lang.toUpperCase() + ')'; }
-    if (title) { return title; }
-    if (lang) { return lang.toUpperCase(); }
-    return codec || 'Inconnu';
+  /* Clean labels: "AAC - Stereo - Default" -> "AAC - Stereo". */
+  function cleanLabel(text) {
+    return String(text || '')
+      .replace(/\s*-\s*(Default|Par d\u00e9faut|D\u00e9faut|Standard|Predeterminado)\b/gi, '')
+      .replace(/\s*\(UND\)/gi, '')
+      .trim();
   }
 
-  function trackPicker(label, tracks) {
+  function trackName(track) {
+    return cleanLabel(track.DisplayTitle || track.Title || (track.Language || '').toUpperCase() || (track.Codec || '').toUpperCase());
+  }
+
+  /* The pickers drive Jellyfin's own track selects, so the choice is what
+     the Play button actually uses. kind: 'Audio' or 'Subtitles'. */
+  function nativeSelect(kind) {
+    var page = activePage();
+    return page && page.querySelector('.trackSelections .select' + kind);
+  }
+
+  function optionsFor(kind, tracks) {
+    var sel = nativeSelect(kind);
+    if (sel && sel.options.length) {
+      return Array.prototype.map.call(sel.options, function (o) {
+        return { value: o.value, label: cleanLabel(o.text), selected: o.value === sel.value };
+      });
+    }
+    return tracks.map(function (t, i) {
+      return { value: String(t.Index), label: trackName(t), selected: i === 0 };
+    });
+  }
+
+  function trackPicker(label, tracks, kind) {
     var wrap = A.el('div', 'amb-nf-track');
     var btn = A.el('button', 'amb-nf-track-btn focusable');
     btn.type = 'button';
     btn.setAttribute('aria-haspopup', 'listbox');
     btn.setAttribute('aria-expanded', 'false');
     btn.appendChild(A.el('span', 'amb-nf-track-label', label));
-    btn.appendChild(A.el('span', 'amb-nf-track-val', tracks[0] ? trackName(tracks[0]) : ''));
+    var val = A.el('span', 'amb-nf-track-val', '');
+    btn.appendChild(val);
     btn.appendChild(A.icon('arrow_drop_down'));
     var menu = A.el('div', 'amb-nf-track-menu');
     menu.setAttribute('role', 'listbox');
     menu.hidden = true;
-    tracks.forEach(function (t, i) {
-      var o = A.el('button', 'amb-nf-track-opt focusable');
-      o.type = 'button';
-      o.setAttribute('role', 'option');
-      o.setAttribute('data-i', String(i));
-      o.textContent = trackName(t);
-      o.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        menu.hidden = true;
-        btn.setAttribute('aria-expanded', 'false');
-        btn.querySelector('.amb-nf-track-val').textContent = trackName(t);
+
+    function current() {
+      var opts = optionsFor(kind, tracks);
+      var cur = opts.filter(function (o) { return o.selected; })[0] || opts[0];
+      val.textContent = cur ? cur.label : '';
+      wrap.classList.toggle('is-single', opts.length < 2);
+      return opts;
+    }
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function fill(opts) {
+      menu.textContent = '';
+      opts.forEach(function (o) {
+        var b = A.el('button', 'amb-nf-track-opt focusable' + (o.selected ? ' is-on' : ''));
+        b.type = 'button';
+        b.setAttribute('role', 'option');
+        b.setAttribute('aria-selected', o.selected ? 'true' : 'false');
+        b.textContent = o.label;
+        b.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var sel = nativeSelect(kind);
+          if (sel) {
+            sel.value = o.value;
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          val.textContent = o.label;
+          close();
+          btn.focus();
+        });
+        menu.appendChild(b);
       });
-      menu.appendChild(o);
-    });
+    }
+
     btn.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
-      if (tracks.length < 2) { return; }
-      var open = menu.hidden;
-      menu.hidden = !open;
-      btn.setAttribute('aria-expanded', String(open));
+      var opts = current();
+      if (opts.length < 2) { return; }
+      if (!menu.hidden) { close(); return; }
+      fill(opts);
+      menu.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      var first = menu.querySelector('.is-on') || menu.firstChild;
+      if (first) { first.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!wrap.contains(e.target)) { close(); }
+    });
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { close(); btn.focus(); }
     });
     wrap.appendChild(btn);
     wrap.appendChild(menu);
-    if (tracks.length < 2) { wrap.classList.add('is-single'); }
+    current();
+    // The native selects are filled after the page renders: refresh once.
+    setTimeout(current, 1200);
     return wrap;
   }
 
@@ -146,7 +206,7 @@
   function runtime(item) {
     if (item.Type === 'Series') {
       var n = item.ChildCount;
-      return n ? n + ' ' + (n > 1 ? A.t('seasons') : A.t('season')) : null;
+      return n ? n + ' ' + (n > 1 ? A.t('seasons') : A.t('season')).toLowerCase() : null;
     }
     return A.duration(item.RunTimeTicks);
   }
@@ -219,7 +279,7 @@
     var row = A.el('div', 'amb-nf-badge-row');
     /* type badge */
     if (item.Type) {
-      row.appendChild(A.el('span', 'amb-nf-type-badge', item.Type === 'Series' ? A.t('typeSeries') : A.t('typeFilm')));
+      row.appendChild(A.el('span', 'amb-nf-type-badge', item.Type === 'Series' ? A.t('typeSeries') : item.Type === 'Episode' ? A.t('typeEpisode') : item.Type === 'BoxSet' ? A.t('typeCollection') : A.t('typeFilm')));
     }
     /* red TOP 10 badge and rank, only for the ten most watched titles */
     top10Ids().then(function (list) {
@@ -283,10 +343,10 @@
     var subTracks = subtitleTracks(item);
     var tracksRow = A.el('div', 'amb-nf-tracks');
     if (audTracks.length) {
-      tracksRow.appendChild(trackPicker(A.t('nfdAudio'), audTracks));
+      tracksRow.appendChild(trackPicker(A.t('nfdAudio'), audTracks, 'Audio'));
     }
     if (subTracks.length) {
-      tracksRow.appendChild(trackPicker(A.t('nfdSubtitles'), subTracks));
+      tracksRow.appendChild(trackPicker(A.t('nfdSubtitles'), subTracks, 'Subtitles'));
     }
     if (tracksRow.children.length) { left.appendChild(tracksRow); }
 
@@ -408,6 +468,14 @@
     if (s.info && content && !content.querySelector('.amb-nf-info')) {
       content.insertBefore(s.info, content.firstChild);
     }
+    /* StreamFlix order: badges sit above the title, over the artwork. */
+    var badges = s.badges || (s.info && s.info.querySelector('.amb-nf-badge-row'));
+    var name = page.querySelector('.nameContainer');
+    if (badges && name && badges.nextElementSibling !== name) {
+      s.badges = badges;
+      badges.classList.add('amb-nf-badge-top');
+      name.parentNode.insertBefore(badges, name);
+    }
     var similar = page.querySelector('.similarContent');
     var simSec = similar && similar.closest('.verticalSection');
     if (s.more) {
@@ -423,7 +491,7 @@
   function setup(page, id) {
     page.setAttribute('data-nf-id', id);
     page.classList.remove('amb-nf');
-    page.querySelectorAll('.amb-nf-info, .amb-nf-more').forEach(function (n) { n.remove(); });
+    page.querySelectorAll('.amb-nf-info, .amb-nf-more, .amb-nf-badge-top').forEach(function (n) { n.remove(); });
     page.querySelectorAll('.amb-nf-hidden').forEach(function (n) { n.classList.remove('amb-nf-hidden'); });
     page._nf = null;
     A.getItem(id).then(function (item) {

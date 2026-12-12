@@ -210,10 +210,10 @@
     ['en', { top10Plain: 'Top 10 Most Watched', series: 'TV Shows', movies: 'Movies', profile: 'Profile', settings: 'Settings', switchProfile: 'Switch Profile', signOut: 'Sign out', accountMenu: 'Account menu', prev: 'Previous', next: 'Next', newPopular: 'New & Popular' }],
     ['fr', { top10Plain: 'Top 10 des plus regard\u00e9s', series: 'S\u00e9ries', movies: 'Films', profile: 'Profil', settings: 'Param\u00e8tres', switchProfile: 'Changer de profil', signOut: 'Se d\u00e9connecter', accountMenu: 'Menu du compte', prev: 'Pr\u00e9c\u00e9dent', next: 'Suivant', newPopular: 'Nouveaut\u00e9s' }],
     ['de', { top10Plain: 'Top 10 der meistgesehenen Titel', series: 'Serien', movies: 'Filme', profile: 'Profil', settings: 'Einstellungen', switchProfile: 'Profil wechseln', signOut: 'Abmelden', accountMenu: 'Kontomen\u00fc', prev: 'Zur\u00fcck', next: 'Weiter', newPopular: 'Neu und beliebt' }],
-    ['es', { top10Plain: 'Top 10 m\u00e1s vistos', series: 'Series', movies: 'Pel\u00edculas', profile: 'Perfil', settings: 'Ajustes', switchProfile: 'Cambiar de perfil', signOut: 'Cerrar sesi\u00f3n', accountMenu: 'Men\u00fa de la cuenta', prev: 'Anterior', next: 'Siguiente', newPopular: 'Novedades', typeFilm: 'Pel\u00edcula', typeSeries: 'Serie', today: 'hoy' }],
-    ['fr', { typeFilm: 'Film', typeSeries: 'S\u00e9rie', today: 'aujourd\u2019hui' }],
-    ['en', { typeFilm: 'Film', typeSeries: 'Series', today: 'today' }],
-    ['de', { typeFilm: 'Film', typeSeries: 'Serie', today: 'heute' }]
+    ['es', { top10Plain: 'Top 10 m\u00e1s vistos', series: 'Series', movies: 'Pel\u00edculas', profile: 'Perfil', settings: 'Ajustes', switchProfile: 'Cambiar de perfil', signOut: 'Cerrar sesi\u00f3n', accountMenu: 'Men\u00fa de la cuenta', prev: 'Anterior', next: 'Siguiente', newPopular: 'Novedades', typeFilm: 'Pel\u00edcula', typeSeries: 'Serie', typeEpisode: 'Episodio', typeCollection: 'Colecci\u00f3n', today: 'hoy' }],
+    ['fr', { typeFilm: 'Film', typeSeries: 'S\u00e9rie', typeEpisode: '\u00c9pisode', typeCollection: 'Collection', today: 'aujourd\u2019hui' }],
+    ['en', { typeFilm: 'Film', typeSeries: 'Series', typeEpisode: 'Episode', typeCollection: 'Collection', today: 'today' }],
+    ['de', { typeFilm: 'Film', typeSeries: 'Serie', typeEpisode: 'Folge', typeCollection: 'Sammlung', today: 'heute' }]
   ].forEach(function (pair) {
     Object.assign(strings[pair[0]], pair[1]);
   });
