@@ -1,0 +1,20 @@
+[
+  {
+    "guid": "4f3b7a52-8f0e-4c7a-9a8e-5b1d2c3e4f60",
+    "name": "Amberfin",
+    "description": "Restyles the Jellyfin web client with a Plex-inspired look: docked library sidebar, header search box, spotlight carousel, rounded posters and an amber accent.",
+    "overview": "Plex-inspired skin for the Jellyfin web client",
+    "owner": "Sloodmx",
+    "category": "General",
+    "versions": [
+      {
+        "version": "0.1.0.0",
+        "changelog": "See https://github.com/Sloodmx/jellyfin-plugin-amberfin/releases/tag/v0.1.0.0",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/Sloodmx/jellyfin-plugin-amberfin/releases/download/v0.1.0.0/amberfin_0.1.0.0.zip",
+        "checksum": "66e6ec3101b7e3d04f9bdea5c57f7915",
+        "timestamp": "2026-12-12T05:49:39Z"
+      }
+    ]
+  }
+]
