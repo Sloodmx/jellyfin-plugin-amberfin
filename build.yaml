@@ -17,4 +17,3 @@ artifacts:
   - "Jellyfin.Plugin.Amberfin.dll"
 changelog: >
   1.1.0.0: Boot curtain, collection timeline, working audio and subtitle pickers, visual fixes.
-  regrouped settings page. See CHANGELOG.md.
