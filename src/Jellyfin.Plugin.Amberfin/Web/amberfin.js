@@ -28,6 +28,7 @@
     HoverPreview: true,
     UnwatchedDots: true,
     HideMyMediaRow: true,
+    HeroOnPhone: false,
     LoginBackdrops: false
   };
   var cfg = Object.assign({}, defaults);
@@ -89,6 +90,7 @@
     }
     root.style.setProperty('--amb-hero-interval', Math.max(4, cfg.HeroIntervalSeconds | 0 || 9) + 's');
     root.classList.toggle('amb-dock', !!cfg.DockSidebar);
+    root.classList.toggle('amb-hero-phone', !!cfg.HeroOnPhone);
     root.classList.toggle('amb-hide-mymedia', !!cfg.HideMyMediaRow);
     root.classList.remove('amb-size-small', 'amb-size-large');
     if (cfg.CardSize === 'Small' || cfg.CardSize === 'Large') {
@@ -627,7 +629,9 @@
       stopHero();
       return;
     }
-    if (cfg.ShowHero && !ctx.tab.querySelector('.amb-hero')) {
+    var heroHere = cfg.ShowHero && !(isPhone() && !cfg.HeroOnPhone);
+    ctx.page.classList.toggle('amb-with-hero', heroHere);
+    if (heroHere && !ctx.tab.querySelector('.amb-hero')) {
       var node = el('section', 'amb-hero amb-skeleton');
       node.setAttribute('aria-roledescription', 'carousel');
       node.setAttribute('aria-label', t('featured'));

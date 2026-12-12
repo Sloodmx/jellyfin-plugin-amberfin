@@ -28,6 +28,13 @@
                             <input id="AccentColor" name="AccentColor" type="color" style="width:6em;height:2.6em;padding:0;border:0;background:none;cursor:pointer" />
                             <div class="fieldDescription">Used for buttons, progress bars and highlights. Default #e5a00d.</div>
                         </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="AmbientColors" name="AmbientColors" type="checkbox" is="emby-checkbox" />
+                                <span>Ambient colours</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Tints the home page and details pages with the colours of the artwork on screen.</div>
+                        </div>
                         <div class="selectContainer">
                             <select is="emby-select" id="CardSize" name="CardSize" label="Poster size"><option value="Small">Small</option><option value="Medium">Medium</option><option value="Large">Large</option></select>
                         </div>
@@ -84,6 +91,13 @@
                                 <input id="ShowHero" name="ShowHero" type="checkbox" is="emby-checkbox" />
                                 <span>Spotlight carousel</span>
                             </label>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="HeroOnPhone" name="HeroOnPhone" type="checkbox" is="emby-checkbox" />
+                                <span>Spotlight on phones too</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Off by default: on screens 800 px wide or less the home page starts directly with the rows.</div>
                         </div>
                         <div class="selectContainer">
                             <select is="emby-select" id="HeroSource" name="HeroSource" label="Spotlight items"><option value="Latest">Recently added</option><option value="Random">Random</option><option value="Unwatched">Random, not watched yet</option></select>
@@ -229,7 +243,7 @@
         <script type="text/javascript">
             var AmberfinConfig = {
                 pluginUniqueId: '4f3b7a52-8f0e-4c7a-9a8e-5b1d2c3e4f60',
-                bools: ["ShowProfilePicker", "Enabled", "DockSidebar", "ShowSearchBox", "InstantSearch", "HoverPreview", "MyListButton", "UnwatchedDots", "ShowHero", "HeroTrailers", "ShowTop10", "RowMyList", "RowBecauseYouWatched", "RowNewEpisodes", "RowGenres", "HideMyMediaRow", "EpisodeList", "SpoilerBlur", "SpoilerBlurText", "PlayerSkin", "PauseScreen"],
+                bools: ["AmbientColors", "HeroOnPhone", "ShowProfilePicker", "Enabled", "DockSidebar", "ShowSearchBox", "InstantSearch", "HoverPreview", "MyListButton", "UnwatchedDots", "ShowHero", "HeroTrailers", "ShowTop10", "RowMyList", "RowBecauseYouWatched", "RowNewEpisodes", "RowGenres", "HideMyMediaRow", "EpisodeList", "SpoilerBlur", "SpoilerBlurText", "PlayerSkin", "PauseScreen"],
                 ints: ["NewBadgeDays", "HeroItemCount", "HeroIntervalSeconds", "GenreRowCount", "PauseScreenDelay"],
                 texts: ["FeaturedTag", "FeaturedTitle", "ForgotPasswordUrl"],
                 selects: ["CardSize", "HeroSource", "LoginBackground"]

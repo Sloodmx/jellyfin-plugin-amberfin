@@ -63,6 +63,16 @@ public class PluginConfiguration : BasePluginConfiguration
     public HeroSource HeroSource { get; set; } = HeroSource.Latest;
 
     /// <summary>
+    /// Gets or sets a value indicating whether the page is tinted with the colours of the artwork on screen.
+    /// </summary>
+    public bool AmbientColors { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the spotlight is also shown on phones.
+    /// </summary>
+    public bool HeroOnPhone { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the spotlight plays muted YouTube trailers (desktop only).
     /// </summary>
     public bool HeroTrailers { get; set; } = true;

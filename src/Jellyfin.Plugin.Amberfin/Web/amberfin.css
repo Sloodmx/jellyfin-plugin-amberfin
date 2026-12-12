@@ -2168,3 +2168,14 @@ html.amberfin body.amb-no-profiles #loginPage .btnManual,
 html.amberfin body.amb-no-profiles #loginPage .btnCancel {
   display: none !important;
 }
+
+/* Phones: no spotlight unless the admin enables it (HeroOnPhone). */
+@media (max-width: 800px) {
+  html.amberfin:not(.amb-hero-phone) .amb-hero {
+    display: none !important;
+  }
+  html.amberfin:not(.amb-hero-phone) .amb-hero + .homeSectionsContainer,
+  html.amberfin:not(.amb-hero-phone) .amb-hero + .amb-top10 {
+    margin-top: 0;
+  }
+}
