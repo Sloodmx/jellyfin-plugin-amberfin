@@ -1833,3 +1833,57 @@ html.amberfin .amb-top10-title {
   color: #e5e5e5 !important;
   letter-spacing: 0 !important;
 }
+
+/* =========================================================================
+   Portrait posters (2:3) in every home row.
+   ========================================================================= */
+html.amberfin .nf-rows {
+  --nf-per: 7.3;
+  --nf-gap: 10px;
+}
+@media (max-width: 1399px) {
+  html.amberfin .nf-rows { --nf-per: 6.3; }
+}
+@media (max-width: 1099px) {
+  html.amberfin .nf-rows { --nf-per: 5.3; }
+}
+@media (max-width: 799px) {
+  html.amberfin .nf-rows { --nf-per: 3.3; --nf-gap: 8px; }
+}
+html.amberfin.layout-tv .nf-rows {
+  --nf-per: 6.3;
+  --nf-gap: 16px;
+}
+html.amberfin .nf-card .nf-card-art,
+html.amberfin .nf-card.nf-skel {
+  aspect-ratio: 2 / 3 !important;
+  border-radius: 8px !important;
+  background-position: center !important;
+}
+html.amberfin .nf-card {
+  border-radius: 8px !important;
+}
+/* The title is printed on the poster: no gradient unless we add text. */
+html.amberfin .nf-card .nf-card-art.nf-baked::after {
+  background: none;
+}
+html.amberfin .nf-card:has(.nf-card-sub) .nf-card-art::after {
+  background: linear-gradient(180deg, transparent 62%, rgba(0, 0, 0, 0.85) 100%) !important;
+}
+/* Time left sits at the bottom of the poster, above the progress bar. */
+html.amberfin .nf-card-sub {
+  bottom: 9px;
+  font-size: 12px;
+}
+html.amberfin .nf-card:has(.nf-card-sub) .nf-card-title {
+  bottom: 28px;
+}
+@media (max-width: 799px) {
+  html.amberfin .nf-card-sub {
+    left: 6px;
+    right: 4px;
+    font-size: 10px;
+    letter-spacing: -0.01em;
+    text-overflow: clip;
+  }
+}

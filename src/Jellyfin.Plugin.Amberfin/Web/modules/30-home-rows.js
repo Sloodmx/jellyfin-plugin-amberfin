@@ -66,6 +66,14 @@
      thumb, which usually has the title baked in, so no logo then. */
   function artOf(item) {
     var t = item.ImageTags || {};
+    /* Portrait posters first (title is part of the artwork). Episodes use
+       their series poster. */
+    if (item.Type !== 'Episode' && t.Primary) {
+      return { url: A.imageUrl(item.Id, 'Primary', t.Primary, 360), baked: true, poster: true };
+    }
+    if (item.Type === 'Episode' && item.SeriesId && item.SeriesPrimaryImageTag) {
+      return { url: A.imageUrl(item.SeriesId, 'Primary', item.SeriesPrimaryImageTag, 360), baked: true, poster: true };
+    }
     if (item.Type === 'Episode' && t.Primary) {
       return { url: A.imageUrl(item.Id, 'Primary', t.Primary, 480), baked: false };
     }
