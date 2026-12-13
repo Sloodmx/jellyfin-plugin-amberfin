@@ -308,7 +308,7 @@
     var types = view.CollectionType === 'tvshows' ? 'Series' : 'Movie';
     return items({ ParentId: view.Id, IncludeItemTypes: types, SortBy: types === 'Series' ? 'DateLastContentAdded,DateCreated' : 'DateCreated', SortOrder: 'Descending', Limit: 24 })
       .then(function (r) {
-        return { items: r.Items || [] };
+        return { items: r.Items || [], min: 1 };
       });
   }
 
@@ -412,16 +412,14 @@
       host.appendChild(r);
       observeRow(r);
     };
-    if (cfg.StreamingHome !== false) {
-      add(makeRow('continue', '', loadContinue, { progress: true }));
-    }
-    if (cfg.RowMyList) {
-      add(makeRow('mylist', A.t('hrMyList'), loadMyList));
-    }
+    /* Order: New movies, New TV shows, then Continue watching, Top 10,
+       My List and the personalised rows. */
     var rest = function (views) {
       if (cfg.StreamingHome !== false) {
         var libs = views.filter(function (v) {
           return v.CollectionType === 'movies' || v.CollectionType === 'tvshows';
+        }).sort(function (x, y) {
+          return (x.CollectionType === 'movies' ? 0 : 1) - (y.CollectionType === 'movies' ? 0 : 1);
         });
         libs.forEach(function (v) {
           // "New Movies" / "New TV Shows"; the library name only when two
@@ -435,6 +433,10 @@
             return loadLatest(v);
           }, { noRibbon: true }));
         });
+        add(makeRow('continue', '', loadContinue, { progress: true }));
+      }
+      if (cfg.RowMyList) {
+        add(makeRow('mylist', A.t('hrMyList'), loadMyList));
       }
       if (cfg.RowBecauseYouWatched) {
         add(makeRow('because', '', loadBecause));
@@ -458,6 +460,7 @@
           });
         }).catch(function () {});
       }
+      placeTop10(ctx, host);
     };
     A.api().getUserViews({}, uid()).then(function (r) {
       rest((r && r.Items) || []);
@@ -485,16 +488,20 @@
     placeTop10(ctx, host);
   }
 
-  /* Netflix order: Continue Watching, then the Top 10. */
+  /* Order: New movies, New TV shows, Continue Watching, then the Top 10. */
   function placeTop10(ctx, host) {
     var top = ctx.tab.querySelector('.amb-top10');
     if (!top || !host) {
       return;
     }
-    var cont = host.querySelector(':scope > [data-row="continue"]');
-    if (cont) {
-      if (cont.nextElementSibling !== top) {
-        cont.insertAdjacentElement('afterend', top);
+    var anchor = host.querySelector(':scope > [data-row="continue"]');
+    if (!anchor) {
+      var latest = host.querySelectorAll(':scope > [data-row^="latest-"]');
+      anchor = latest.length ? latest[latest.length - 1] : null;
+    }
+    if (anchor) {
+      if (anchor.nextElementSibling !== top) {
+        anchor.insertAdjacentElement('afterend', top);
       }
     } else if (host.firstElementChild !== top) {
       host.insertBefore(top, host.firstElementChild);
