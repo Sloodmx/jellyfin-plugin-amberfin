@@ -412,7 +412,7 @@
       host.appendChild(r);
       observeRow(r);
     };
-    /* Order: New movies, New TV shows, then Continue watching, Top 10,
+    /* Order: Continue watching, New movies, New TV shows, Top 10,
        My List and the personalised rows. */
     var rest = function (views) {
       if (cfg.StreamingHome !== false) {
@@ -421,6 +421,7 @@
         }).sort(function (x, y) {
           return (x.CollectionType === 'movies' ? 0 : 1) - (y.CollectionType === 'movies' ? 0 : 1);
         });
+        add(makeRow('continue', '', loadContinue, { progress: true }));
         libs.forEach(function (v) {
           // "New Movies" / "New TV Shows"; the library name only when two
           // libraries of the same kind would share a title.
@@ -433,7 +434,6 @@
             return loadLatest(v);
           }, { noRibbon: true }));
         });
-        add(makeRow('continue', '', loadContinue, { progress: true }));
       }
       if (cfg.RowMyList) {
         add(makeRow('mylist', A.t('hrMyList'), loadMyList));
@@ -488,17 +488,14 @@
     placeTop10(ctx, host);
   }
 
-  /* Order: New movies, New TV shows, Continue Watching, then the Top 10. */
+  /* Order: Continue Watching, New movies, New TV shows, then the Top 10. */
   function placeTop10(ctx, host) {
     var top = ctx.tab.querySelector('.amb-top10');
     if (!top || !host) {
       return;
     }
-    var anchor = host.querySelector(':scope > [data-row="continue"]');
-    if (!anchor) {
-      var latest = host.querySelectorAll(':scope > [data-row^="latest-"]');
-      anchor = latest.length ? latest[latest.length - 1] : null;
-    }
+    var latest = host.querySelectorAll(':scope > [data-row^="latest-"]');
+    var anchor = latest.length ? latest[latest.length - 1] : host.querySelector(':scope > [data-row="continue"]');
     if (anchor) {
       if (anchor.nextElementSibling !== top) {
         anchor.insertAdjacentElement('afterend', top);
