@@ -19,6 +19,7 @@
     AccentColor: '#e50914',
     BrandName: '',
     BrandLogoUrl: '',
+    BrandLogoSize: 44,
     StreamingHome: true,
     ShowSearchBox: true,
     ShowHero: true,
@@ -91,6 +92,7 @@
       root.style.setProperty('--amb-brand', cfg.AccentColor);
       root.style.setProperty('--amb-brand-rgb', rgb);
     }
+    root.style.setProperty('--nf-logo-h', Math.max(20, Math.min(100, cfg.BrandLogoSize | 0 || 44)) + 'px');
     root.style.setProperty('--amb-hero-interval', Math.max(4, cfg.HeroIntervalSeconds | 0 || 9) + 's');
     root.classList.toggle('amb-hero-phone', !!cfg.HeroOnPhone);
     root.classList.toggle('amb-hide-mymedia', !!cfg.HideMyMediaRow);
@@ -474,6 +476,74 @@
     + '<path fill="url(#g)" d="M256 196.2c-11.2 0-47.3 65.6-41.8 76.6s78.1 10.9 83.6 0-30.6-76.6-41.8-76.6z"/>'
     + '<path fill="url(#g)" d="M256 0C188.3 0-29.8 395.4 3.4 462.2s472.3 66 505.2 0S323.8 0 256 0zm165.6 404.3c-21.6 43.2-309.3 43.6-331.1 0S211.7 101.4 256 101.4s187.2 259.6 165.6 302.9z"/></svg>');
 
+  /* Logos are often drawn in the middle of a large transparent canvas
+     (1920x1080 with the mark in the centre): at header height the mark
+     itself would be a few pixels tall. Crop the transparent margins once.
+     External images go through the plugin so their pixels are readable. */
+  var trimmed = {};
+  function logoSource(url) {
+    return /^https?:/i.test(url) ? base + 'Amberfin/BrandLogo?u=' + encodeURIComponent(url).slice(0, 80) : url;
+  }
+  function trimLogo(url) {
+    if (trimmed[url]) {
+      return trimmed[url];
+    }
+    trimmed[url] = new Promise(function (resolve) {
+      var im = new Image();
+      im.crossOrigin = 'anonymous';
+      im.onload = function () {
+        try {
+          var w = im.naturalWidth;
+          var h = im.naturalHeight;
+          var sc = Math.min(1, 1200 / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * sc));
+          var ch = Math.max(1, Math.round(h * sc));
+          var cv = document.createElement('canvas');
+          cv.width = cw;
+          cv.height = ch;
+          var cx = cv.getContext('2d');
+          cx.drawImage(im, 0, 0, cw, ch);
+          var d = cx.getImageData(0, 0, cw, ch).data;
+          var x0 = cw, y0 = ch, x1 = -1, y1 = -1;
+          for (var y = 0; y < ch; y++) {
+            for (var x = 0; x < cw; x++) {
+              if (d[(y * cw + x) * 4 + 3] > 12) {
+                if (x < x0) { x0 = x; }
+                if (x > x1) { x1 = x; }
+                if (y < y0) { y0 = y; }
+                if (y > y1) { y1 = y; }
+              }
+            }
+          }
+          if (x1 < 0 || (x0 < 2 && y0 < 2 && x1 > cw - 3 && y1 > ch - 3)) {
+            resolve(null);
+            return;
+          }
+          var out = document.createElement('canvas');
+          out.width = x1 - x0 + 1;
+          out.height = y1 - y0 + 1;
+          out.getContext('2d').drawImage(cv, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
+          resolve(out.toDataURL('image/png'));
+        } catch (e) {
+          resolve(null);
+        }
+      };
+      im.onerror = function () {
+        resolve(null);
+      };
+      im.src = logoSource(url);
+    });
+    return trimmed[url];
+  }
+  function setTrimmedLogo(img, url) {
+    img.src = logoSource(url);
+    trimLogo(url).then(function (data) {
+      if (data) {
+        img.src = data;
+      }
+    });
+  }
+
   /* Logo image, else the brand name as a red wordmark, else the Jellyfin
      mark (the web client's own icon) with its name. */
   function buildBrand(a) {
@@ -484,7 +554,7 @@
     a.setAttribute('aria-label', name || 'Jellyfin');
     if (logo) {
       var img = el('img');
-      img.src = logo;
+      setTrimmedLogo(img, logo);
       img.alt = name || '';
       img.addEventListener('error', function () {
         cfg.BrandLogoUrl = '';
@@ -1851,6 +1921,19 @@
       var name = el('span', 'amb-login-name', '');
       brand.appendChild(name);
       card.insertBefore(brand, card.firstChild);
+      var loginLogo = brandLogoUrl();
+      if (loginLogo) {
+        var limg = el('img', 'amb-login-logo');
+        setTrimmedLogo(limg, loginLogo);
+        limg.alt = String(cfg.BrandName || '').trim();
+        limg.addEventListener('load', function () {
+          brand.classList.add('has-logo');
+        });
+        limg.addEventListener('error', function () {
+          limg.remove();
+        });
+        brand.insertBefore(limg, name);
+      }
       fetch(base + 'System/Info/Public').then(function (r) {
         return r.ok ? r.json() : {};
       }).then(function (info) {

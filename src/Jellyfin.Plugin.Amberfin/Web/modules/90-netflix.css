@@ -2009,3 +2009,33 @@ html.amberfin .amb-nfp .amb-nfp-actions:has(.amb-nfp-remove) .amb-nfp-play {
   padding-left: 12px;
   padding-right: 14px;
 }
+
+/* Brand logo: size set in the plugin settings (--nf-logo-h). */
+html.amberfin .nf-brand.is-logo {
+  height: auto;
+  min-height: 40px;
+}
+html.amberfin .nf-brand.is-logo img {
+  width: auto;
+  height: var(--nf-logo-h, 44px);
+  max-height: var(--nf-logo-h, 44px);
+  max-width: 340px;
+  object-fit: contain;
+}
+@media (max-width: 799px) {
+  html.amberfin .nf-brand.is-logo img {
+    height: min(var(--nf-logo-h, 44px), 36px);
+    max-width: 60vw;
+  }
+}
+html.amberfin .amb-login-brand .amb-login-logo {
+  display: block;
+  width: auto;
+  height: calc(var(--nf-logo-h, 44px) * 2);
+  max-width: 100%;
+  margin: 0 auto;
+  object-fit: contain;
+}
+html.amberfin .amb-login-brand.has-logo .amb-login-name {
+  display: none;
+}

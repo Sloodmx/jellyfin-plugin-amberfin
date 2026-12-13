@@ -1,4 +1,8 @@
+using System;
 using System.Linq;
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Net.Mime;
 using Jellyfin.Data.Enums;
 using Jellyfin.Database.Implementations.Enums;
@@ -21,15 +25,88 @@ namespace Jellyfin.Plugin.Amberfin.Api;
 [AllowAnonymous]
 public class AmberfinController : ControllerBase
 {
+    private const int MaxLogoBytes = 5 * 1024 * 1024;
+    private static readonly SemaphoreSlim LogoLock = new(1, 1);
+    private static string? _logoUrl;
+    private static byte[]? _logoBytes;
+    private static string _logoType = "image/png";
+    private static DateTime _logoFetched;
+
     private readonly ILibraryManager _libraryManager;
+    private readonly IHttpClientFactory _httpClientFactory;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="AmberfinController"/> class.
     /// </summary>
     /// <param name="libraryManager">Library manager.</param>
-    public AmberfinController(ILibraryManager libraryManager)
+    /// <param name="httpClientFactory">Http client factory.</param>
+    public AmberfinController(ILibraryManager libraryManager, IHttpClientFactory httpClientFactory)
     {
         _libraryManager = libraryManager;
+        _httpClientFactory = httpClientFactory;
+    }
+
+    /// <summary>
+    /// Gets the configured brand logo through this server, so the web client
+    /// can read its pixels and crop the empty margins. Only the address set in
+    /// the plugin settings is fetched: this is not an open proxy.
+    /// </summary>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>The image.</returns>
+    [HttpGet("BrandLogo")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult> GetBrandLogo(CancellationToken cancellationToken)
+    {
+        var url = (Plugin.Instance?.Configuration.BrandLogoUrl ?? string.Empty).Trim();
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)
+            || (uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeHttp))
+        {
+            return NotFound();
+        }
+
+        await LogoLock.WaitAsync(cancellationToken).ConfigureAwait(false);
+        try
+        {
+            if (_logoBytes is null || _logoUrl != url || DateTime.UtcNow - _logoFetched > TimeSpan.FromHours(6))
+            {
+                var client = _httpClientFactory.CreateClient();
+                client.Timeout = TimeSpan.FromSeconds(15);
+                using var resp = await client.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+                var type = resp.Content.Headers.ContentType?.MediaType ?? string.Empty;
+                if (!resp.IsSuccessStatusCode || !type.StartsWith("image/", StringComparison.OrdinalIgnoreCase)
+                    || (resp.Content.Headers.ContentLength ?? 0) > MaxLogoBytes)
+                {
+                    return NotFound();
+                }
+
+                var bytes = await resp.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
+                if (bytes.Length > MaxLogoBytes)
+                {
+                    return NotFound();
+                }
+
+                _logoBytes = bytes;
+                _logoType = type;
+                _logoUrl = url;
+                _logoFetched = DateTime.UtcNow;
+            }
+
+            Response.Headers.CacheControl = "public, max-age=3600";
+            return File(_logoBytes, _logoType);
+        }
+        catch (HttpRequestException)
+        {
+            return NotFound();
+        }
+        catch (TaskCanceledException)
+        {
+            return NotFound();
+        }
+        finally
+        {
+            LogoLock.Release();
+        }
     }
 
     /// <summary>

@@ -45,6 +45,12 @@ public class PluginConfiguration : BasePluginConfiguration
     public string BrandLogoUrl { get; set; } = string.Empty;
 
     /// <summary>
+    /// Gets or sets the brand logo height in the header, in pixels (20 to 100).
+    /// The sign-in page shows it twice as large.
+    /// </summary>
+    public int BrandLogoSize { get; set; } = 44;
+
+    /// <summary>
     /// Gets or sets a value indicating whether a search box is shown in the header.
     /// </summary>
     public bool ShowSearchBox { get; set; } = true;
