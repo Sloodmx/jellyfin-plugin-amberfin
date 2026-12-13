@@ -1227,6 +1227,15 @@
 
   function renderHero(node, items) {
     stopHero();
+    // Same titles, new order on every visit: the newest title is not
+    // always the one on top.
+    items = items.slice();
+    for (var k = items.length - 1; k > 0; k--) {
+      var j = Math.floor(Math.random() * (k + 1));
+      var tmp = items[k];
+      items[k] = items[j];
+      items[j] = tmp;
+    }
     hero.node = node;
     hero.slides = [];
     hero.current = 0;

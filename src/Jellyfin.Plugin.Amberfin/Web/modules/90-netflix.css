@@ -469,15 +469,17 @@ html.amberfin .amb-hero-bg {
   transform: none !important;
   transition: opacity 0.8s ease;
 }
+/* The trailer is a YouTube frame: size it to cover the billboard (16:9
+   at least as large as the slide) and centre it. */
 html.amberfin .amb-hero-video {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  width: max(100cqw, 177.78cqh);
+  height: max(100cqh, 56.25cqw);
+  transform: translate(-50%, -50%) scale(1.15) !important;
   opacity: 0;
   pointer-events: none;
   border: 0;
