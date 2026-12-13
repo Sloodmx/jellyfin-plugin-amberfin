@@ -1887,3 +1887,55 @@ html.amberfin .nf-card:has(.nf-card-sub) .nf-card-title {
     text-overflow: clip;
   }
 }
+
+/* Smaller posters: about 9 per row on a large screen. */
+html.amberfin .nf-rows {
+  --nf-per: 9.3;
+  --nf-gap: 8px;
+}
+@media (max-width: 1399px) {
+  html.amberfin .nf-rows { --nf-per: 8.3; }
+}
+@media (max-width: 1099px) {
+  html.amberfin .nf-rows { --nf-per: 6.3; }
+}
+@media (max-width: 799px) {
+  html.amberfin .nf-rows { --nf-per: 3.8; --nf-gap: 6px; }
+}
+html.amberfin.layout-tv .nf-rows {
+  --nf-per: 7.3;
+  --nf-gap: 14px;
+}
+html.amberfin .nf-card .nf-card-art,
+html.amberfin .nf-card.nf-skel,
+html.amberfin .nf-card {
+  border-radius: 6px !important;
+}
+/* Top 10 scaled to match. */
+html.amberfin .amb-top10-poster {
+  width: 7.4vw;
+}
+html.amberfin .amb-top10-item {
+  padding-left: 3.8vw;
+}
+html.amberfin .amb-top10-num {
+  font-size: 10.5vw;
+}
+@media (max-width: 800px) {
+  html.amberfin .amb-top10-poster { width: 23vw; }
+  html.amberfin .amb-top10-item { padding-left: 9.5vw; }
+  html.amberfin .amb-top10-num { font-size: 29vw; }
+}
+/* Top 10 posters keep a true 2:3 ratio, same size as the row posters. */
+html.amberfin .amb-top10-poster {
+  width: 8.6vw !important;
+  height: auto !important;
+  aspect-ratio: 2 / 3 !important;
+  border-radius: 6px;
+}
+html.amberfin .amb-top10-item {
+  height: auto !important;
+}
+@media (max-width: 800px) {
+  html.amberfin .amb-top10-poster { width: 23vw !important; }
+}
