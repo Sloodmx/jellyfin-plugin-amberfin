@@ -726,3 +726,15 @@ html.amberfin.amb-player-skin .videoOsdBottom::before {
 html.amberfin.amb-player-skin .videoOsdBottom .buttons .btnVideoOsdSettings {
   margin-left: auto !important;
 }
+
+/* Favourite heart: red when liked, so the click is visible. */
+html.amberfin .videoOsdBottom .btnUserRating .ratingbutton-icon-withrating,
+html.amberfin .ratingbutton-icon-withrating {
+  color: var(--amb-brand, #e50914) !important;
+}
+html.amberfin .videoOsdBottom .btnUserRating:not(.ratingbutton-withrating) > .material-icons {
+  color: rgba(255, 255, 255, 0.85);
+}
+html.amberfin .videoOsdBottom .btnUserRating:not(.ratingbutton-withrating) > .material-icons::before {
+  content: "\e87e";
+}
