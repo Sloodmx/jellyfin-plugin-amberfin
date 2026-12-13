@@ -590,3 +590,8 @@ html.amberfin.layout-tv .amb-eps-opt:focus {
 html.amberfin .itemDetailPage.amb-eps-on #listChildrenCollapsible {
   display: none !important;
 }
+
+/* Episode rows: unwatched check is dim, watched check is white. */
+html.amberfin.amb-episodes .amb-ep .listViewUserDataButtons [is='emby-playstatebutton']:not(.playstatebutton-played) .material-icons {
+  color: rgba(255, 255, 255, 0.35) !important;
+}

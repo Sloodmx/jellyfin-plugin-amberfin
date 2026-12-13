@@ -902,3 +902,19 @@ html.amberfin.layout-tv .itemDetailPage .mainDetailButtons > .detailButton:focus
   outline-offset: 3px;
   box-shadow: none !important;
 }
+
+/* Watched button: a visible state. Not watched = outlined grey check,
+   watched = filled white disc with a dark check. Selectors mirror the
+   round-button rule above so they win on specificity. */
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .detailButton.btnPlaystate:not(.btnPlay):not(.btnResume) .detailButton-icon {
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .detailButton.btnPlaystate.playstatebutton-played:not(.btnPlay):not(.btnResume),
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .detailButton.btnPlaystate.playstatebutton-played:not(.btnPlay):not(.btnResume):hover,
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .detailButton.btnPlaystate.playstatebutton-played:not(.btnPlay):not(.btnResume):focus-visible {
+  background: #fff !important;
+  border-color: #fff !important;
+}
+html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .detailButton.btnPlaystate.playstatebutton-played:not(.btnPlay):not(.btnResume) .detailButton-icon {
+  color: #141414 !important;
+}
