@@ -2,6 +2,17 @@
 
 All notable changes to Amberfin. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
+## [1.1.1.0] - 2026-12-13
+
+### Fixed
+- TV layout: the focused Play button no longer grows over the next button.
+- Films no longer show the "Play S2:E2" label of the series visited just before.
+
+### Changed
+- Billboard shows the real title art; type and rank labels are plain text, without invented "today" ranks.
+- Navigation and profile button without framed pills; no carousel arrows on the billboard.
+- Top 10 keeps only the outlined numeral; tech badges limited to 4K, HDR, Atmos, 5.1/7.1 and CC.
+
 ## [1.1.0.0] - 2026-12-12
 
 ### Added

@@ -1736,12 +1736,21 @@
   }
 
   function labelPlayButtons(page) {
+    // The web client reuses one details page for every item: reset the
+    // label when the item changes, or a series' "Play S2:E2" sticks to a film.
+    var id = hashParams().get('id') || '';
     page.querySelectorAll('.mainDetailButtons .btnPlay, .mainDetailButtons .btnResume').forEach(function (b) {
-      if (b.querySelector('.amb-label')) {
+      var text = b.classList.contains('btnResume') ? t('resume') : t('play');
+      var lbl = b.querySelector('.amb-label');
+      if (lbl && lbl.getAttribute('data-for') === id) {
         return;
       }
-      var content = b.querySelector('.detailButton-content') || b;
-      content.appendChild(el('span', 'amb-label', b.classList.contains('btnResume') ? t('resume') : t('play')));
+      if (!lbl) {
+        lbl = el('span', 'amb-label');
+        (b.querySelector('.detailButton-content') || b).appendChild(lbl);
+      }
+      lbl.setAttribute('data-for', id);
+      lbl.textContent = text;
     });
   }
 
