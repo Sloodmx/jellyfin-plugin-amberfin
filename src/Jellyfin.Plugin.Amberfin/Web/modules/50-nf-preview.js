@@ -31,6 +31,7 @@
     if (!enabled()) { return; }
     var card = cardOf(e.target);
     if (!card || card === st.card) { return; }
+    if (e.target.closest && e.target.closest('.nf-card-remove')) { return; }
     if (card.closest('.amb-nfp, .amb-nf-more, .detailImageContainer, .dialog, .amb-login-card, .itemDetailPage .personCard')) { return; }
     var type = card.getAttribute('data-type');
     if (type && !TYPES[type]) { return; }
@@ -180,6 +181,47 @@
         }).catch(function () { /* unchanged */ });
       });
       row.appendChild(list);
+
+      /* Round watched button: white disc when watched. */
+      if (item.Type !== 'BoxSet') {
+        var seen = !!ud.Played;
+        var watched = roundBtn('check', seen ? A.t('unplayed') : A.t('played'), 'amb-nfp-watched' + (seen ? ' is-on' : ''));
+        watched.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var c = A.api();
+          var uid = c.getCurrentUserId();
+          var next = !seen;
+          watched.disabled = true;
+          (next ? c.markPlayed(uid, item.Id, new Date()) : c.markUnplayed(uid, item.Id)).then(function () {
+            seen = next;
+            if (item.UserData) {
+              item.UserData.Played = next;
+              if (next) { item.UserData.PlaybackPositionTicks = 0; item.UserData.PlayedPercentage = 0; }
+            }
+            A.forgetItem(item.Id);
+            watched.classList.toggle('is-on', next);
+            watched.title = next ? A.t('unplayed') : A.t('played');
+            watched.setAttribute('aria-label', watched.title);
+            document.dispatchEvent(new CustomEvent('amberfin:played', { detail: { id: item.Id, played: next } }));
+          }).catch(function () { /* unchanged */ }).then(function () {
+            watched.disabled = false;
+          });
+        });
+        row.appendChild(watched);
+      }
+
+      /* From Continue Watching: remove it from the row. */
+      if (card.closest('.nf-row[data-row="continue"]') && A.removeFromContinue) {
+        var rm = roundBtn('close', A.t('hrRemove'), 'amb-nfp-remove');
+        rm.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          close();
+          A.removeFromContinue(item.Id);
+        });
+        row.appendChild(rm);
+      }
 
       /* Spacer + more info link */
       row.appendChild(A.el('span', 'amb-nfp-spacer'));

@@ -1939,3 +1939,73 @@ html.amberfin .amb-top10-item {
 @media (max-width: 800px) {
   html.amberfin .amb-top10-poster { width: 23vw !important; }
 }
+
+/* Continue Watching: small remove button, top right of the poster. */
+html.amberfin .nf-card .nf-card-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 3;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.8);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+html.amberfin .nf-card .nf-card-remove .material-icons {
+  font-size: 16px;
+}
+html.amberfin .nf-card:hover .nf-card-remove,
+html.amberfin .nf-card:focus-within .nf-card-remove,
+html.amberfin:not(.amb-mouse) .nf-card .nf-card-remove {
+  opacity: 1;
+}
+html.amberfin .nf-card .nf-card-remove:hover {
+  border-color: #fff;
+  background: #141414;
+}
+html.amberfin.layout-tv .nf-card .nf-card-remove {
+  display: none;
+}
+html.amberfin .nf-card.is-leaving {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Hover card watched button: white disc when watched. */
+html.amberfin .amb-nfp .amb-nfp-watched .material-icons {
+  color: rgba(255, 255, 255, 0.55);
+}
+html.amberfin .amb-nfp .amb-nfp-watched.is-on {
+  background: #fff !important;
+  border-color: #fff !important;
+}
+html.amberfin .amb-nfp .amb-nfp-watched.is-on .material-icons {
+  color: #141414 !important;
+}
+html.amberfin .amb-nfp .amb-nfp-name {
+  color: #fff !important;
+  text-decoration: none;
+}
+/* Hover card with four round buttons: tighter so nothing is clipped. */
+html.amberfin .amb-nfp .amb-nfp-actions:has(.amb-nfp-remove) {
+  gap: 6px;
+}
+html.amberfin .amb-nfp .amb-nfp-actions:has(.amb-nfp-remove) .amb-nfp-btn:not(.amb-nfp-play) {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+}
+html.amberfin .amb-nfp .amb-nfp-actions:has(.amb-nfp-remove) .amb-nfp-play {
+  padding-left: 12px;
+  padding-right: 14px;
+}

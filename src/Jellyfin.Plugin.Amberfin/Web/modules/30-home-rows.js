@@ -15,10 +15,10 @@
   }
 
   A.addStrings({
-    en: { hrNewEp: 'New Episode', hrContinuePlain: 'Continue Watching', hrContinue: 'Continue Watching', hrMyList: 'My List', hrBecause: 'Because You Watched {0}', hrNewEps: 'New Episodes', hrStaff: 'Staff Picks', hrNew: 'Recently Added', hrNewSeason: 'New Episodes', hrLatest: 'New in {0}', hrNewMovies: 'New Movies', hrNewShows: 'New TV Shows', hrEp: 'S{0}:E{1}' },
-    fr: { hrNewEp: 'Nouvel \u00e9pisode', hrContinuePlain: 'Continuer \u00e0 regarder', hrContinue: 'Continuer \u00e0 regarder', hrMyList: 'Ma liste', hrBecause: 'Parce que vous avez regard\u00e9 {0}', hrNewEps: 'Nouveaux \u00e9pisodes', hrStaff: 'La s\u00e9lection', hrNew: 'Ajout r\u00e9cent', hrNewSeason: 'Nouveaux \u00e9pisodes', hrLatest: 'Nouveaut\u00e9s : {0}', hrNewMovies: 'Nouveaux films', hrNewShows: 'Nouvelles s\u00e9ries', hrEp: 'S{0}:\u00c9{1}' },
-    de: { hrNewEp: 'Neue Folge', hrContinuePlain: 'Weiterschauen', hrContinue: 'Weiterschauen', hrMyList: 'Meine Liste', hrBecause: 'Weil du {0} angesehen hast', hrNewEps: 'Neue Folgen', hrStaff: 'Unsere Auswahl', hrNew: 'Neu hinzugef\u00fcgt', hrNewSeason: 'Neue Folgen', hrLatest: 'Neu in {0}', hrNewMovies: 'Neue Filme', hrNewShows: 'Neue Serien', hrEp: 'S{0}:F{1}' },
-    es: { hrNewEp: 'Nuevo episodio', hrContinuePlain: 'Seguir viendo', hrContinue: 'Seguir viendo', hrMyList: 'Mi lista', hrBecause: 'Porque viste {0}', hrNewEps: 'Nuevos episodios', hrStaff: 'Nuestra selecci\u00f3n', hrNew: 'Agregado recientemente', hrNewSeason: 'Nuevos episodios', hrLatest: 'Novedades en {0}', hrNewMovies: 'Nuevas pel\u00edculas', hrNewShows: 'Nuevas series', hrEp: 'T{0}:E{1}' }
+    en: { hrNewEp: 'New Episode', hrContinuePlain: 'Continue Watching', hrContinue: 'Continue Watching', hrMyList: 'My List', hrBecause: 'Because You Watched {0}', hrNewEps: 'New Episodes', hrStaff: 'Staff Picks', hrNew: 'Recently Added', hrNewSeason: 'New Episodes', hrLatest: 'New in {0}', hrNewMovies: 'New Movies', hrNewShows: 'New TV Shows', hrEp: 'S{0}:E{1}', hrRemove: 'Remove from Continue Watching' },
+    fr: { hrNewEp: 'Nouvel \u00e9pisode', hrContinuePlain: 'Continuer \u00e0 regarder', hrContinue: 'Continuer \u00e0 regarder', hrMyList: 'Ma liste', hrBecause: 'Parce que vous avez regard\u00e9 {0}', hrNewEps: 'Nouveaux \u00e9pisodes', hrStaff: 'La s\u00e9lection', hrNew: 'Ajout r\u00e9cent', hrNewSeason: 'Nouveaux \u00e9pisodes', hrLatest: 'Nouveaut\u00e9s : {0}', hrNewMovies: 'Nouveaux films', hrNewShows: 'Nouvelles s\u00e9ries', hrEp: 'S{0}:\u00c9{1}', hrRemove: 'Retirer de Continuer \u00e0 regarder' },
+    de: { hrNewEp: 'Neue Folge', hrContinuePlain: 'Weiterschauen', hrContinue: 'Weiterschauen', hrMyList: 'Meine Liste', hrBecause: 'Weil du {0} angesehen hast', hrNewEps: 'Neue Folgen', hrStaff: 'Unsere Auswahl', hrNew: 'Neu hinzugef\u00fcgt', hrNewSeason: 'Neue Folgen', hrLatest: 'Neu in {0}', hrNewMovies: 'Neue Filme', hrNewShows: 'Neue Serien', hrEp: 'S{0}:F{1}', hrRemove: 'Aus Weiterschauen entfernen' },
+    es: { hrNewEp: 'Nuevo episodio', hrContinuePlain: 'Seguir viendo', hrContinue: 'Seguir viendo', hrMyList: 'Mi lista', hrBecause: 'Porque viste {0}', hrNewEps: 'Nuevos episodios', hrStaff: 'Nuestra selecci\u00f3n', hrNew: 'Agregado recientemente', hrNewSeason: 'Nuevos episodios', hrLatest: 'Novedades en {0}', hrNewMovies: 'Nuevas pel\u00edculas', hrNewShows: 'Nuevas series', hrEp: 'T{0}:E{1}', hrRemove: 'Quitar de Seguir viendo' }
   });
 
   var MIN_ITEMS = 4;
@@ -163,6 +163,19 @@
       if (leftTxt) {
         a.appendChild(A.el('div', 'nf-card-sub', leftTxt));
       }
+      // Small X: drop the title from Continue Watching (resets the
+      // resume point, keeps it unwatched).
+      var rm = A.el('button', 'nf-card-remove');
+      rm.type = 'button';
+      rm.title = A.t('hrRemove');
+      rm.setAttribute('aria-label', rm.title);
+      rm.appendChild(A.icon('close'));
+      rm.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        removeFromContinue(item.Id, a);
+      });
+      a.appendChild(rm);
     } else {
       a.appendChild(scal);
     }
@@ -277,6 +290,45 @@
     };
     return sec;
   }
+
+  function dropCard(cardNode) {
+    var sec = cardNode.closest('.nf-row');
+    cardNode.classList.add('is-leaving');
+    setTimeout(function () {
+      cardNode.remove();
+      if (sec && !sec.querySelector('.nf-card:not(.nf-skel)')) {
+        sec.remove();
+      }
+    }, A.reducedMotion ? 0 : 220);
+  }
+
+  function removeFromContinue(id, cardNode) {
+    var c = A.api();
+    var url = c.getUrl('UserItems/' + id + '/UserData', { userId: uid() });
+    return c.ajax({
+      type: 'POST',
+      url: url,
+      data: JSON.stringify({ PlaybackPositionTicks: 0 }),
+      contentType: 'application/json'
+    }).then(function () {
+      A.forgetItem(id);
+      if (cardNode) {
+        dropCard(cardNode);
+      }
+    }).catch(function () { /* unchanged */ });
+  }
+
+  A.removeFromContinue = function (id) {
+    var cardNode = document.querySelector('.nf-row[data-row="continue"] .nf-card[data-id="' + id + '"]');
+    return removeFromContinue(id, cardNode);
+  };
+
+  // Marked as watched elsewhere (hover card): it leaves Continue Watching.
+  document.addEventListener('amberfin:played', function (e) {
+    var d = e.detail || {};
+    if (!d.played) { return; }
+    document.querySelectorAll('.nf-row[data-row="continue"] .nf-card[data-id="' + d.id + '"]').forEach(dropCard);
+  });
 
   /* ---------------- row loaders ---------------- */
 
