@@ -301,7 +301,7 @@ html.amberfin.layout-tv .amb-login-card:not(.amb-login-profiles) {
   }
   html.amberfin #loginPage {
     align-items: flex-start;
-    padding: 80px 0 24px !important;
+    padding: calc(env(safe-area-inset-top, 0px) + 140px) 0 24px !important;
   }
   html.amberfin .amb-login-card {
     width: 100%;
@@ -311,8 +311,15 @@ html.amberfin.layout-tv .amb-login-card:not(.amb-login-profiles) {
   }
   html.amberfin .amb-login-brand {
     position: absolute;
-    top: 20px;
+    top: calc(env(safe-area-inset-top, 0px) + 48px);
     left: 24px;
+    right: 24px;
+  }
+  /* Keep the logo inside the 80px header band so it never covers the title */
+  html.amberfin body .amb-login-brand.has-logo .amb-login-logo {
+    height: 44px;
+    max-width: 100%;
+    margin: 0;
   }
   html.amberfin .amb-login-name {
     font-size: 24px;

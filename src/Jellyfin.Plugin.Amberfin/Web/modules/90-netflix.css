@@ -53,7 +53,7 @@ html.amberfin.nf-chrome .MuiAppBar-root > .MuiToolbar-root:first-child {
   min-height: 54px;
   padding: 0 4%;
 }
-html.amberfin.nf-chrome .MuiAppBar-root > .MuiToolbar-root:first-child > :not(.nf-brand):not(.nf-nav):not(.amb-search):not(.nf-profile) {
+html.amberfin.nf-chrome .MuiAppBar-root > .MuiToolbar-root:first-child > :not(.nf-brand):not(.nf-back):not(.nf-nav):not(.amb-search):not(.nf-profile) {
   display: none !important;
 }
 html.amberfin.nf-chrome .homePage ~ * .headerTabs,
@@ -1902,7 +1902,7 @@ html.amberfin .nf-rows {
   html.amberfin .nf-rows { --nf-per: 6.3; }
 }
 @media (max-width: 799px) {
-  html.amberfin .nf-rows { --nf-per: 3.8; --nf-gap: 6px; }
+  html.amberfin .nf-rows { --nf-per: 2.8; --nf-gap: 8px; }
 }
 html.amberfin.layout-tv .nf-rows {
   --nf-per: 7.3;
@@ -2033,11 +2033,35 @@ html.amberfin .nf-brand.is-logo img {
 html.amberfin .amb-login-brand .amb-login-logo {
   display: block;
   width: auto;
-  height: calc(var(--nf-logo-h, 44px) * 2);
+  height: var(--nf-logo-h, 44px);
   max-width: 100%;
   margin: 0 auto;
   object-fit: contain;
 }
 html.amberfin .amb-login-brand.has-logo .amb-login-name {
   display: none;
+}
+
+/* Back button (the experimental layout has none): phone only. */
+html.amberfin .nf-back {
+  display: none;
+}
+@media (max-width: 799px) {
+  html.amberfin .MuiToolbar-root > .nf-back:not([hidden]) {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin: 0 4px 0 -8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  }
+  html.amberfin .nf-back .material-icons {
+    font-size: 26px;
+  }
 }

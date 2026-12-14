@@ -918,3 +918,25 @@ html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .detailButton.btnPlaysta
 html.amberfin .itemDetailPage.amb-nf .mainDetailButtons .detailButton.btnPlaystate.playstatebutton-played:not(.btnPlay):not(.btnResume) .detailButton-icon {
   color: #141414 !important;
 }
+
+/* Phone: every person (cast, crew, guest stars) is the same round avatar. */
+@media (max-width: 799px) {
+  html.amberfin body .personCard {
+    width: 112px !important;
+    min-width: 112px !important;
+    flex: 0 0 112px !important;
+  }
+  html.amberfin body .personCard .cardScalable {
+    width: 100px !important;
+    height: 100px !important;
+    margin: 0 auto !important;
+  }
+  html.amberfin body .personCard .cardPadder {
+    width: 100px !important;
+    padding-bottom: 100px !important;
+  }
+  html.amberfin body .personCard .cardImageContainer {
+    width: 100px !important;
+    height: 100px !important;
+  }
+}

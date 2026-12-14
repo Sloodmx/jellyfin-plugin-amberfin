@@ -188,28 +188,28 @@
       home: 'Home', myList: 'My List', favorites: 'Favorites', libraries: 'Libraries', admin: 'Administration', dashboard: 'Dashboard',
       metadata: 'Metadata', newly: 'Recently added', featured: 'Featured', top10: 'Top 10 on {0}',
       left: '{0} left', min: 'min', h: 'h', mute: 'Unmute', unmute: 'Mute', played: 'Mark as watched',
-      unplayed: 'Mark as unwatched', fav: 'Add to favorites', unfav: 'Remove from favorites', episode: 'E{0}', list: 'Add to My List', unlist: 'Remove from My List', showpw: 'Show password', hidepw: 'Hide password', caps: 'Caps Lock is on', who: 'Who\u2019s watching?', manual: 'Sign in with a password'
+      unplayed: 'Mark as unwatched', fav: 'Add to favorites', unfav: 'Remove from favorites', episode: 'E{0}', list: 'Add to My List', unlist: 'Remove from My List', showpw: 'Show password', hidepw: 'Hide password', caps: 'Caps Lock is on', who: 'Who\u2019s watching?', manual: 'Sign in with a password', back: 'Back'
     },
     fr: {
       search: 'Rechercher', play: 'Lecture', resume: 'Reprendre', more: 'Plus d\u2019infos', season: 'Saison', seasons: 'Saisons',
       home: 'Accueil', myList: 'Ma liste', favorites: 'Favoris', libraries: 'Biblioth\u00e8ques', admin: 'Administration', dashboard: 'Tableau de bord',
       metadata: 'M\u00e9tadonn\u00e9es', newly: 'Ajout r\u00e9cent', featured: '\u00c0 la une', top10: 'Top 10 sur {0}',
       left: '{0} restantes', min: 'min', h: 'h', mute: 'Activer le son', unmute: 'Couper le son', played: 'Marquer comme vu',
-      unplayed: 'Marquer comme non vu', fav: 'Ajouter aux favoris', unfav: 'Retirer des favoris', episode: '\u00c9{0}', list: 'Ajouter \u00e0 ma liste', unlist: 'Retirer de ma liste', showpw: 'Afficher le mot de passe', hidepw: 'Masquer le mot de passe', caps: 'Verr. Maj activ\u00e9', who: 'Qui regarde ?', manual: 'Se connecter avec un mot de passe'
+      unplayed: 'Marquer comme non vu', fav: 'Ajouter aux favoris', unfav: 'Retirer des favoris', episode: '\u00c9{0}', list: 'Ajouter \u00e0 ma liste', unlist: 'Retirer de ma liste', showpw: 'Afficher le mot de passe', hidepw: 'Masquer le mot de passe', caps: 'Verr. Maj activ\u00e9', who: 'Qui regarde ?', manual: 'Se connecter avec un mot de passe', back: 'Retour'
     },
     de: {
       search: 'Suchen', play: 'Abspielen', resume: 'Fortsetzen', more: 'Mehr Infos', season: 'Staffel', seasons: 'Staffeln',
       home: 'Startseite', myList: 'Meine Liste', favorites: 'Favoriten', libraries: 'Bibliotheken', admin: 'Verwaltung', dashboard: 'Dashboard',
       metadata: 'Metadaten', newly: 'Neu hinzugef\u00fcgt', featured: 'Empfohlen', top10: 'Top 10 auf {0}',
       left: 'noch {0}', min: 'Min.', h: 'Std.', mute: 'Ton an', unmute: 'Ton aus', played: 'Als gesehen markieren',
-      unplayed: 'Als ungesehen markieren', fav: 'Zu Favoriten', unfav: 'Aus Favoriten entfernen', episode: 'F{0}', list: 'Zu Meiner Liste', unlist: 'Aus Meiner Liste entfernen', showpw: 'Passwort anzeigen', hidepw: 'Passwort verbergen', caps: 'Feststelltaste ist aktiv', who: 'Wer schaut gerade?', manual: 'Mit Passwort anmelden'
+      unplayed: 'Als ungesehen markieren', fav: 'Zu Favoriten', unfav: 'Aus Favoriten entfernen', episode: 'F{0}', list: 'Zu Meiner Liste', unlist: 'Aus Meiner Liste entfernen', showpw: 'Passwort anzeigen', hidepw: 'Passwort verbergen', caps: 'Feststelltaste ist aktiv', who: 'Wer schaut gerade?', manual: 'Mit Passwort anmelden', back: 'Zur\u00fcck'
     },
     es: {
       search: 'Buscar', play: 'Reproducir', resume: 'Reanudar', more: 'M\u00e1s info', season: 'Temporada', seasons: 'Temporadas',
       home: 'Inicio', myList: 'Mi lista', favorites: 'Favoritos', libraries: 'Bibliotecas', admin: 'Administraci\u00f3n', dashboard: 'Panel',
       metadata: 'Metadatos', newly: 'A\u00f1adido recientemente', featured: 'Destacado', top10: 'Top 10 en {0}',
       left: 'quedan {0}', min: 'min', h: 'h', mute: 'Activar sonido', unmute: 'Silenciar', played: 'Marcar como visto',
-      unplayed: 'Marcar como no visto', fav: 'A\u00f1adir a favoritos', unfav: 'Quitar de favoritos', episode: 'E{0}', list: 'A\u00f1adir a Mi lista', unlist: 'Quitar de Mi lista', showpw: 'Mostrar contrase\u00f1a', hidepw: 'Ocultar contrase\u00f1a', caps: 'Bloq May\u00fas activado', who: '\u00bfQui\u00e9n est\u00e1 viendo?', manual: 'Iniciar sesi\u00f3n con contrase\u00f1a'
+      unplayed: 'Marcar como no visto', fav: 'A\u00f1adir a favoritos', unfav: 'Quitar de favoritos', episode: 'E{0}', list: 'A\u00f1adir a Mi lista', unlist: 'Quitar de Mi lista', showpw: 'Mostrar contrase\u00f1a', hidepw: 'Ocultar contrase\u00f1a', caps: 'Bloq May\u00fas activado', who: '\u00bfQui\u00e9n est\u00e1 viendo?', manual: 'Iniciar sesi\u00f3n con contrase\u00f1a', back: 'Atr\u00e1s'
     }
   };
 
@@ -829,6 +829,25 @@
     if (tb.firstElementChild !== brand) {
       tb.insertBefore(brand, tb.firstElementChild);
     }
+    // The experimental layout has no back button; phones have no other way back.
+    var back = tb.querySelector(':scope > .nf-back');
+    if (!back) {
+      back = el('button', 'nf-back');
+      back.type = 'button';
+      back.setAttribute('aria-label', t('back'));
+      back.appendChild(icon('arrow_back'));
+      back.addEventListener('click', function () {
+        if (history.length > 1) {
+          history.back();
+        } else {
+          location.hash = '#/home';
+        }
+      });
+    }
+    if (brand.previousElementSibling !== back) {
+      tb.insertBefore(back, brand);
+    }
+    back.hidden = route() === '/home';
     var nav = tb.querySelector(':scope > .nf-nav');
     if (!nav || nav.getAttribute('data-key') !== key) {
       if (nav) {
@@ -2036,6 +2055,25 @@
     if (head && submitLabel && !head.classList.contains('amb-login-title') && submitLabel.textContent.trim()) {
       head.classList.add('amb-login-title');
       head.textContent = submitLabel.textContent.trim();
+    }
+    // Password managers (Bitwarden, iOS/Android autofill) key on name/id and
+    // a form they recognise as a login form; jellyfin-web sets neither.
+    var form = page.querySelector('.manualLoginForm');
+    if (form && !form.hasAttribute('name')) {
+      form.setAttribute('name', 'login');
+      form.setAttribute('autocomplete', 'on');
+      form.setAttribute('method', 'post');
+      var u = form.querySelector('#txtManualName');
+      if (u) {
+        u.setAttribute('name', 'username');
+        u.setAttribute('autocomplete', 'username');
+        u.setAttribute('autocorrect', 'off');
+        u.setAttribute('spellcheck', 'false');
+      }
+      if (pw) {
+        pw.setAttribute('name', 'password');
+        pw.setAttribute('autocomplete', 'current-password');
+      }
     }
     // A blank placeholder lets the CSS float the labels (:placeholder-shown).
     page.querySelectorAll('.manualLoginForm .emby-input').forEach(function (inp) {

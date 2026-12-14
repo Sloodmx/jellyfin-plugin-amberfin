@@ -83,7 +83,7 @@ public class PluginConfiguration : BasePluginConfiguration
     /// <summary>
     /// Gets or sets a value indicating whether the spotlight is also shown on phones.
     /// </summary>
-    public bool HeroOnPhone { get; set; } = true;
+    public bool HeroOnPhone { get; set; } = false;
 
     /// <summary>
     /// Gets or sets a value indicating whether the spotlight plays muted YouTube trailers (desktop only).
