@@ -5,10 +5,10 @@
   if (!A) { return; }
 
   A.addStrings({
-    en: { plWatching: 'You\u2019re watching', plUpNext: 'Next Episode', plPlayNow: 'Play', plEp: 'S{0}:E{1}', plE: 'E{0}', plSeasonEp: 'Season {0}: Ep. {1}', plPaused: 'Paused' },
-    fr: { plWatching: 'Vous regardez', plUpNext: '\u00c9pisode suivant', plPlayNow: 'Lecture', plEp: 'S{0}:E{1}', plE: '\u00c9{0}', plSeasonEp: 'Saison {0} : \u00e9p. {1}', plPaused: 'En pause' },
-    de: { plWatching: 'Sie sehen gerade', plUpNext: 'N\u00e4chste Folge', plPlayNow: 'Abspielen', plEp: 'S{0}:F{1}', plE: 'F{0}', plSeasonEp: 'Staffel {0}: F. {1}', plPaused: 'Pausiert' },
-    es: { plWatching: 'Est\u00e1s viendo', plUpNext: 'Siguiente episodio', plPlayNow: 'Reproducir', plEp: 'T{0}:E{1}', plE: 'E{0}', plSeasonEp: 'Temporada {0}: ep. {1}', plPaused: 'En pausa' }
+    en: { close: 'Close', plWatching: 'You\u2019re watching', plUpNext: 'Next Episode', plPlayNow: 'Play', plEp: 'S{0}:E{1}', plE: 'E{0}', plSeasonEp: 'Season {0}: Ep. {1}', plPaused: 'Paused' },
+    fr: { close: 'Fermer', plWatching: 'Vous regardez', plUpNext: '\u00c9pisode suivant', plPlayNow: 'Lecture', plEp: 'S{0}:E{1}', plE: '\u00c9{0}', plSeasonEp: 'Saison {0} : \u00e9p. {1}', plPaused: 'En pause' },
+    de: { close: 'Schlie\u00dfen', plWatching: 'Sie sehen gerade', plUpNext: 'N\u00e4chste Folge', plPlayNow: 'Abspielen', plEp: 'S{0}:F{1}', plE: 'F{0}', plSeasonEp: 'Staffel {0}: F. {1}', plPaused: 'Pausiert' },
+    es: { close: 'Cerrar', plWatching: 'Est\u00e1s viendo', plUpNext: 'Siguiente episodio', plPlayNow: 'Reproducir', plEp: 'T{0}:E{1}', plE: 'E{0}', plSeasonEp: 'Temporada {0}: ep. {1}', plPaused: 'En pausa' }
   });
 
   var root = document.documentElement;
@@ -206,6 +206,22 @@
     if (!sheet || sheet.getAttribute('data-amb-sheet')) { return !!sheet; }
     sheet.setAttribute('data-amb-sheet', kind);
     sheet.classList.add('amb-sheet', 'amb-sheet-' + kind);
+    // Visible close button: same as a click outside the panel, which the
+    // web client's dialog helper treats as "close".
+    var container = sheet.parentNode;
+    if (container && container.classList.contains('dialogContainer') && !sheet.querySelector('.jf-sheet-close')) {
+      var x = A.el('button', 'jf-sheet-close');
+      x.type = 'button';
+      x.setAttribute('aria-label', A.t('close'));
+      x.appendChild(A.icon('close'));
+      x.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        container.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+        container.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      });
+      sheet.appendChild(x);
+    }
     if (kind === 'audio' || kind === 'subs') {
       sheet.querySelectorAll('.actionSheetItemText').forEach(function (t) {
         if (!t.getAttribute('title')) { t.setAttribute('title', t.textContent); }
