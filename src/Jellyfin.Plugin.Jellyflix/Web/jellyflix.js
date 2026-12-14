@@ -823,6 +823,7 @@
       if (!brand) {
         brand = el('a', 'nf-brand');
         brand.href = '#/home';
+        brand.addEventListener('click', goHome);
       }
       brand.setAttribute('data-key', key);
       buildBrand(brand);
@@ -848,7 +849,7 @@
     if (brand.previousElementSibling !== back) {
       tb.insertBefore(back, brand);
     }
-    back.hidden = route() === '/home';
+    back.hidden = isHomeTab0();
     var nav = tb.querySelector(':scope > .nf-nav');
     if (!nav || nav.getAttribute('data-key') !== key) {
       if (nav) {
@@ -929,6 +930,9 @@
       a.setAttribute('data-key', tabKey);
       a.appendChild(icon(iconName));
       a.appendChild(el('span', null, label));
+      if (tabKey === 'home') {
+        a.addEventListener('click', goHome);
+      }
       bar.appendChild(a);
     }
     tab('#/home', 'home', t('home'), 'home');
@@ -993,6 +997,31 @@
     if (px > 0) {
       root.style.setProperty('--amb-top-px', px + 'px');
     }
+  }
+
+  /* Home is tab 0 of #/home; "My List" is tab 1 of the same page, and the web
+     client keeps the active tab when the hash goes back to plain #/home. */
+  function isHomeTab0() {
+    return route() === '/home' && (hashParams().get('tab') || '0') === '0';
+  }
+
+  function goHome(e) {
+    if (e) {
+      e.preventDefault();
+    }
+    if (route() === '/home') {
+      var tab0 = document.querySelector('.homePage:not(.hide) ~ * .emby-tab-button[data-index="0"], .emby-tab-button[data-index="0"]');
+      if (tab0) {
+        tab0.click();
+      }
+      if (location.hash !== '#/home') {
+        history.replaceState(history.state, '', '#/home');
+      }
+      window.scrollTo(0, 0);
+      schedule();
+      return;
+    }
+    location.hash = '#/home';
   }
 
   function updateChrome() {

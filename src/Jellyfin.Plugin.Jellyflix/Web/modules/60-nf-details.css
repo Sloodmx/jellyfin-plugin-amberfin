@@ -965,3 +965,34 @@ html.jellyflix .itemDetailPage.amb-nf .mainDetailButtons .detailButton.btnPlayst
     font-size: 14px;
   }
 }
+
+/* Person cards: no hover zoom (the row clips the top of the circle) and the
+   "more" button centered under the avatar instead of on its left edge. */
+html.jellyflix body .personCard .cardBox,
+html.jellyflix body .personCard:hover .cardBox,
+html.jellyflix body .personCard:focus .cardBox,
+html.jellyflix body .personCard .cardBox:hover {
+  transform: none !important;
+}
+html.jellyflix body .personCard .cardImageContainer {
+  transition: filter 0.2s ease;
+}
+html.jellyflix body .personCard:hover .cardImageContainer {
+  filter: brightness(1.12);
+}
+html.jellyflix body .personCard .cardScalable {
+  box-shadow: 0 0 0 2px transparent;
+  transition: box-shadow 0.2s ease;
+}
+html.jellyflix body .personCard:hover .cardScalable,
+html.jellyflix body .personCard:focus-visible .cardScalable {
+  box-shadow: 0 0 0 2px #fff;
+}
+html.jellyflix body .personCard .cardOverlayContainer .cardOverlayButton-br,
+html.jellyflix body .personCard .cardOverlayContainer .cardOverlayButton {
+  left: 50% !important;
+  right: auto !important;
+  bottom: 6px !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+}
