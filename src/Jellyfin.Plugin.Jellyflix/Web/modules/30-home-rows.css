@@ -316,3 +316,70 @@ html.jellyflix.layout-tv .nf-card:focus .nf-card-art::after {
     transition: none;
   }
 }
+
+/* ---------- row arrows, redesigned ----------
+   A soft fade on the row edge with a round button centered on the cards.
+   Hidden until the row is hovered; full strength when the button is hovered. */
+html.jellyflix body .nf-row-wrap > .nf-row-arrow {
+  top: 0;
+  bottom: 0;
+  width: 7%;
+  min-width: 64px;
+  border-radius: 0 !important;
+  background: none !important;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+html.jellyflix body .nf-row-wrap > .nf-prev {
+  justify-content: flex-start;
+  padding-left: max(10px, 1.2%);
+  background: linear-gradient(90deg, rgba(20, 20, 20, 0.85), rgba(20, 20, 20, 0)) !important;
+}
+html.jellyflix body .nf-row-wrap > .nf-next {
+  justify-content: flex-end;
+  padding-right: max(10px, 1.2%);
+  background: linear-gradient(270deg, rgba(20, 20, 20, 0.85), rgba(20, 20, 20, 0)) !important;
+}
+html.jellyflix body .nf-row-wrap > .nf-row-arrow .material-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 30px !important;
+  transform: none;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+/* Shown only while the row is hovered (mouse users). */
+html.jellyflix.amb-mouse body .nf-row.has-prev .nf-prev,
+html.jellyflix.amb-mouse body .nf-row.has-next .nf-next {
+  opacity: 0;
+  pointer-events: none;
+}
+html.jellyflix.amb-mouse body .nf-row.has-prev:hover .nf-prev,
+html.jellyflix.amb-mouse body .nf-row.has-next:hover .nf-next,
+html.jellyflix.amb-mouse body .nf-row-arrow:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+html.jellyflix body .nf-row-wrap > .nf-row-arrow:hover .material-icons,
+html.jellyflix body .nf-row-wrap > .nf-row-arrow:focus-visible .material-icons {
+  background: #fff;
+  border-color: #fff;
+  color: #141414;
+  transform: scale(1.1);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.jellyflix body .nf-row-wrap > .nf-row-arrow,
+  html.jellyflix body .nf-row-wrap > .nf-row-arrow .material-icons {
+    transition: none;
+  }
+}

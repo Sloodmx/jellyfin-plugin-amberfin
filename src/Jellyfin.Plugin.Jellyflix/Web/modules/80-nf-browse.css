@@ -1110,3 +1110,9 @@ html.jellyflix .amb-nfb-listskel-card {
     flex-basis: calc((100% - 2 * 8px) / 2.8);
   }
 }
+
+/* Library and search grids: no red Play button over the poster (the hover
+   preview card already has Play). */
+html.jellyflix .card .cardOverlayContainer > .MuiIconButton-root {
+  display: none !important;
+}
