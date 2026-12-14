@@ -346,3 +346,15 @@ html.jellyflix body.amb-login:not(.amb-login-own-bg) #loginPage {
   position: relative;
   z-index: 1;
 }
+
+/* Phone: plain black sign-in page, no splash screen. */
+@media (max-width: 740px) {
+  html.jellyflix body.amb-login .backdropContainer,
+  html.jellyflix body.amb-login .backgroundContainer {
+    display: none !important;
+  }
+  html.jellyflix body.amb-login,
+  html.jellyflix body.amb-login:not(.amb-login-own-bg) {
+    background: #000 !important;
+  }
+}
