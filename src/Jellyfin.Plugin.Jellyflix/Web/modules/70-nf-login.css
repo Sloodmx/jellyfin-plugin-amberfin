@@ -358,3 +358,21 @@ html.jellyflix body.amb-login:not(.amb-login-own-bg) #loginPage {
     background: #000 !important;
   }
 }
+
+/* Phone: Quick Connect, Forgot password and Change server stacked and centered. */
+@media (max-width: 740px) {
+  html.jellyflix #loginPage .readOnlyContent:has(.btnQuick, .btnForgotPassword, .btnSelectServer) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px;
+    text-align: center;
+  }
+  html.jellyflix #loginPage :is(.btnQuick, .btnForgotPassword, .btnSelectServer) {
+    margin: 0 auto !important;
+    width: auto !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+}
