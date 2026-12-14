@@ -1830,3 +1830,13 @@ html.jellyflix body.amb-no-profiles #loginPage .btnManual,
 html.jellyflix body.amb-no-profiles #loginPage .btnCancel {
   display: none !important;
 }
+
+/* Setting: users cannot change their profile picture from the web client. */
+html.jellyflix.amb-hide-avatar-edit #userProfilePage #btnAddImage,
+html.jellyflix.amb-hide-avatar-edit #userProfilePage #btnDeleteImage,
+html.jellyflix.amb-hide-avatar-edit #userProfilePage #uploadImage {
+  display: none !important;
+}
+html.jellyflix.amb-hide-avatar-edit #userProfilePage .imagePlaceHolder {
+  pointer-events: none;
+}

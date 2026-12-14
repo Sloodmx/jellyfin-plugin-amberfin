@@ -232,6 +232,13 @@
                             </label>
                             <div class="fieldDescription checkboxFieldDescription">Off: always ask for username and password. On: users not hidden from the login screen appear as tiles.</div>
                         </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="HideAvatarChange" name="HideAvatarChange" type="checkbox" is="emby-checkbox" />
+                                <span>Hide the profile picture change button</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Hides the add and delete image buttons on the user profile page, so users cannot change their profile picture from the web client.</div>
+                        </div>
                     </div>
 
                     <div class="verticalSection amb-cfg-section">
@@ -263,7 +270,7 @@
         <script type="text/javascript">
             var JellyflixConfig = {
                 pluginUniqueId: '4f3b7a52-8f0e-4c7a-9a8e-5b1d2c3e4f60',
-                bools: ["ShowHero", "HeroOnPhone", "HeroTrailers", "StreamingHome", "ShowTop10", "RowMyList", "RowBecauseYouWatched", "RowNewEpisodes", "RowGenres", "HideMyMediaRow", "HoverPreview", "MyListButton", "UnwatchedDots", "EpisodeList", "SpoilerBlur", "SpoilerBlurText", "PlayerSkin", "PauseScreen", "ShowProfilePicker", "Enabled", "ShowSearchBox"],
+                bools: ["ShowHero", "HeroOnPhone", "HeroTrailers", "StreamingHome", "ShowTop10", "RowMyList", "RowBecauseYouWatched", "RowNewEpisodes", "RowGenres", "HideMyMediaRow", "HoverPreview", "MyListButton", "UnwatchedDots", "EpisodeList", "SpoilerBlur", "SpoilerBlurText", "PlayerSkin", "PauseScreen", "ShowProfilePicker", "HideAvatarChange", "Enabled", "ShowSearchBox"],
                 ints: ["HeroItemCount", "HeroIntervalSeconds", "GenreRowCount", "BrandLogoSize", "NewBadgeDays", "PauseScreenDelay"],
                 texts: ["BrandName", "BrandLogoUrl", "FeaturedTag", "FeaturedTitle", "ForgotPasswordUrl"],
                 selects: ["CardSize", "HeroSource", "LoginBackground"]

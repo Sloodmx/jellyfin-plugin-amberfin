@@ -1213,7 +1213,7 @@ html.jellyflix.layout-tv .homePage.amb-with-hero .amb-hero + .amb-top10 {
 
 /* Collapse toolbar spacer on home */
 @media (min-width: 801px) {
-  html.jellyflix body:has(.homePage.amb-with-hero:not(.hide) .amb-hero) div:has(+ main.MuiBox-root) {
+  html.jellyflix body:has(.homePage.amb-with-hero:not(.hide) .tabContent.is-active .amb-hero) div:has(+ main.MuiBox-root) {
     min-height: 0 !important;
     height: 0 !important;
   }
@@ -2063,5 +2063,24 @@ html.jellyflix .nf-back {
   }
   html.jellyflix .nf-back .material-icons {
     font-size: 26px;
+  }
+}
+
+/* Phone profile sheet: full width, flush on the tab bar, dimmed page behind. */
+@media (max-width: 799px) {
+  html.jellyflix body .nf-profile-menu.is-sheet {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: calc(56px + env(safe-area-inset-bottom, 0px)) !important;
+    margin: 0 !important;
+    padding: 18px 0 8px !important;
+    border: 0 !important;
+    border-radius: 16px 16px 0 0 !important;
+    background: #181818 !important;
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.6) !important;
+    clip-path: inset(-100vmax -100vmax 0 -100vmax);
+  }
+  html.jellyflix body .nf-profile-menu.is-sheet .nf-menu-user {
+    margin: 0 16px 8px;
   }
 }

@@ -295,7 +295,7 @@ html.jellyflix.layout-tv .amb-login-card:not(.amb-login-profiles) {
 
 /* Phone: no box, black page */
 @media (max-width: 740px) {
-  html.jellyflix body.amb-login .backdropContainer,
+  html.jellyflix body.amb-login.amb-login-own-bg .backdropContainer,
   html.jellyflix body.amb-login .amb-login-bg {
     display: none !important;
   }
@@ -330,4 +330,19 @@ html.jellyflix.layout-tv .amb-login-card:not(.amb-login-profiles) {
   html.jellyflix .amb-login-profiles #divUsers .cardText {
     font-size: 14px;
   }
+}
+
+/* Jellyfin background mode: let the server splash screen show through. */
+html.jellyflix body.amb-login:not(.amb-login-own-bg) {
+  background: transparent !important;
+}
+html.jellyflix body.amb-login:not(.amb-login-own-bg) .backgroundContainer {
+  background: transparent !important;
+}
+html.jellyflix body.amb-login:not(.amb-login-own-bg) .backdropContainer {
+  z-index: 0;
+}
+html.jellyflix body.amb-login:not(.amb-login-own-bg) #loginPage {
+  position: relative;
+  z-index: 1;
 }

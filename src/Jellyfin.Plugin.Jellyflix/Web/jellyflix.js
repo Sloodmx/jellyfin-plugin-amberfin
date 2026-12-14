@@ -96,6 +96,7 @@
     root.style.setProperty('--amb-hero-interval', Math.max(4, cfg.HeroIntervalSeconds | 0 || 9) + 's');
     root.classList.toggle('amb-hero-phone', !!cfg.HeroOnPhone);
     root.classList.toggle('amb-hide-mymedia', !!cfg.HideMyMediaRow);
+    root.classList.toggle('amb-hide-avatar-edit', !!cfg.HideAvatarChange);
     root.classList.remove('amb-size-small', 'amb-size-large');
     if (cfg.CardSize === 'Small' || cfg.CardSize === 'Large') {
       root.classList.add('amb-size-' + cfg.CardSize.toLowerCase());

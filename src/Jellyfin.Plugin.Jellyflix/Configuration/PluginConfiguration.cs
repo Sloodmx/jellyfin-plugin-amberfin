@@ -204,6 +204,12 @@ public class PluginConfiguration : BasePluginConfiguration
     public bool ShowProfilePicker { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the "add / delete image" buttons are hidden
+    /// on the user profile page, so users cannot change their profile picture from the web client.
+    /// </summary>
+    public bool HideAvatarChange { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the large library tiles row on the home page is hidden.
     /// </summary>
     public bool HideMyMediaRow { get; set; } = true;

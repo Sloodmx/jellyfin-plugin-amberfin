@@ -227,6 +227,12 @@ html.jellyflix .nf-next {
   right: 0;
   border-radius: 4px 0 0 4px;
 }
+/* Always hint that a row scrolls; full strength on hover. */
+html.jellyflix.amb-mouse .nf-row.has-prev .nf-prev,
+html.jellyflix.amb-mouse .nf-row.has-next .nf-next {
+  opacity: 0.55;
+  pointer-events: auto;
+}
 html.jellyflix.amb-mouse .nf-row.has-prev:hover .nf-prev,
 html.jellyflix.amb-mouse .nf-row.has-next:hover .nf-next {
   opacity: 1;
@@ -241,8 +247,8 @@ html.jellyflix .nf-row-arrow:hover .material-icons {
 
 /* ---------- phone: swipe, no handles ---------- */
 @media (max-width: 499px), (hover: none) {
-  html.jellyflix .nf-row-arrow,
-  html.jellyflix .nf-row-pages {
+  html.jellyflix:not(.amb-mouse) .nf-row-arrow,
+  html.jellyflix:not(.amb-mouse) .nf-row-pages {
     display: none;
   }
 }
