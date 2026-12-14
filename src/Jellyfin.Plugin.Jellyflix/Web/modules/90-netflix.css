@@ -2093,3 +2093,18 @@ html.jellyflix .nf-back .material-icons {
     margin: 0 16px 8px;
   }
 }
+
+/* Logo and back button: plain click targets (no image drag, no text selection). */
+html.jellyflix .nf-brand,
+html.jellyflix .nf-brand *,
+html.jellyflix .nf-back,
+html.jellyflix .nf-back * {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html.jellyflix .nf-brand img,
+html.jellyflix .nf-brand span,
+html.jellyflix .nf-back .material-icons {
+  pointer-events: none;
+}

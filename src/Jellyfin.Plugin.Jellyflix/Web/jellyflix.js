@@ -828,9 +828,13 @@
       brand.setAttribute('data-key', key);
       buildBrand(brand);
     }
-    if (tb.firstElementChild !== brand) {
-      tb.insertBefore(brand, tb.firstElementChild);
-    }
+    // Chromium starts an image drag on a tiny mouse move, which cancels the
+    // click: the logo must never be draggable.
+    brand.setAttribute('draggable', 'false');
+    brand.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('draggable', 'false');
+    });
+
     // The experimental layout has no back button; phones have no other way back.
     var back = tb.querySelector(':scope > .nf-back');
     if (!back) {
@@ -839,15 +843,28 @@
       back.setAttribute('aria-label', t('back'));
       back.appendChild(icon('arrow_back'));
       back.addEventListener('click', function () {
+        var before = location.hash;
         if (history.length > 1) {
           history.back();
+          // Nothing to go back to inside the app: fall back to home.
+          setTimeout(function () {
+            if (location.hash === before) {
+              goHome();
+            }
+          }, 400);
         } else {
-          location.hash = '#/home';
+          goHome();
         }
       });
     }
-    if (brand.previousElementSibling !== back) {
-      tb.insertBefore(back, brand);
+    // Order: back, brand. Only touch the DOM when it is wrong: moving a node on
+    // every pass would cancel clicks in Chromium (the press and the release
+    // must hit the same, unmoved element) and keep the observer looping.
+    if (tb.firstElementChild !== back) {
+      tb.insertBefore(back, tb.firstElementChild);
+    }
+    if (back.nextElementSibling !== brand) {
+      back.insertAdjacentElement('afterend', brand);
     }
     back.hidden = isHomeTab0();
     var nav = tb.querySelector(':scope > .nf-nav');
