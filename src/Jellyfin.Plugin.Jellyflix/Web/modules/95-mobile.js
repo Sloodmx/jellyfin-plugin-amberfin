@@ -1,0 +1,157 @@
+/* Jellyflix phone extras: edge swipe to go back, search clear button,
+   Netflix-style profile pages. */
+(function () {
+  'use strict';
+  var A = window.Jellyflix;
+  if (!A) {
+    return;
+  }
+
+  A.addStrings({
+    en: { clearSearch: 'Clear search' },
+    fr: { clearSearch: 'Effacer la recherche' },
+    de: { clearSearch: 'Suche l\u00f6schen' },
+    es: { clearSearch: 'Borrar b\u00fasqueda' }
+  });
+
+  /* ---------- edge swipe back ---------- */
+  var EDGE = 28;
+  var MIN_DX = 80;
+  var start = null;
+
+  function swipeAllowed() {
+    var r = A.route();
+    if (!A.isPhone() || r === '/home' || r === '/login' || r === '/video') {
+      return false;
+    }
+    return !document.querySelector('.dialogContainer .dialog.opened, .videoPlayerContainer:not(.hide)');
+  }
+
+  // Capture on window so the web client's own edge swipe (it opens the
+  // hidden navigation drawer) never sees the touch while Jellyflix owns the chrome.
+  window.addEventListener('touchstart', function (e) {
+    start = null;
+    if (e.touches.length !== 1 || e.touches[0].clientX > EDGE) {
+      return;
+    }
+    if (document.documentElement.classList.contains('nf-chrome')) {
+      e.stopPropagation();
+    }
+    if (swipeAllowed()) {
+      start = { x: e.touches[0].clientX, y: e.touches[0].clientY, at: Date.now() };
+    }
+  }, { capture: true, passive: true });
+
+  document.addEventListener('touchend', function (e) {
+    if (!start || !e.changedTouches.length) {
+      return;
+    }
+    var t = e.changedTouches[0];
+    var dx = t.clientX - start.x;
+    var dy = Math.abs(t.clientY - start.y);
+    var quick = Date.now() - start.at < 700;
+    start = null;
+    if (dx >= MIN_DX && dy < dx * 0.6 && quick) {
+      if (history.length > 1) {
+        history.back();
+      } else {
+        location.hash = '#/home';
+      }
+    }
+  }, { passive: true });
+
+  /* ---------- search: clear button ---------- */
+  function enhanceSearch() {
+    var input = document.querySelector('#searchPage:not(.hide) #searchTextInput');
+    if (!input || input.parentNode.querySelector('.jf-search-clear')) {
+      return;
+    }
+    var holder = input.parentNode;
+    holder.classList.add('jf-search-holder');
+    var clear = A.el('button', 'jf-search-clear');
+    clear.type = 'button';
+    clear.setAttribute('aria-label', A.t('clearSearch'));
+    clear.appendChild(A.icon('close'));
+    clear.addEventListener('click', function () {
+      input.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      if (location.hash.indexOf('query=') > 0) {
+        location.hash = '#/search';
+      }
+      input.focus();
+    });
+    var sync = function () {
+      clear.hidden = !input.value;
+    };
+    input.addEventListener('input', sync);
+    sync();
+    holder.appendChild(clear);
+    holder.style.setProperty('--jf-search-h', input.offsetHeight + 'px');
+  }
+
+  /* ---------- profile menu: avatar header ---------- */
+  function enhancePrefsMenu() {
+    var page = document.querySelector('.userPreferencesPage:not(.hide) .readOnlyContent, #myPreferencesMenuPage:not(.hide) .readOnlyContent');
+    var api = A.api();
+    if (!page || !api || page.querySelector('.jf-me')) {
+      return;
+    }
+    var title = page.querySelector('.headerUsername, .sectionTitle');
+    if (!title || document.querySelector('#userProfilePage:not(.hide)')) {
+      return;
+    }
+    var me = A.el('div', 'jf-me');
+    var av = A.el('div', 'jf-me-avatar');
+    var name = (title.textContent || '').trim();
+    av.textContent = name.charAt(0).toUpperCase();
+    api.getCurrentUser().then(function (u) {
+      if (u && u.PrimaryImageTag) {
+        av.textContent = '';
+        av.style.backgroundImage = 'url("' + api.getUserImageUrl(u.Id, { type: 'Primary', tag: u.PrimaryImageTag, height: 240 }) + '")';
+      }
+    }).catch(function () { /* initial stays */ });
+    me.appendChild(av);
+    me.appendChild(A.el('div', 'jf-me-name', name));
+    page.insertBefore(me, page.firstChild);
+    title.classList.add('jf-me-title');
+  }
+
+  /* ---------- details: skeleton while the page loads ---------- */
+  var skel = null;
+  var skelSince = 0;
+  function detailsReady() {
+    var p = document.querySelector('.itemDetailPage:not(.hide)');
+    return !!(p && p.querySelector('.itemName, .amb-nf-title, .detailPageContent .nameContainer'));
+  }
+  function updateDetailsSkeleton() {
+    var want = A.route() === '/details' && !detailsReady() && Date.now() - skelSince < 15000;
+    if (want && !skel) {
+      skel = A.el('div', 'jf-dskel');
+      skel.setAttribute('aria-hidden', 'true');
+      skel.appendChild(A.el('div', 'jf-dskel-hero amb-skeleton'));
+      var body = A.el('div', 'jf-dskel-body');
+      ['jf-dskel-title', 'jf-dskel-meta', 'jf-dskel-btn', 'jf-dskel-line', 'jf-dskel-line', 'jf-dskel-line short'].forEach(function (c) {
+        body.appendChild(A.el('div', c + ' amb-skeleton'));
+      });
+      skel.appendChild(body);
+      document.body.appendChild(skel);
+    } else if (!want && skel) {
+      skel.remove();
+      skel = null;
+    }
+  }
+
+  A.module('mobile', {
+    route: function () {
+      skelSince = Date.now();
+      updateDetailsSkeleton();
+    },
+    run: function () {
+      updateDetailsSkeleton();
+      enhanceSearch();
+      if (A.isPhone() && /^\/mypreferencesmenu/.test(A.route())) {
+        enhancePrefsMenu();
+      }
+    }
+  });
+})();

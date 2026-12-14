@@ -2,6 +2,26 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
+## [1.2.0.0] - 2026-12-14
+
+### Changed
+- The project is renamed **Jellyflix** (formerly Amberfin): assembly, API route `/Jellyflix/...` and repository. Settings are migrated automatically on the first start.
+- Phones: bigger row cards, billboard off by default, sign-in content placed lower.
+
+### Added
+- Back button in the top bar (phones and desktop) and edge swipe to go back on phones.
+- Desktop rows: arrows for any mouse user, Shift+wheel and trackpad scrolling.
+- Skeleton placeholders while My List and details pages load.
+- Search: clear button, related-title pills on one swipeable line on phones.
+- Phone profile pages: avatar header on the settings menu, centered profile page, profile sheet docked above the tab bar.
+- Setting to stop non-administrators from changing their profile picture (button hidden, upload refused server-side).
+
+### Fixed
+- Sign-in page: Jellyfin's splash screen shows behind the form; smaller logo; password managers recognise the username and password fields.
+- Phone: logo no longer overlaps the "Sign In" title; cast, crew and guest stars all use round avatars.
+- My List no longer slides under the header on desktop, and no longer shows "empty" while it is still loading.
+- Edge swipes no longer open the hidden stock navigation drawer.
+
 ## [1.1.1.0] - 2026-12-13
 
 ### Fixed

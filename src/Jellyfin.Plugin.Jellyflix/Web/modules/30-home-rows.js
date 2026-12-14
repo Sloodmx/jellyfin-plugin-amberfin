@@ -251,6 +251,19 @@
       sec.classList.toggle('has-prev', track.scrollLeft > 4);
       sec.classList.toggle('has-next', track.scrollLeft < total - 4);
     }
+    // Mouse wheel: Shift+wheel or a sideways trackpad swipe scrolls the row.
+    track.addEventListener('wheel', function (e) {
+      var dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+      if (!dx || Math.abs(dx) < Math.abs(e.shiftKey ? 0 : e.deltaY)) {
+        return;
+      }
+      var total = track.scrollWidth - track.clientWidth;
+      if ((dx < 0 && track.scrollLeft <= 0) || (dx > 0 && track.scrollLeft >= total - 1)) {
+        return;
+      }
+      e.preventDefault();
+      track.scrollLeft += dx;
+    }, { passive: false });
     track.addEventListener('scroll', function () {
       window.requestAnimationFrame(paint);
     }, { passive: true });

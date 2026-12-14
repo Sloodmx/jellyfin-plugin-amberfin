@@ -20,15 +20,18 @@ A streaming-service style skin for the Jellyfin web client, shipped as a server 
 - **Hover mini card** (desktop): the card expands with backdrop, details and quick actions (play, My List, watched).
 - **Details page**: title logo over the backdrop, quality chips (4K, HDR, Dolby Vision, Atmos, 5.1, CC), "Play S1:E4" on series, redesigned episode list with optional spoiler blur.
 - **Player**: restyled controls, skip button and next-episode card, pause screen with title and summary.
-- **Sign-in page**: centered Netflix-like form, optional external "Forgot password" link.
-- **Phone and TV layouts**: stacked details and full-width Play on phones; remote-friendly focus on TVs; honours reduced motion.
+- **Sign-in page**: centered Netflix-like form over Jellyfin's splash screen, works with password managers (named, autofill-friendly fields), optional external "Forgot password" link.
+- **Phone and TV layouts**: stacked details and full-width Play on phones, back button and edge swipe to go back, Netflix-style profile pages, round cast avatars; remote-friendly focus on TVs; honours reduced motion.
+- **Navigation**: back button in the top bar, row arrows and Shift+wheel / trackpad scrolling on desktop, skeleton placeholders while My List and details pages load.
+- **Profile pictures**: an optional setting stops non-administrators from changing their picture (button hidden and the upload refused by the server).
 
 The plugin never edits files on disk: disabling or uninstalling it gives the stock web client back at the next page load.
 
 ## Compatibility
 
 - Jellyfin **12.4** (target ABI `12.4.0.0`, .NET 10).
-- Only the **web client** served by Jellyfin is restyled (browsers, and apps that embed it such as Jellyfin Media Player). Native apps (Android, Android TV, iOS, Roku, Samsung, LG...) draw their own interface and are not affected.
+- Only the **web client** served by Jellyfin is restyled: browsers, and the official apps that embed it (Jellyfin for Android, Jellyfin for iOS, Jellyfin Media Player). Fully native apps (Android TV, Swiftfin, Roku, Samsung, LG...) draw their own interface and are not affected.
+- Upgrading from **Amberfin** (the former name, up to 1.1.1.0): settings are carried over automatically on the first start; the old `Amberfin_*` plugin folder can then be deleted.
 
 ## Install
 
@@ -62,7 +65,7 @@ Dashboard > Plugins > Jellyflix. Changes apply at the next page load (F5), no re
 | Poster size | Medium | Size of the cards in rows and libraries. |
 | **Home** | | |
 | Billboard | on | Large featured title at the top of the home page. |
-| Billboard on phones too | on | Poster-style billboard card with Play and My List on screens 800 px wide or less. |
+| Billboard on phones too | off | Poster-style billboard card with Play and My List on screens 800 px wide or less. |
 | Billboard items | Recently added | Where the billboard picks its titles. |
 | Number of billboard items | `8` | How many titles the billboard rotates through. |
 | Seconds per billboard item | `9` | Delay before the billboard moves to the next title. |
@@ -93,6 +96,7 @@ Dashboard > Plugins > Jellyflix. Changes apply at the next page load (F5), no re
 | Background | Jellyfin default | The poster wall shows random posters to visitors who are not signed in (ratings above 13 are skipped). Off by default. |
 | Forgot password link | empty | Optional https:// page (for example an LDAP self-service portal). Empty keeps Jellyfin's own reset flow. |
 | Show account tiles (Who's watching) | off | Off: always ask for username and password. On: users not hidden from the login screen appear as tiles. |
+| Hide the profile picture change button | off | Hides the add/delete image buttons on the profile page and makes the server refuse picture uploads from non-administrators. |
 | **Advanced** | | |
 | Enable the skin | on | Turn off to get the stock web client back without uninstalling. |
 | Search in the header | on | Search icon in the top bar that opens a search field. |

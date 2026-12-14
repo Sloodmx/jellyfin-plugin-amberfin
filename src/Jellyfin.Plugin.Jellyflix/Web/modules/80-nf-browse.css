@@ -1083,3 +1083,30 @@ html.jellyflix.amb-r-search .amb-explore,
 html.jellyflix.amb-r-search [class*='nfb-explore'] {
   padding-left: 4% !important;
 }
+
+/* My List: placeholder rows while the native sections load. */
+html.jellyflix .amb-nfb-listskel {
+  padding-top: 24px;
+}
+html.jellyflix .amb-nfb-listskel-title {
+  width: 140px;
+  height: 20px;
+  margin: 8px 0 14px;
+  border-radius: 4px;
+}
+html.jellyflix .amb-nfb-listskel-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+html.jellyflix .amb-nfb-listskel-card {
+  flex: 0 0 calc((100% - 6 * 8px) / 7.3);
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+}
+@media (max-width: 799px) {
+  html.jellyflix .amb-nfb-listskel-card {
+    flex-basis: calc((100% - 2 * 8px) / 2.8);
+  }
+}

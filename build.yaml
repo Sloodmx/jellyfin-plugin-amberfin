@@ -1,7 +1,7 @@
 ---
 name: "Jellyflix"
 guid: "4f3b7a52-8f0e-4c7a-9a8e-5b1d2c3e4f60"
-version: "1.1.1.0"
+version: "1.2.0.0"
 targetAbi: "12.4.0.0"
 framework: "net10.0"
 overview: "Streaming-style skin for the Jellyfin web client, adapted from StreamFlix"
@@ -16,4 +16,4 @@ owner: "Sloodmx"
 artifacts:
   - "Jellyfin.Plugin.Jellyflix.dll"
 changelog: >
-  1.1.1.0: Fixes overlapping buttons on TV, a stale "Play S2:E2" label on films, and a less templated look.
+  1.2.0.0: Renamed to Jellyflix (settings migrated), back button and swipe back, splash screen on the sign-in page, password manager support, loading skeletons, phone profile pages, optional profile picture lock.

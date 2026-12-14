@@ -341,33 +341,70 @@
      Wait until the sections have settled (all hidden for 800 ms) so the
      message never flashes while the rows are still loading.
      --------------------------------------------------------------------- */
-  var listEmptySince = 0;
+  // Ask the server whether the list is empty instead of guessing from the
+  // native sections, which stay hidden while they load.
+  var listCount = null;
+  var listFetching = false;
+  function fetchListCount() {
+    var api = A.api();
+    if (listFetching || !api) {
+      return;
+    }
+    listFetching = true;
+    api.getItems(api.getCurrentUserId(), { IsFavorite: true, Recursive: true, Limit: 1, EnableTotalRecordCount: true })
+      .then(function (r) {
+        listCount = (r && r.TotalRecordCount) || 0;
+      }, function () {
+        listCount = 1;
+      })
+      .then(function () {
+        listFetching = false;
+        A.schedule();
+      });
+  }
+
+  function listSkeleton() {
+    var sk = A.el('div', 'amb-nfb-listskel padded-left padded-right');
+    sk.setAttribute('aria-hidden', 'true');
+    for (var r = 0; r < 2; r++) {
+      sk.appendChild(A.el('div', 'amb-nfb-listskel-title amb-skeleton'));
+      var row = A.el('div', 'amb-nfb-listskel-row');
+      for (var i = 0; i < 7; i++) {
+        row.appendChild(A.el('div', 'amb-nfb-listskel-card amb-skeleton'));
+      }
+      sk.appendChild(row);
+    }
+    return sk;
+  }
+
   function runMyList() {
     var tab = document.querySelector('.homePage:not(.hide) .tabContent.is-active');
     if (!tab) {
       return;
     }
+    if (listCount === null) {
+      fetchListCount();
+    }
     var sections = tab.querySelectorAll('.sections > .verticalSection');
-    var msg = tab.querySelector('.amb-nfb-listempty');
-    var empty = sections.length > 0 && Array.prototype.every.call(sections, function (s) {
-      return s.classList.contains('hide');
+    var anyShown = Array.prototype.some.call(sections, function (s) {
+      return !s.classList.contains('hide');
     });
-    if (!empty) {
-      listEmptySince = 0;
+    var msg = tab.querySelector('.amb-nfb-listempty');
+    var skel = tab.querySelector('.amb-nfb-listskel');
+    if (anyShown || listCount === 0) {
+      if (skel) {
+        skel.remove();
+      }
+    } else if (!skel) {
+      tab.appendChild(listSkeleton());
+    }
+    if (listCount !== 0 || anyShown) {
       if (msg) {
         msg.remove();
       }
       return;
     }
     if (msg) {
-      return;
-    }
-    if (!listEmptySince) {
-      listEmptySince = Date.now();
-      setTimeout(A.schedule, 850);
-      return;
-    }
-    if (Date.now() - listEmptySince < 800) {
       return;
     }
     msg = A.el('div', 'amb-nfb-listempty padded-left padded-right');
@@ -382,7 +419,7 @@
     route: function (route) {
       setRouteClasses(route);
       lastSearchQ = null;
-      listEmptySince = 0;
+      listCount = null;
       if (route === '/search') {
         /* the header search box animates open after navigation */
         setTimeout(A.schedule, 450);

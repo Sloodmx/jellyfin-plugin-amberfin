@@ -2042,27 +2042,36 @@ html.jellyflix .amb-login-brand.has-logo .amb-login-name {
   display: none;
 }
 
-/* Back button (the experimental layout has none): phone only. */
+/* Back button (the experimental layout has none): every size, hidden on home. */
 html.jellyflix .nf-back {
   display: none;
 }
+html.jellyflix .MuiToolbar-root > .nf-back:not([hidden]) {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  margin: 0 8px 0 -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+html.jellyflix .MuiToolbar-root > .nf-back:hover,
+html.jellyflix .MuiToolbar-root > .nf-back:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+}
+html.jellyflix .nf-back .material-icons {
+  font-size: 26px;
+}
 @media (max-width: 799px) {
   html.jellyflix .MuiToolbar-root > .nf-back:not([hidden]) {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
     margin: 0 4px 0 -8px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: #fff;
-    cursor: pointer;
-  }
-  html.jellyflix .nf-back .material-icons {
-    font-size: 26px;
   }
 }
 
