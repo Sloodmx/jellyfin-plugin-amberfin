@@ -1,12 +1,20 @@
 [
   {
     "guid": "4f3b7a52-8f0e-4c7a-9a8e-5b1d2c3e4f60",
-    "name": "Amberfin",
+    "name": "Jellyflix",
     "description": "Restyles the Jellyfin web client like a streaming service (visual language adapted from StreamFlix): top navigation, billboard, 16:9 rows with hover previews, Top 10, redesigned details, sign-in page and player.",
     "overview": "Streaming-style skin for the Jellyfin web client",
     "owner": "Sloodmx",
     "category": "General",
     "versions": [
+      {
+        "version": "1.2.0.0",
+        "changelog": "See https://github.com/Sloodmx/jellyfin-plugin-jellyflix/releases/tag/v1.2.0.0",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/Sloodmx/jellyfin-plugin-jellyflix/releases/download/v1.2.0.0/jellyflix_1.2.0.0.zip",
+        "checksum": "feb7ae3222ba8d9d89fc92bd4a00e35a",
+        "timestamp": "2026-12-14T02:55:07Z"
+      },
       {
         "version": "1.1.1.0",
         "changelog": "See https://github.com/Sloodmx/jellyfin-plugin-amberfin/releases/tag/v1.1.1.0",
