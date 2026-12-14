@@ -23,7 +23,7 @@ def main() -> None:
     # Refresh the listing text on every release so the catalog never shows a stale description.
     plugin.update(
         {
-            "name": "Amberfin",
+            "name": "Jellyflix",
             "description": "Restyles the Jellyfin web client like a streaming service (visual language adapted from StreamFlix): top navigation, "
             "billboard, 16:9 rows with hover previews, Top 10, redesigned details, sign-in page and player.",
             "overview": "Streaming-style skin for the Jellyfin web client",
@@ -37,7 +37,7 @@ def main() -> None:
         0,
         {
             "version": version,
-            "changelog": f"See https://github.com/Sloodmx/jellyfin-plugin-amberfin/releases/tag/v{version}",
+            "changelog": f"See https://github.com/Sloodmx/jellyfin-plugin-jellyflix/releases/tag/v{version}",
             "targetAbi": target_abi,
             "sourceUrl": url,
             "checksum": checksum,

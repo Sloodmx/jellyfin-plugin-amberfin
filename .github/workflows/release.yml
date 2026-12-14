@@ -24,14 +24,14 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
       - name: Build
         run: |
-          dotnet build src/Jellyfin.Plugin.Amberfin -c Release -o out \
+          dotnet build src/Jellyfin.Plugin.Jellyflix -c Release -o out \
             -p:AssemblyVersion=${{ steps.v.outputs.version }} -p:FileVersion=${{ steps.v.outputs.version }}
-          dotnet test tests/Jellyfin.Plugin.Amberfin.Tests -c Release
+          dotnet test tests/Jellyfin.Plugin.Jellyflix.Tests -c Release
       - name: Package
         id: pkg
         run: |
-          ZIP="amberfin_${{ steps.v.outputs.version }}.zip"
-          mkdir pkg && cp out/Jellyfin.Plugin.Amberfin.dll pkg/
+          ZIP="jellyflix_${{ steps.v.outputs.version }}.zip"
+          mkdir pkg && cp out/Jellyfin.Plugin.Jellyflix.dll pkg/
           (cd pkg && zip -q "../$ZIP" *)
           echo "zip=$ZIP" >> "$GITHUB_OUTPUT"
           echo "md5=$(md5sum "$ZIP" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
@@ -40,7 +40,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" "${{ steps.pkg.outputs.zip }}" \
-            --title "Amberfin $GITHUB_REF_NAME" --generate-notes
+            --title "Jellyflix $GITHUB_REF_NAME" --generate-notes
       - name: Update manifest
         env:
           VERSION: ${{ steps.v.outputs.version }}

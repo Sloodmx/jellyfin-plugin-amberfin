@@ -1,0 +1,1085 @@
+/* Jellyflix module: nf-browse
+   Library / list / search / person pages, menus, dialogs, toasts, spinner,
+   scrollbars, and a readable dark pass on preferences and dashboard. */
+
+/* =========================================================================
+   1. Loading spinner: a single Netflix red ring
+   ========================================================================= */
+html.jellyflix .mdl-spinner.mdlSpinnerActive,
+html.jellyflix .docspinner.mdlSpinnerActive {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  box-sizing: border-box;
+  border: 3px solid #e50914;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: amb-nfb-spin 0.9s linear infinite;
+}
+html.jellyflix .mdl-spinner .mdl-spinner__layer {
+  display: none;
+}
+html.jellyflix .MuiCircularProgress-root {
+  color: #e50914 !important;
+}
+@keyframes amb-nfb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.jellyflix .mdl-spinner.mdlSpinnerActive {
+    animation-duration: 2.4s;
+  }
+}
+
+/* =========================================================================
+   2. Scrollbars: thin, dark, invisible until hovered on the page
+   ========================================================================= */
+html.jellyflix {
+  scrollbar-color: #4d4d4d #141414;
+}
+html.jellyflix ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+html.jellyflix ::-webkit-scrollbar-track {
+  background: transparent;
+}
+html.jellyflix ::-webkit-scrollbar-thumb {
+  background: #4d4d4d;
+  border: 2px solid #141414;
+  border-radius: 6px;
+}
+html.jellyflix ::-webkit-scrollbar-thumb:hover {
+  background: #808080;
+}
+html.jellyflix ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* =========================================================================
+   3. Action sheets, context menus, MUI menus
+   ========================================================================= */
+html.jellyflix .actionSheet:not(.actionsheet-fullscreen),
+html.jellyflix .MuiMenu-paper,
+html.jellyflix .MuiPopover-paper {
+  background: rgba(0, 0, 0, 0.92) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+  color: #e5e5e5 !important;
+}
+html.jellyflix .actionSheet.actionsheet-fullscreen {
+  background: #141414 !important;
+  border: 0;
+  border-radius: 0 !important;
+}
+html.jellyflix .actionSheetContent {
+  padding: 6px 0;
+}
+html.jellyflix .actionSheetMenuItem {
+  border-radius: 0 !important;
+  padding: 0 20px 0 16px !important;
+  min-height: 40px;
+  color: #e5e5e5;
+}
+html.jellyflix .actionSheetMenuItem .actionSheetItemText,
+html.jellyflix .MuiMenuItem-root {
+  font-size: 14px !important;
+  font-weight: 500;
+}
+html.jellyflix .actionSheetMenuItem .actionsheetMenuItemIcon,
+html.jellyflix .MuiMenuItem-root .MuiListItemIcon-root {
+  color: #bcbcbc !important;
+  font-size: 20px;
+}
+html.jellyflix .actionSheetMenuItem:hover,
+html.jellyflix .actionSheetMenuItem:focus,
+html.jellyflix .MuiMenuItem-root:hover,
+html.jellyflix .MuiMenuItem-root.Mui-focusVisible {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff;
+  outline: 0;
+}
+html.jellyflix .actionSheetMenuItem:hover .actionsheetMenuItemIcon,
+html.jellyflix .actionSheetMenuItem:focus .actionsheetMenuItemIcon {
+  color: #fff !important;
+}
+html.jellyflix .MuiMenuItem-root.Mui-selected {
+  background: transparent !important;
+  color: #fff;
+  font-weight: 700;
+}
+html.jellyflix .MuiMenuItem-root.Mui-selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: #e50914;
+}
+html.jellyflix .actionsheetDivider,
+html.jellyflix .MuiDivider-root {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  margin: 6px 0 !important;
+}
+html.jellyflix .actionSheetTitle,
+html.jellyflix .actionSheetText {
+  color: #fff;
+  padding: 0 16px;
+}
+html.jellyflix .actionSheetScroller {
+  scrollbar-width: thin;
+}
+html.jellyflix .dialogBackdrop,
+html.jellyflix .MuiBackdrop-root:not(.MuiBackdrop-invisible) {
+  background: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: none !important;
+}
+html.jellyflix .dialogBackdropOpened {
+  opacity: 1 !important;
+}
+
+/* =========================================================================
+   4. Dialogs (confirm, prompt, editors)
+   ========================================================================= */
+html.jellyflix .dialog:not(.dialog-fullscreen):not(.actionSheet),
+html.jellyflix .MuiDialog-paper {
+  background: #181818 !important;
+  background-image: none !important;
+  color: #e5e5e5 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.75) !important;
+}
+html.jellyflix .dialog.dialog-fullscreen,
+html.jellyflix .dialog.dialog-fullscreen-lowres {
+  background: #141414 !important;
+}
+html.jellyflix .formDialogHeader {
+  background: #181818 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+html.jellyflix .formDialogHeaderTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+html.jellyflix .formDialogFooter {
+  background: #181818 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+html.jellyflix .dialog .button-submit,
+html.jellyflix .dialog .button-delete,
+html.jellyflix .dialog .raised.btnSubmit,
+html.jellyflix .formDialogFooter .button-submit {
+  background: #fff !important;
+  color: #000 !important;
+  border-radius: 4px !important;
+  font-weight: 700;
+}
+html.jellyflix .dialog .button-submit:hover,
+html.jellyflix .dialog .button-delete:hover,
+html.jellyflix .formDialogFooter .button-submit:hover {
+  background: rgba(255, 255, 255, 0.75) !important;
+}
+html.jellyflix .dialog .button-cancel,
+html.jellyflix .dialog .raised:not(.button-submit):not(.btnSubmit):not(.button-delete) {
+  background: rgba(109, 109, 110, 0.7) !important;
+  color: #fff !important;
+  border-radius: 4px !important;
+}
+html.jellyflix .MuiDialogTitle-root {
+  color: #fff;
+  font-weight: 700;
+}
+html.jellyflix .MuiDialogContentText-root {
+  color: #bcbcbc !important;
+}
+
+/* =========================================================================
+   5. Toasts: Netflix uses a plain white bar with black text
+   ========================================================================= */
+html.jellyflix .toastContainer {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%);
+  align-items: center;
+  padding: 0 16px 32px !important;
+}
+html.jellyflix .toast {
+  min-width: 0;
+  max-width: min(560px, calc(100vw - 32px));
+  background: #fff !important;
+  color: #000 !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5) !important;
+  padding: 12px 20px !important;
+  font-size: 15px !important;
+  font-weight: 600;
+  margin: 4px auto !important;
+}
+html.jellyflix .MuiSnackbarContent-root,
+html.jellyflix .MuiAlert-root {
+  background: #fff !important;
+  color: #000 !important;
+  border-radius: 4px !important;
+}
+
+/* =========================================================================
+   6. Library pages (React toolbar in the app bar + legacy pages)
+   ========================================================================= */
+
+/* The alphabet picker has no Netflix equivalent. */
+html.jellyflix .alphaPicker,
+html.jellyflix .alphaPicker-fixed-right,
+html.jellyflix [class*='alphaPicker-fixed'] {
+  display: none !important;
+}
+html.jellyflix .libraryPage .itemsContainer.vertical-wrap,
+html.jellyflix.amb-r-library .itemsContainer.vertical-wrap {
+  padding-right: var(--amb-gutter) !important;
+}
+
+/* Netflix-style cards on library and search pages */
+html.jellyflix.amb-r-library .cardBox,
+html.jellyflix.amb-r-search .cardBox {
+  border-radius: 6px !important;
+  overflow: hidden;
+  background: #1f1f1f !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+html.jellyflix.amb-r-library .card:focus .cardBox,
+html.jellyflix.amb-r-library .card:hover .cardBox,
+html.jellyflix.amb-r-search .card:focus .cardBox,
+html.jellyflix.amb-r-search .card:hover .cardBox {
+  transform: scale(1.04) translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+html.jellyflix.amb-r-library .cardOverlayContainer,
+html.jellyflix.amb-r-search .cardOverlayContainer {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.17) 0%, rgba(0, 0, 0, 0.85) 100%) !important;
+  border-radius: 6px;
+}
+html.jellyflix.amb-r-library .cardOverlayFab-primary,
+html.jellyflix.amb-r-search .cardOverlayFab-primary {
+  background-color: #e50914 !important;
+  color: #fff !important;
+}
+/* Progress bar: thin Netflix red */
+html.jellyflix.amb-r-library .itemProgressBar,
+html.jellyflix.amb-r-search .itemProgressBar {
+  height: 3px !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-radius: 2px;
+}
+html.jellyflix.amb-r-library .itemProgressBarForeground,
+html.jellyflix.amb-r-search .itemProgressBarForeground {
+  background: #e50914 !important;
+  border-radius: 2px;
+}
+/* Card text: title at bottom, left-aligned */
+html.jellyflix.amb-r-library .cardFooter,
+html.jellyflix.amb-r-search .cardFooter {
+  padding: 0 8px 8px 8px;
+  text-align: left;
+}
+html.jellyflix.amb-r-library .cardText,
+html.jellyflix.amb-r-search .cardText {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Wide/backdrop cards (16:9): title overlaid at bottom-left */
+html.jellyflix.amb-r-library .backdropCard .cardOverlayContainer,
+html.jellyflix.amb-r-library .smallBackdropCard .cardOverlayContainer,
+html.jellyflix.amb-r-search .backdropCard .cardOverlayContainer,
+html.jellyflix.amb-r-search .smallBackdropCard .cardOverlayContainer {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.86) 100%);
+}
+html.jellyflix.amb-r-library .backdropCard .cardFooter,
+html.jellyflix.amb-r-library .smallBackdropCard .cardFooter,
+html.jellyflix.amb-r-search .backdropCard .cardFooter,
+html.jellyflix.amb-r-search .smallBackdropCard .cardFooter {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 0;
+}
+/* Poster cards on library/search: hide footer caption on small screens, show on desktop */
+html.jellyflix.amb-r-library .itemsContainer.vertical-wrap .portraitCard .cardFooter,
+html.jellyflix.amb-r-search .itemsContainer.vertical-wrap .portraitCard .cardFooter {
+  padding: 0 4px 6px 4px;
+}
+
+html.jellyflix .amb-nfb-libbar {
+  min-height: 56px !important;
+  gap: 12px;
+  padding-left: var(--amb-gutter) !important;
+  padding-right: var(--amb-gutter) !important;
+  flex-wrap: wrap;
+}
+/* Page title + view switcher: "Films  [Genres v]" */
+html.jellyflix .amb-nfb-libbar > .MuiButton-root:first-child {
+  padding: 0 !important;
+  min-width: 0;
+  background: transparent !important;
+  color: #fff !important;
+  text-transform: none;
+}
+html.jellyflix .amb-nfb-libbar > .MuiButton-root:first-child .MuiTypography-h2 {
+  font-size: clamp(24px, 2.6vw, 38px) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0;
+  line-height: 1.2;
+  color: #fff;
+}
+html.jellyflix .amb-nfb-libbar > .MuiButton-root:first-child .MuiButton-endIcon {
+  margin-left: 14px;
+  padding: 2px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 2px;
+  background: #000;
+}
+html.jellyflix .amb-nfb-libbar > .MuiButton-root:first-child:hover .MuiButton-endIcon,
+html.jellyflix .amb-nfb-libbar > .MuiButton-root:first-child.Mui-focusVisible .MuiButton-endIcon {
+  background: rgba(255, 255, 255, 0.1);
+}
+html.jellyflix .amb-nfb-libbar > .MuiButton-root:first-child.Mui-focusVisible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+/* Item count: quiet grey text instead of a pill */
+html.jellyflix .amb-nfb-libbar .MuiChip-root {
+  background: transparent !important;
+  color: #808080 !important;
+  height: auto;
+  border: 0;
+}
+html.jellyflix .amb-nfb-libbar .MuiChip-label {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+/* Play all (white) + shuffle (grey) */
+html.jellyflix .amb-nfb-libbar .MuiButtonGroup-contained {
+  box-shadow: none !important;
+  gap: 8px;
+}
+html.jellyflix .amb-nfb-libbar .MuiButtonGroup-contained .MuiButton-root {
+  border: 0 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  min-height: 36px;
+  padding: 4px 16px;
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: none;
+}
+html.jellyflix .amb-nfb-libbar .MuiButtonGroup-contained .MuiButton-root:first-child {
+  background: #fff !important;
+  color: #000 !important;
+}
+html.jellyflix .amb-nfb-libbar .MuiButtonGroup-contained .MuiButton-root:first-child:hover {
+  background: rgba(255, 255, 255, 0.75) !important;
+}
+html.jellyflix .amb-nfb-libbar .MuiButtonGroup-contained .MuiButton-root:not(:first-child) {
+  background: rgba(109, 109, 110, 0.7) !important;
+  color: #fff !important;
+  min-width: 44px;
+  padding: 4px 10px;
+}
+html.jellyflix .amb-nfb-libbar .MuiButtonGroup-contained .MuiButton-root:not(:first-child):hover {
+  background: rgba(109, 109, 110, 0.4) !important;
+}
+html.jellyflix .amb-nfb-libbar .MuiButtonGroup-contained .MuiButton-root.Mui-disabled {
+  opacity: 0.4;
+}
+html.jellyflix .amb-nfb-libbar .MuiButtonGroup-contained .MuiButton-root.Mui-focusVisible,
+html.jellyflix .amb-nfb-libbar .MuiButtonGroup-text .MuiButton-root.Mui-focusVisible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+/* Filter / sort / view / paging: plain white icons, no dividers */
+html.jellyflix .amb-nfb-libbar .MuiButtonGroup-text .MuiButton-root {
+  border: 0 !important;
+  color: #e5e5e5 !important;
+  min-width: 40px;
+  border-radius: 4px !important;
+}
+html.jellyflix .amb-nfb-libbar .MuiButtonGroup-text .MuiButton-root:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+}
+html.jellyflix .amb-nfb-libbar .MuiButtonGroup-text .MuiButton-root.Mui-disabled {
+  color: #4d4d4d !important;
+}
+html.jellyflix .amb-nfb-libbar .MuiBadge-dot {
+  background: #e50914 !important;
+}
+
+/* Legacy library pages (TV layout, #/list): tabs as Netflix text links */
+html.jellyflix.amb-r-library .emby-tab-button {
+  color: #bcbcbc !important;
+  font-weight: 500;
+  text-transform: none;
+  background: transparent !important;
+}
+html.jellyflix.amb-r-library .emby-tab-button-active {
+  color: #fff !important;
+  font-weight: 700;
+}
+html.jellyflix.amb-r-library .emby-tab-button-active::after {
+  background: #e50914;
+}
+html.jellyflix .flex.align-items-center.justify-content-center.flex-wrap-wrap.padded-top.padded-left.padded-right.padded-bottom.focuscontainer-x,
+html.jellyflix.amb-r-library .listTopPaging {
+  justify-content: flex-start !important;
+}
+html.jellyflix.amb-r-library .btnSort,
+html.jellyflix.amb-r-library .btnFilter,
+html.jellyflix.amb-r-library .btnNewCollection,
+html.jellyflix.amb-r-library .btnMore {
+  color: #e5e5e5 !important;
+  border-radius: 4px;
+}
+html.jellyflix.amb-r-library .btnSort:hover,
+html.jellyflix.amb-r-library .btnFilter:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Empty library / list */
+html.jellyflix .noItemsMessage {
+  color: #bcbcbc;
+  font-size: 16px;
+}
+
+/* My List empty state */
+html.jellyflix .amb-nfb-listempty {
+  padding-top: 24vh;
+  text-align: center;
+}
+html.jellyflix .amb-nfb-listempty-title {
+  margin: 0 0 8px;
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 700;
+  color: #fff;
+}
+html.jellyflix .amb-nfb-listempty-hint {
+  margin: 0;
+  font-size: 15px;
+  color: #808080;
+}
+
+/* =========================================================================
+   7. Search page
+   ========================================================================= */
+html.jellyflix .amb-nfb-search .searchFields {
+  padding-top: 8px;
+}
+html.jellyflix .amb-nfb-search.amb-nfb-hdrsearch .searchFields {
+  display: none !important;
+}
+html.jellyflix .amb-nfb-search.amb-nfb-hdrsearch .searchResults,
+html.jellyflix .amb-nfb-search.amb-nfb-hdrsearch .searchSuggestions {
+  margin-top: 16px;
+}
+html.jellyflix .amb-nfb-search .searchFieldsInner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+html.jellyflix .amb-nfb-search .searchfields-txtSearch {
+  background: #000 !important;
+  border: 1px solid #808080 !important;
+  border-radius: 2px !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  height: 44px;
+  padding: 0 14px !important;
+}
+html.jellyflix .amb-nfb-search .searchfields-txtSearch:focus {
+  border-color: #fff !important;
+  box-shadow: none !important;
+}
+html.jellyflix .amb-nfb-search .searchfields-icon {
+  color: #bcbcbc;
+}
+html.jellyflix .amb-nfb-search .searchResults .verticalSection {
+  margin-bottom: 16px;
+}
+html.jellyflix .amb-nfb-search .searchResults .sectionTitle {
+  font-size: clamp(18px, 1.6vw, 24px) !important;
+  font-weight: 700;
+  color: #e5e5e5;
+}
+/* Bold white section titles on library grouped views */
+html.jellyflix.amb-r-library .sectionTitle,
+html.jellyflix.amb-r-library .sectionTitleTextButton {
+  font-size: clamp(18px, 1.6vw, 24px) !important;
+  font-weight: 700 !important;
+  color: #e5e5e5 !important;
+}
+/* Quiet grey count text */
+html.jellyflix.amb-r-library .sectionTitleContainer .MuiChip-root,
+html.jellyflix.amb-r-library .itemsContainer + .MuiChip-root {
+  color: #808080 !important;
+  background: transparent !important;
+  font-size: 13px;
+}
+
+/* "Explore titles related to:" */
+html.jellyflix .amb-nfb-explore {
+  display: none;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 0;
+  padding-top: 8px;
+  padding-bottom: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+html.jellyflix .amb-nfb-explore.is-ready {
+  display: flex;
+}
+html.jellyflix .amb-nfb-explore-label {
+  color: #808080;
+  margin-right: 10px;
+}
+html.jellyflix .amb-nfb-explore-link {
+  color: #fff;
+  text-decoration: none;
+  padding: 0 12px;
+  border-left: 1px solid #808080;
+}
+html.jellyflix .amb-nfb-explore-label + .amb-nfb-explore-link {
+  border-left: 0;
+  padding-left: 0;
+}
+html.jellyflix .amb-nfb-explore-link:hover,
+html.jellyflix .amb-nfb-explore-link:focus-visible {
+  text-decoration: underline;
+  outline: 0;
+}
+
+/* No results */
+html.jellyflix .amb-nfb-search.amb-nfb-noresults .noItemsMessage {
+  display: none !important;
+}
+html.jellyflix .amb-nfb-empty {
+  max-width: 640px;
+  margin: 12vh auto 0;
+  color: #e5e5e5;
+  font-size: 16px;
+  line-height: 1.5;
+}
+html.jellyflix .amb-nfb-empty-title {
+  margin: 0 0 16px;
+  font-size: 17px;
+  color: #fff;
+}
+html.jellyflix .amb-nfb-empty-label {
+  margin: 0 0 6px;
+}
+html.jellyflix .amb-nfb-empty ul {
+  margin: 0;
+  padding-left: 40px;
+}
+html.jellyflix .amb-nfb-empty li {
+  margin: 2px 0;
+}
+
+/* Blank search: popular searches grid replaces the link list */
+html.jellyflix .searchSuggestions.amb-nfb-has-popular > div:first-child,
+html.jellyflix .searchSuggestions.amb-nfb-has-popular .searchSuggestionsList {
+  display: none !important;
+}
+html.jellyflix .searchSuggestions .sectionTitle {
+  color: #e5e5e5;
+}
+html.jellyflix .amb-nfb-popular {
+  padding-top: 24px;
+  padding-bottom: 48px;
+  text-align: left;
+}
+html.jellyflix .amb-nfb-popular-title {
+  margin: 0 0 12px;
+  font-size: clamp(16px, 1.4vw, 22px);
+  font-weight: 700;
+  color: #e5e5e5;
+  text-align: left;
+}
+html.jellyflix .amb-nfb-popular-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 28px 8px;
+}
+html.jellyflix .amb-nfb-pop {
+  display: block;
+  color: #e5e5e5;
+  text-decoration: none;
+  border-radius: 4px;
+  outline: 0;
+}
+html.jellyflix .amb-nfb-pop-img {
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  background: #2f2f2f center / cover no-repeat;
+  transition: transform 0.2s var(--amb-ease);
+}
+html.jellyflix .amb-nfb-pop-name {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.jellyflix .amb-nfb-pop:hover .amb-nfb-pop-img {
+  transform: scale(1.04);
+}
+html.jellyflix .amb-nfb-pop:focus-visible .amb-nfb-pop-img,
+html.jellyflix.layout-tv .amb-nfb-pop:focus .amb-nfb-pop-img {
+  box-shadow: 0 0 0 3px #fff;
+  transform: scale(1.04);
+}
+html.jellyflix .amb-nfb-pop:focus-visible .amb-nfb-pop-name,
+html.jellyflix .amb-nfb-pop:hover .amb-nfb-pop-name {
+  color: #fff;
+}
+
+/* =========================================================================
+   8. Person / genre / studio pages
+      Hero band with big bold white name over artwork, grey subtitle line.
+      Adapted from StreamFlix (GPLv3).
+   ========================================================================= */
+html.jellyflix .amb-nfb-detail .detailRibbon .nameContainer,
+html.jellyflix .amb-nfb-detail .detailImageContainer {
+  display: none !important;
+}
+/* Keep the native itemBackdrop as the hero background */
+html.jellyflix .amb-nfb-detail .itemBackdrop {
+  display: block !important;
+  height: 280px !important;
+  min-height: 280px;
+  max-height: 280px;
+  width: 100% !important;
+  background-color: #2f2f2f !important;
+  background-size: cover !important;
+  background-position: center 20% !important;
+  border-radius: 0 !important;
+  position: relative !important;
+}
+html.jellyflix .amb-nfb-detail .itemBackdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0.45) 0%, rgba(20, 20, 20, 0.32) 48%, rgba(20, 20, 20, 0.94) 88%, #141414 100%);
+  pointer-events: none;
+}
+html.jellyflix .amb-nfb-detail .detailPageWrapperContainer {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  background: transparent !important;
+}
+html.jellyflix .amb-nfb-detail .detailPagePrimaryContainer {
+  display: block !important;
+  padding: 0 !important;
+}
+/* Hero band overlay */
+html.jellyflix .amb-nfb-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  margin-top: -172px;
+  padding: 0 var(--amb-gutter) 16px;
+  position: relative;
+  z-index: 2;
+}
+html.jellyflix .amb-nfb-photo {
+  flex: none;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #2f2f2f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #808080;
+  border: 3px solid rgba(20, 20, 20, 0.9);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+html.jellyflix .amb-nfb-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+html.jellyflix .amb-nfb-photo .material-icons {
+  font-size: 64px;
+}
+html.jellyflix .amb-nfb-headtext {
+  padding-bottom: 0;
+}
+html.jellyflix .amb-nfb-name {
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.6);
+}
+html.jellyflix .amb-nfb-sub {
+  margin-top: 8px;
+  font-size: 15px;
+  color: #bcbcbc;
+  white-space: pre;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+/* Genre and studio pages have no photo - hero band is name over backdrop */
+html.jellyflix .amb-nfb-genre .amb-nfb-head,
+html.jellyflix .amb-nfb-studio .amb-nfb-head {
+  margin-top: -142px;
+  padding-bottom: 24px;
+  gap: 0;
+}
+html.jellyflix .amb-nfb-genre .amb-nfb-name,
+html.jellyflix .amb-nfb-studio .amb-nfb-name {
+  font-size: clamp(36px, 4.4vw, 60px);
+  font-weight: 700;
+}
+html.jellyflix .amb-nfb-detail .detailRibbon {
+  background: transparent !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 0 var(--amb-gutter) 8px !important;
+  margin: 0 !important;
+  position: static !important;
+}
+html.jellyflix .amb-nfb-detail .detailRibbon .infoWrapper {
+  display: none;
+}
+html.jellyflix .amb-nfb-detail .mainDetailButtons {
+  margin: 0 !important;
+}
+html.jellyflix .amb-nfb-detail .detailPagePrimaryContent {
+  padding: 0 var(--amb-gutter) !important;
+  margin: 0 !important;
+  width: auto !important;
+}
+html.jellyflix .amb-nfb-detail .detailSectionContent {
+  max-width: 880px;
+}
+html.jellyflix .amb-nfb-detail .overview-text,
+html.jellyflix .amb-nfb-detail .overview-text p {
+  color: #bcbcbc !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+}
+html.jellyflix .amb-nfb-detail .overview-expand {
+  color: #fff;
+  font-weight: 700;
+}
+/* Birth date / place / links are already in the header or not useful */
+html.jellyflix .amb-nfb-person #itemBirthday,
+html.jellyflix .amb-nfb-person #itemBirthLocation,
+html.jellyflix .amb-nfb-person #itemDeathDate {
+  display: none !important;
+}
+html.jellyflix .amb-nfb-detail .itemExternalLinks,
+html.jellyflix .amb-nfb-detail .itemExternalLinks a {
+  color: #808080 !important;
+  font-size: 13px;
+}
+html.jellyflix .amb-nfb-detail #childrenContent .verticalSection {
+  margin-top: 24px;
+}
+html.jellyflix .amb-nfb-detail #childrenContent .sectionTitleContainer {
+  padding-left: 0;
+}
+html.jellyflix .amb-nfb-detail #childrenContent .sectionTitle {
+  font-size: clamp(16px, 1.4vw, 22px) !important;
+  font-weight: 700;
+  color: #e5e5e5;
+}
+html.jellyflix .amb-nfb-detail #childrenContent .itemsContainer {
+  padding-left: 0 !important;
+  margin-left: -0.3em;
+}
+html.jellyflix .amb-nfb-detail .detailPageSecondaryContainer {
+  padding-left: var(--amb-gutter) !important;
+  padding-right: var(--amb-gutter) !important;
+}
+
+/* =========================================================================
+   9. Preferences and admin: dark, readable, not restyled deeply
+   ========================================================================= */
+html.jellyflix.amb-r-prefs .page,
+html.jellyflix.amb-r-admin .page {
+  color: #e5e5e5;
+}
+html.jellyflix.amb-r-prefs .listItem,
+html.jellyflix.amb-r-admin .listItem {
+  border-radius: 4px;
+}
+html.jellyflix.amb-r-prefs .listItem:hover,
+html.jellyflix.amb-r-prefs .listItem:focus,
+html.jellyflix.amb-r-prefs .listItem-button:focus {
+  background: rgba(255, 255, 255, 0.08);
+  outline: 0;
+}
+html.jellyflix.amb-r-prefs .listItemIcon,
+html.jellyflix.amb-r-prefs .listItem .material-icons {
+  color: #bcbcbc;
+}
+html.jellyflix .fieldDescription,
+html.jellyflix .inputLabel,
+html.jellyflix .selectLabel,
+html.jellyflix .checkboxListLabel {
+  color: #a3a3a3 !important;
+}
+html.jellyflix.amb-r-prefs .sectionTitle,
+html.jellyflix.amb-r-prefs h2 {
+  color: #fff;
+}
+html.jellyflix .emby-select-withcolor,
+html.jellyflix .emby-input,
+html.jellyflix .emby-textarea {
+  background-color: #2f2f2f;
+  color: #fff;
+  border-color: #4d4d4d;
+}
+html.jellyflix .emby-select-withcolor option {
+  background: #181818;
+  color: #fff;
+}
+html.jellyflix .emby-checkbox:checked + span + .checkboxOutline,
+html.jellyflix .emby-checkbox:checked + .checkboxOutline {
+  background-color: #e50914 !important;
+  border-color: #e50914 !important;
+}
+html.jellyflix .emby-checkbox:focus + span + .checkboxOutline,
+html.jellyflix .emby-checkbox:focus + .checkboxOutline {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+html.jellyflix .emby-toggle:checked + .toggleOutline,
+html.jellyflix .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+  background-color: #e50914 !important;
+  opacity: 1 !important;
+}
+html.jellyflix .MuiSwitch-switchBase.Mui-checked {
+  color: #fff !important;
+}
+html.jellyflix .paperList,
+html.jellyflix .MuiPaper-root.MuiCard-root {
+  background-color: #181818 !important;
+  background-image: none !important;
+}
+html.jellyflix.amb-r-admin .MuiDrawer-paper {
+  background: #000 !important;
+  background-image: none !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+html.jellyflix.amb-r-admin .MuiListItemButton-root.Mui-selected {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+html.jellyflix.amb-r-admin .MuiListItemButton-root.Mui-selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: #e50914;
+}
+html.jellyflix.amb-r-admin .MuiAvatar-root {
+  background-color: #2f2f2f !important;
+  color: #e5e5e5 !important;
+}
+html.jellyflix.amb-r-admin .MuiListItemAvatar-root .MuiAvatar-root,
+html.jellyflix.amb-r-admin .activityLogEntry .MuiAvatar-root {
+  background-color: #2f2f2f !important;
+}
+html.jellyflix a.button-link,
+html.jellyflix.amb-r-admin .page a:not(.emby-button):not(.MuiButtonBase-root) {
+  color: #fff;
+}
+
+/* =========================================================================
+   10. Phone
+   ========================================================================= */
+@media (max-width: 800px) {
+  html.jellyflix .amb-nfb-libbar {
+    gap: 8px;
+    min-height: 48px !important;
+  }
+  html.jellyflix .amb-nfb-libbar > .MuiButton-root:first-child .MuiTypography-h2 {
+    font-size: 22px !important;
+  }
+  html.jellyflix .amb-nfb-libbar > .MuiButton-root:first-child .MuiButton-endIcon {
+    margin-left: 10px;
+  }
+  /* Netflix mobile grid: three posters per row, no captions */
+  html.jellyflix.amb-r-library .itemsContainer.vertical-wrap :is(.portraitCard, .overflowPortraitCard) .cardFooter,
+  html.jellyflix.amb-r-library .itemsContainer.vertical-wrap :is(.portraitCard, .overflowPortraitCard) .cardText {
+    display: none;
+  }
+  html.jellyflix.amb-r-library .itemsContainer.vertical-wrap :is(.portraitCard, .overflowPortraitCard) .cardBox-bottompadded {
+    padding-bottom: 0;
+    margin-bottom: 6px;
+  }
+  html.jellyflix .amb-nfb-popular-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 6px;
+  }
+  html.jellyflix .amb-nfb-head {
+    gap: 16px;
+  }
+  html.jellyflix .amb-nfb-photo {
+    width: 84px;
+    height: 84px;
+  }
+  html.jellyflix .amb-nfb-sub {
+    white-space: normal;
+    font-size: 13px;
+  }
+  html.jellyflix .amb-nfb-empty {
+    margin-top: 6vh;
+    font-size: 15px;
+  }
+  html.jellyflix .amb-nfb-empty ul {
+    padding-left: 22px;
+  }
+  html.jellyflix .toastContainer {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom)) !important;
+  }
+  html.jellyflix .amb-nfb-detail .itemBackdrop {
+    height: 180px !important;
+    min-height: 180px;
+    max-height: 180px;
+  }
+  html.jellyflix .amb-nfb-detail .amb-nfb-head {
+    margin-top: -110px;
+  }
+  html.jellyflix .amb-nfb-genre .amb-nfb-head,
+  html.jellyflix .amb-nfb-studio .amb-nfb-head {
+    margin-top: -104px;
+  }
+
+  /* Phone bottom tab bar: solid #141414, hairline top border, active white */
+  html.jellyflix.nf-chrome .nf-tabbar {
+    background: #141414 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+  html.jellyflix .nf-tab.is-active,
+  html.jellyflix .nf-tab[aria-expanded='true'] {
+    color: #fff !important;
+  }
+  /* Phone profile menu: solid near-black sheet */
+  html.jellyflix .nf-profile-menu.is-sheet {
+    background: #141414 !important;
+    border-radius: 16px 16px 0 0 !important;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.6) !important;
+  }
+}
+
+/* =========================================================================
+   11. TV layout: visible focus on grids and controls
+   ========================================================================= */
+html.jellyflix.layout-tv .amb-nfb-libbar .MuiButton-root:focus,
+html.jellyflix.layout-tv .emby-tab-button:focus,
+html.jellyflix.layout-tv .amb-nfb-explore-link:focus {
+  outline: 3px solid #fff !important;
+  outline-offset: 2px;
+}
+html.jellyflix.layout-tv .actionSheetMenuItem:focus {
+  background: #fff !important;
+  color: #000 !important;
+}
+html.jellyflix.layout-tv .actionSheetMenuItem:focus .actionsheetMenuItemIcon {
+  color: #000 !important;
+}
+html.jellyflix.layout-tv.amb-r-prefs .listItem:focus,
+html.jellyflix.layout-tv.amb-r-prefs .listItem-button:focus {
+  background: #fff !important;
+  color: #000 !important;
+}
+html.jellyflix.layout-tv.amb-r-prefs .listItem:focus .material-icons {
+  color: #000 !important;
+}
+html.jellyflix .dialog .button-submit:focus,
+html.jellyflix .dialog .button-delete:focus,
+html.jellyflix .dialog .button-cancel:focus {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* =========================================================================
+   Visual fixes (pass 1): poster grids like StreamFlix, no boxed captions.
+   ========================================================================= */
+html.jellyflix.amb-r-library .cardBox,
+html.jellyflix.amb-r-search .cardBox {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+html.jellyflix.amb-r-library .cardScalable,
+html.jellyflix.amb-r-search .cardScalable {
+  border-radius: 8px;
+  overflow: hidden;
+}
+html.jellyflix.amb-r-library .card:hover .cardBox,
+html.jellyflix.amb-r-library .card:focus .cardBox,
+html.jellyflix.amb-r-search .card:hover .cardBox,
+html.jellyflix.amb-r-search .card:focus .cardBox {
+  transform: none;
+  box-shadow: none;
+}
+html.jellyflix.amb-mouse.amb-r-library .card:hover .cardScalable,
+html.jellyflix.amb-mouse.amb-r-search .card:hover .cardScalable {
+  transform: scale(1.03);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+html.jellyflix.amb-r-library .cardScalable,
+html.jellyflix.amb-r-search .cardScalable {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+html.jellyflix.amb-r-library .cardFooter,
+html.jellyflix.amb-r-search .cardFooter {
+  padding: 8px 2px 4px;
+}
+html.jellyflix.amb-r-library .cardText,
+html.jellyflix.amb-r-search .cardText {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f2f2f2;
+}
+html.jellyflix.amb-r-library .cardText-secondary,
+html.jellyflix.amb-r-search .cardText-secondary {
+  font-size: 13px;
+  font-weight: 400;
+  color: #9a9a9a !important;
+}
+
+/* Search page: same 4% gutter as the header and the home rows. */
+html.jellyflix.amb-r-search .searchResults .sectionTitle,
+html.jellyflix.amb-r-search .amb-explore,
+html.jellyflix.amb-r-search [class*='nfb-explore'] {
+  padding-left: 4% !important;
+}

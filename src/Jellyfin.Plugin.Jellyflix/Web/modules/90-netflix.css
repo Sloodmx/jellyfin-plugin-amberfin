@@ -1,0 +1,2067 @@
+/* Jellyflix module: netflix
+   Last sheet in the bundle: StreamFlix-style home page, header,
+   hero billboard, Top 10 row, buttons. No blur, no glass, no glow.
+   Adapted from StreamFlix (GPLv3). */
+
+/* ---------- global ---------- */
+html.jellyflix,
+html.jellyflix body,
+html.jellyflix .backgroundContainer:not(.withBackdrop),
+html.jellyflix .mainAnimatedPage,
+html.jellyflix .page {
+  background-color: #141414;
+}
+html.jellyflix *,
+html.jellyflix *::before,
+html.jellyflix *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html.jellyflix ::selection {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* loading placeholders */
+html.jellyflix .nf-skel.amb-skeleton {
+  background: #232323 !important;
+  background-image: none !important;
+  animation: nf-pulse 1.6s ease-in-out infinite;
+}
+@keyframes nf-pulse {
+  50% { opacity: 0.55; }
+}
+
+/* ---------- header ---------- */
+html.jellyflix .skinHeader,
+html.jellyflix .MuiAppBar-root {
+  background: linear-gradient(180deg, rgba(10, 10, 12, 0.78) 0%, rgba(10, 10, 12, 0.35) 60%, transparent 100%) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+}
+html.jellyflix.nf-scrolled .skinHeader,
+html.jellyflix.nf-scrolled .MuiAppBar-root {
+  background: rgba(14, 14, 17, 0.95) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 30px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Our bar */
+html.jellyflix.nf-chrome .MuiAppBar-root > .MuiToolbar-root:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-height: 54px;
+  padding: 0 4%;
+}
+html.jellyflix.nf-chrome .MuiAppBar-root > .MuiToolbar-root:first-child > :not(.nf-brand):not(.nf-back):not(.nf-nav):not(.amb-search):not(.nf-profile) {
+  display: none !important;
+}
+html.jellyflix.nf-chrome .homePage ~ * .headerTabs,
+html.jellyflix.nf-chrome .MuiAppBar-root .headerTabs {
+  display: none !important;
+}
+
+/* Brand: red wordmark top-left */
+html.jellyflix .nf-brand {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 40px;
+  margin-right: 24px;
+  color: #e50914;
+  text-decoration: none;
+}
+html.jellyflix .nf-brand.is-logo img {
+  display: block;
+  max-width: 160px;
+  max-height: 30px;
+  object-fit: contain;
+}
+html.jellyflix .nf-brand-text {
+  max-width: 22vw;
+  overflow: hidden;
+  color: #e50914;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: none;
+}
+html.jellyflix .nf-brand.is-jellyfin img {
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+}
+html.jellyflix .nf-brand.is-jellyfin .nf-brand-text {
+  color: #fff;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+html.jellyflix .nf-brand:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+/* Nav links: StreamFlix pill style */
+html.jellyflix .nf-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+html.jellyflix .nf-nav-link {
+  flex: none;
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+html.jellyflix .nf-nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+html.jellyflix .nf-nav-link.is-active {
+  background: #fff;
+  color: #0b0b0b;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  font-weight: 700;
+  cursor: default;
+}
+html.jellyflix .nf-nav-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Search icon */
+html.jellyflix .amb-search {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 36px;
+  margin: 0 10px 0 auto;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+html.jellyflix .amb-search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+html.jellyflix .amb-search-btn .material-icons {
+  font-size: 24px;
+}
+html.jellyflix .amb-search input {
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font: 400 14px var(--amb-font);
+  transition: width 0.3s ease, padding 0.3s;
+}
+html.jellyflix .amb-search input::placeholder {
+  color: #8c8c8c;
+}
+html.jellyflix .amb-search.is-open {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 6px;
+}
+html.jellyflix .amb-search.is-open input {
+  width: 220px;
+  padding-right: 8px;
+}
+html.jellyflix .amb-search-btn:focus-visible {
+  outline: 2px solid #fff;
+}
+
+/* Profile pill: avatar + name + chevron */
+html.jellyflix .nf-profile {
+  position: relative;
+  flex: none;
+  margin-left: 6px;
+}
+html.jellyflix .nf-profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 4px 10px 4px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(18, 18, 22, 0.42);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+html.jellyflix .nf-profile-btn:hover,
+html.jellyflix .nf-profile-btn[aria-expanded='true'] {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+}
+html.jellyflix .nf-profile-btn .material-icons {
+  font-size: 16px;
+  transition: transform 0.25s ease;
+  color: rgba(255, 255, 255, 0.6);
+}
+html.jellyflix .nf-profile-btn[aria-expanded='true'] .material-icons {
+  transform: rotate(180deg);
+}
+html.jellyflix .nf-profile-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+html.jellyflix .nf-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #2f2f2f center / cover no-repeat;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+html.jellyflix .nf-profile-name {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #fff;
+  line-height: 1.15;
+}
+
+@media (max-width: 1000px) {
+  html.jellyflix .nf-profile-name {
+    display: none;
+  }
+  html.jellyflix .nf-profile-btn {
+    padding: 4px 7px 4px 4px !important;
+    gap: 5px !important;
+  }
+}
+
+/* Profile menu */
+html.jellyflix .nf-profile-menu {
+  position: fixed;
+  z-index: 1200;
+  top: 56px;
+  right: 14px;
+  width: 316px;
+  max-height: calc(100vh - 72px);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: rgba(20, 20, 20, 0.96);
+  color: #fff;
+  font-size: 13px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+html.jellyflix .nf-profile-menu[hidden] {
+  display: none;
+}
+html.jellyflix .nf-menu-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px 10px 10px;
+  margin: 0 0 4px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.04);
+}
+html.jellyflix .nf-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: rgba(255, 255, 255, 0.88);
+  font: 500 13.5px var(--amb-font);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 36px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+html.jellyflix .nf-menu-item .material-icons {
+  width: 22px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 17px;
+  text-align: center;
+}
+html.jellyflix .nf-menu-item:hover,
+html.jellyflix .nf-menu-item:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  outline: 0;
+}
+html.jellyflix .nf-menu-sep {
+  height: 1px;
+  margin: 4px 8px;
+  background: rgba(255, 255, 255, 0.1);
+}
+html.jellyflix .nf-menu-item.nf-menu-signout {
+  justify-content: center;
+  padding: 15px;
+  color: #ff7a80;
+}
+html.jellyflix .nf-menu-signout .material-icons {
+  display: none;
+}
+
+/* ---------- phone chips and tab bar ---------- */
+html.jellyflix .nf-chips,
+html.jellyflix .nf-tabbar {
+  display: none;
+}
+
+/* ---------- buttons ---------- */
+html.jellyflix .amb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 26px 0 22px;
+  border: 0;
+  border-radius: 12px;
+  font: 700 16px var(--amb-font);
+  letter-spacing: 0.005em;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+html.jellyflix .amb-btn .material-icons {
+  font-size: 20px;
+}
+html.jellyflix .amb-btn-primary {
+  background: #fff;
+  color: #0a0a0a;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+html.jellyflix .amb-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.88);
+  transform: translateY(-1px);
+}
+html.jellyflix .amb-btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+html.jellyflix .amb-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+html.jellyflix .amb-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+html.jellyflix .amb-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+html.jellyflix .amb-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #fff;
+  transform: scale(1.06);
+}
+html.jellyflix .amb-icon-btn .material-icons {
+  font-size: 21px;
+}
+html.jellyflix .amb-icon-btn.is-on {
+  background: #fff;
+  color: #0a0a0a;
+  border-color: #fff;
+}
+html.jellyflix .amb-icon-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- hero billboard ---------- */
+html.jellyflix .amb-hero {
+  container-type: size;
+  position: relative;
+  margin-top: calc(-1 * var(--amb-top-px, 54px));
+  margin-bottom: clamp(-120px, -8vw, -40px);
+  height: auto;
+  min-height: clamp(580px, 88vh, 940px);
+  max-height: none;
+  padding: clamp(130px, 14vw, 168px) 4% clamp(110px, 10.5vw, 160px) 4%;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  color: #fff;
+  background: #141414;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+html.jellyflix .amb-hero.amb-skeleton {
+  background: #141414 !important;
+  animation: none;
+}
+
+html.jellyflix .amb-hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
+html.jellyflix .amb-hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease;
+}
+html.jellyflix .amb-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 20%;
+  transform: none !important;
+  transition: opacity 0.8s ease;
+}
+/* The trailer is a YouTube frame: size it to cover the billboard (16:9
+   at least as large as the slide) and centre it. */
+html.jellyflix .amb-hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  width: max(100cqw, 177.78cqh);
+  height: max(100cqh, 56.25cqw);
+  transform: translate(-50%, -50%) scale(1.15) !important;
+  opacity: 0;
+  pointer-events: none;
+  border: 0;
+  transition: opacity 0.85s ease;
+}
+html.jellyflix .amb-hero-slide.is-trailer .amb-hero-video {
+  opacity: 1;
+}
+html.jellyflix .amb-hero-slide.is-trailer .amb-hero-bg {
+  opacity: 0;
+}
+html.jellyflix .amb-hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(20, 20, 20, 0.92) 0%, rgba(20, 20, 20, 0.62) 28%, rgba(20, 20, 20, 0.12) 58%, rgba(20, 20, 20, 0) 75%),
+    linear-gradient(180deg, rgba(12, 12, 12, 0.55) 0%, rgba(20, 20, 20, 0) 22%, rgba(20, 20, 20, 0) 55%, rgba(20, 20, 20, 0.82) 84%, #141414 100%);
+}
+html.jellyflix .amb-hero::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 30%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0) 0%, #141414 100%);
+}
+
+/* Hero body: the text block */
+html.jellyflix .amb-hero-body {
+  position: relative;
+  z-index: 2;
+  max-width: min(640px, 92vw);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+html.jellyflix .amb-hero-logo {
+  display: block;
+  max-width: min(500px, 78vw);
+  max-height: 152px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: left bottom;
+  margin: 0 0 18px;
+  filter: drop-shadow(0 8px 30px rgba(0, 0, 0, 0.55));
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Badge row: series tag + N badge + rank */
+html.jellyflix .amb-hero-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+html.jellyflix .amb-hero-badge-row:empty {
+  display: none;
+}
+html.jellyflix .amb-hero-type-badge {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+html.jellyflix .amb-hero-n-badge {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0;
+  color: #fff;
+  background: linear-gradient(180deg, #ff2a36 0%, #c4070f 100%);
+  box-shadow: 0 4px 12px rgba(229, 9, 20, 0.35);
+}
+html.jellyflix .amb-hero-rank {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Hero title */
+html.jellyflix .amb-hero-title {
+  font-size: clamp(2.4rem, 4.8vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  margin: 0 0 18px;
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.55);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Meta row: star, year, rating, runtime, genres */
+html.jellyflix .amb-hero .amb-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+html.jellyflix .amb-hero .amb-meta > span {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+html.jellyflix .amb-hero .amb-meta > .amb-dot::before {
+  content: '\00b7';
+  margin-right: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 700;
+}
+html.jellyflix .amb-star {
+  color: #f5c518;
+  margin-right: 3px;
+}
+html.jellyflix .amb-meta .amb-chip {
+  display: inline-flex;
+  align-items: center;
+  height: auto;
+  padding: 1px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* Synopsis */
+html.jellyflix .amb-hero-overview {
+  max-width: 560px;
+  font-size: clamp(0.98rem, 1.1vw, 1.08rem);
+  line-height: 1.52;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0 0 18px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Progress bar in hero */
+html.jellyflix .amb-hero-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: -6px 0 16px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+}
+html.jellyflix .amb-hero-progress:empty {
+  display: none;
+}
+html.jellyflix .amb-hero-progress-bar {
+  position: relative;
+  width: 180px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+html.jellyflix .amb-hero-progress-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: inherit;
+  background: #e50914;
+}
+
+/* Actions row */
+html.jellyflix .amb-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+}
+
+/* Right side: mute + rating + slide dots */
+html.jellyflix .amb-hero-side {
+  position: absolute;
+  right: 4%;
+  bottom: clamp(110px, 10.5vw, 160px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  z-index: 2;
+}
+html.jellyflix .amb-hero-mute {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: transparent;
+  color: #fff;
+  display: none;
+}
+html.jellyflix .amb-hero.has-trailer .amb-hero-mute {
+  display: inline-flex;
+}
+
+/* Maturity badge */
+html.jellyflix .nf-maturity {
+  display: inline-flex;
+  align-items: center;
+  min-width: 7vw;
+  padding: 0.5vw 3.5vw 0.5vw 0.8vw;
+  border-left: 3px solid #dcdcdc;
+  background: rgba(51, 51, 51, 0.6);
+  color: #fff;
+  font-size: clamp(12px, 1.1vw, 20px);
+  font-weight: 400;
+  box-sizing: border-box;
+}
+html.jellyflix .nf-maturity[hidden] {
+  display: none;
+}
+
+/* Slide dots: bottom-right */
+html.jellyflix .amb-hero-dots {
+  position: absolute;
+  right: 4%;
+  bottom: clamp(124px, 11.2vw, 176px);
+  display: flex;
+  gap: 6px;
+  z-index: 4;
+}
+html.jellyflix .amb-hero-dot {
+  position: relative;
+  width: 28px;
+  height: 4px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+  cursor: pointer;
+  transition: width 0.35s ease, background 0.2s ease;
+}
+html.jellyflix .amb-hero-dot:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+html.jellyflix .amb-hero-dot.active {
+  width: 56px;
+  background: rgba(255, 255, 255, 0.25);
+}
+html.jellyflix .amb-hero-dot-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.11s linear;
+  will-change: transform;
+}
+html.jellyflix .amb-hero-dot.done .amb-hero-dot-fill {
+  transform: scaleX(1);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* Hero prev/next arrows */
+html.jellyflix .amb-hero-arrows {
+  position: absolute;
+  right: 4%;
+  bottom: clamp(130px, 11.6vw, 184px);
+  display: flex;
+  gap: 8px;
+  z-index: 4;
+}
+html.jellyflix .amb-hero-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+html.jellyflix .amb-hero-arrow:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+html.jellyflix .amb-hero-arrow .material-icons {
+  font-size: 20px;
+}
+
+/* ---------- home layout ---------- */
+html.jellyflix.nf-home .homePage .homeSectionsContainer:has(~ .nf-rows) {
+  display: none !important;
+}
+html.jellyflix .homePage.amb-with-hero .amb-hero + .amb-top10,
+html.jellyflix .homePage.amb-with-hero .amb-hero + .homeSectionsContainer {
+  margin-top: -10vw;
+}
+html.jellyflix.nf-home .homePage.amb-with-hero .amb-hero + .homeSectionsContainer:has(~ .nf-rows) + .nf-rows,
+html.jellyflix.nf-home .homePage.amb-with-hero .amb-hero + .amb-top10[hidden] + .homeSectionsContainer + .nf-rows {
+  margin-top: -10vw;
+}
+html.jellyflix.nf-home .homePage:not(.amb-with-hero) .nf-rows {
+  padding-top: 0;
+}
+
+/* ---------- Top 10 ---------- */
+html.jellyflix .amb-top10 {
+  --sf-per: 6;
+  --sf-gap: 0.4vw;
+  position: relative;
+  z-index: 3;
+  margin: 0 0 clamp(26px, 3vw, 40px);
+}
+@media (max-width: 1399px) {
+  html.jellyflix .amb-top10 { --sf-per: 5; }
+}
+@media (max-width: 1099px) {
+  html.jellyflix .amb-top10 { --sf-per: 4; }
+}
+@media (max-width: 799px) {
+  html.jellyflix .amb-top10 { --sf-per: 3; }
+}
+@media (max-width: 499px) {
+  html.jellyflix .amb-top10 { --sf-per: 2.3; --sf-gap: 6px; }
+}
+
+html.jellyflix .amb-top10-title {
+  margin: 0 0 6px;
+  padding: 0 4%;
+  color: #fff;
+  font-size: clamp(1.1rem, 1.35vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+html.jellyflix .amb-top10-track {
+  display: flex;
+  gap: var(--sf-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 4%;
+  padding: 14px 4% 26px;
+  margin: -14px 0 -18px;
+}
+html.jellyflix .amb-top10-track::-webkit-scrollbar {
+  display: none;
+}
+html.jellyflix .amb-top10-item {
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding-left: 0;
+  gap: 0;
+  scroll-snap-align: start;
+  text-decoration: none;
+  transition: transform 0.35s ease;
+}
+html.jellyflix.amb-mouse .amb-top10-item:hover {
+  transform: translateY(-4px);
+  z-index: 5;
+}
+
+/* Giant outlined numeral */
+html.jellyflix .amb-top10-num {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: clamp(110px, 11vw, 168px);
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  line-height: 0.78;
+  color: transparent;
+  -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.42);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  margin-right: -0.14em;
+  align-self: flex-end;
+  user-select: none;
+  transition: -webkit-text-stroke-color 0.25s ease;
+}
+html.jellyflix .amb-top10-item[data-index="9"] .amb-top10-num {
+  letter-spacing: -0.14em;
+  margin-right: -0.25em;
+}
+html.jellyflix.amb-mouse .amb-top10-item:hover .amb-top10-num {
+  -webkit-text-stroke-color: #fff;
+}
+
+/* 2:3 poster */
+html.jellyflix .amb-top10-poster {
+  position: relative;
+  width: clamp(118px, 10.5vw, 158px);
+  aspect-ratio: 2 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1d1d22 center / cover no-repeat;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05) inset, 0 6px 18px rgba(0, 0, 0, 0.3);
+  flex: none;
+  transition: box-shadow 0.35s ease;
+}
+html.jellyflix.amb-mouse .amb-top10-item:hover .amb-top10-poster {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14) inset, 0 22px 44px rgba(0, 0, 0, 0.6);
+}
+
+/* #N badge at poster top-left */
+html.jellyflix .amb-top10-rank-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #e50914;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+html.jellyflix.layout-tv .amb-top10 {
+  --sf-per: 4.3;
+  --sf-gap: 16px;
+}
+html.jellyflix.layout-tv .amb-top10-title {
+  font-size: 26px;
+}
+html.jellyflix.layout-tv .amb-top10-num {
+  font-size: 13vw;
+}
+html.jellyflix.layout-tv .amb-top10-item:focus {
+  transform: scale(1.06);
+  z-index: 5;
+}
+
+/* ---------- Responsive hero ---------- */
+@media (max-width: 860px) {
+  html.jellyflix .amb-hero {
+    min-height: max(520px, 78vh);
+    height: auto;
+    padding-top: clamp(130px, 14vw, 168px);
+  }
+  html.jellyflix .amb-hero-overview {
+    -webkit-line-clamp: 2;
+  }
+  html.jellyflix .amb-hero-dots {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  html.jellyflix .amb-btn {
+    height: 44px;
+    padding: 0 18px 0 16px;
+    font-size: 15px;
+  }
+  html.jellyflix .amb-icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+  html.jellyflix .amb-hero-logo {
+    max-height: 110px;
+  }
+  html.jellyflix .nf-profile-menu {
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+  }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 800px) {
+  html.jellyflix.nf-chrome .MuiAppBar-root > .MuiToolbar-root:first-child {
+    min-height: 56px;
+  }
+  html.jellyflix.nf-chrome .MuiAppBar-root .nf-nav,
+  html.jellyflix.nf-chrome .MuiAppBar-root .amb-search,
+  html.jellyflix.nf-chrome .MuiAppBar-root .nf-profile {
+    display: none !important;
+  }
+  html.jellyflix .nf-brand {
+    height: 36px;
+    margin: 0;
+  }
+  html.jellyflix .nf-brand-text {
+    max-width: 70vw;
+    font-size: 24px;
+  }
+  html.jellyflix .nf-brand img {
+    max-height: 26px;
+  }
+
+  /* Phone chips */
+  html.jellyflix.nf-chrome.nf-chips-on .nf-chips {
+    display: flex;
+    gap: 8px;
+    padding: 2px 4% 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  html.jellyflix .nf-chips::-webkit-scrollbar {
+    display: none;
+  }
+  html.jellyflix .nf-chip {
+    flex: none;
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  html.jellyflix .nf-chip.is-active {
+    border-color: transparent;
+    background: rgba(109, 109, 110, 0.7);
+  }
+
+  /* Bottom tab bar */
+  html.jellyflix.nf-chrome .nf-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1100;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: calc(56px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: #121212;
+    border-top: 1px solid #222;
+  }
+  html.jellyflix .nf-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #8c8c8c;
+    font: 500 10px var(--amb-font);
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html.jellyflix .nf-tab .material-icons {
+    font-size: 24px;
+  }
+  html.jellyflix .nf-tab .nf-avatar {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+  html.jellyflix .nf-tab.is-active,
+  html.jellyflix .nf-tab[aria-expanded='true'] {
+    color: #fff;
+  }
+  html.jellyflix.nf-has-tabbar.nf-chrome .mainAnimatedPage,
+  html.jellyflix.nf-has-tabbar.nf-chrome .page {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Phone profile menu as bottom sheet */
+  html.jellyflix .nf-profile-menu.is-sheet {
+    left: 0;
+    right: 0 !important;
+    top: auto !important;
+    bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    padding: 16px 0 0;
+    border: 0;
+    border-top: 1px solid #333;
+    background: #181818;
+    font-size: 15px;
+    box-shadow: 0 -100vh 0 100vh rgba(0, 0, 0, 0.6);
+    border-radius: 0 !important;
+    width: auto !important;
+  }
+  html.jellyflix .nf-profile-menu.is-sheet .nf-menu-item {
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+  html.jellyflix .nf-profile-menu.is-sheet .nf-menu-user {
+    padding: 0 16px 12px;
+    font-size: 16px;
+  }
+
+  /* Phone hero: poster card */
+  html.jellyflix .amb-hero {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 4 / 5;
+    margin: 4px 4% 28px;
+    margin-top: 6px;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 0;
+    align-items: flex-end;
+  }
+  html.jellyflix .amb-hero-bg {
+    background-position: center top;
+  }
+  html.jellyflix .amb-hero-shade {
+    background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.6) 62%, rgba(0, 0, 0, 0.92) 100%);
+  }
+  html.jellyflix .amb-hero-body {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-width: none;
+    padding: 0 14px 14px;
+    text-align: center;
+  }
+  html.jellyflix .amb-hero-logo {
+    max-width: 70%;
+    max-height: 72px;
+    margin: 0 auto 10px;
+    object-position: center bottom;
+  }
+  html.jellyflix .amb-hero-title,
+  html.jellyflix .amb-hero-overview,
+  html.jellyflix .amb-hero .amb-meta,
+  html.jellyflix .amb-hero-side,
+  html.jellyflix .amb-hero-actions .amb-btn-ghost:not(.amb-hero-list),
+  html.jellyflix .amb-hero-badge-row,
+  html.jellyflix .amb-hero-progress,
+  html.jellyflix .amb-hero-dots,
+  html.jellyflix .amb-hero-arrows {
+    display: none !important;
+  }
+  html.jellyflix .amb-hero-genres {
+    display: block;
+    margin: 0 0 12px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  html.jellyflix .amb-hero-actions {
+    justify-content: center;
+    gap: 10px;
+    margin-top: 0;
+  }
+  html.jellyflix .amb-hero-actions .amb-btn {
+    flex: 1 1 0;
+    justify-content: center;
+    min-width: 0;
+    padding: 9px 12px;
+    font-size: 15px;
+  }
+  html.jellyflix .amb-hero-actions .amb-hero-list {
+    display: inline-flex !important;
+    width: auto;
+    height: auto;
+  }
+  html.jellyflix .homePage.amb-with-hero .amb-hero + .amb-top10,
+  html.jellyflix.nf-home .homePage.amb-with-hero .amb-hero + .homeSectionsContainer:has(~ .nf-rows) + .nf-rows {
+    margin-top: 0;
+  }
+  html.jellyflix .amb-top10-title {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  html.jellyflix .amb-top10-track {
+    padding: 8px 4%;
+    margin: -8px 0;
+  }
+  html.jellyflix .amb-top10-num {
+    font-size: 30vw;
+  }
+}
+
+@media (min-width: 801px) {
+  html.jellyflix .amb-hero-actions .amb-hero-list {
+    display: none !important;
+  }
+}
+
+/* ---------- TV ---------- */
+html.jellyflix.layout-tv .amb-hero {
+  height: 80vh;
+  min-height: 520px;
+  max-height: 860px;
+}
+html.jellyflix.layout-tv .amb-hero-body {
+  max-width: min(680px, 50vw);
+}
+html.jellyflix.layout-tv .amb-hero-logo {
+  max-height: 9vw;
+}
+html.jellyflix.layout-tv .homePage.amb-with-hero .amb-hero + .amb-top10 {
+  margin-top: -6vw;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.jellyflix .amb-hero-bg,
+  html.jellyflix .amb-top10-item,
+  html.jellyflix .nf-card {
+    transition: none !important;
+  }
+}
+
+/* Collapse toolbar spacer on home */
+@media (min-width: 801px) {
+  html.jellyflix body:has(.homePage.amb-with-hero:not(.hide) .amb-hero) div:has(+ main.MuiBox-root) {
+    min-height: 0 !important;
+    height: 0 !important;
+  }
+}
+
+/* =========================================================================
+   StreamFlix composition (wave 3). Reference: streamflix-dev/jellyfin-streamflix
+   (GPLv3), adapted without its glass, glow or motion effects.
+   ========================================================================= */
+
+/* ---------- hero: badge row, big text title, progress, pill buttons ----- */
+@media (min-width: 800px) {
+  html.jellyflix .amb-hero-body {
+    left: 4%;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-46%);
+    width: min(46%, 760px);
+    max-width: 760px;
+  }
+}
+html.jellyflix .amb-hero-badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  min-height: 24px;
+}
+html.jellyflix .amb-badge-type {
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+html.jellyflix .amb-badge-top {
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: var(--amb-brand, #e50914);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+html.jellyflix .amb-badge-rank {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  font-weight: 600;
+}
+html.jellyflix .amb-hero-title {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: clamp(32px, 4.6vw, 84px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+html.jellyflix .amb-hero-body .amb-meta {
+  margin: 0 0 14px;
+  color: #d8d8d8;
+  font-size: clamp(13px, 1.05vw, 16px);
+  font-weight: 500;
+  gap: 0.6em;
+}
+html.jellyflix .amb-hero-body .amb-meta .amb-chip {
+  padding: 1px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 3px;
+  color: #fff;
+  font-size: 0.85em;
+}
+html.jellyflix .amb-hero-body .amb-star {
+  color: #f5c518;
+}
+html.jellyflix .amb-hero-overview {
+  margin: 0;
+  max-width: 60ch;
+  color: #e2e2e2;
+  font-size: clamp(14px, 1.1vw, 17px);
+  font-weight: 400;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+}
+html.jellyflix .amb-hero-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(320px, 60%);
+  margin: 16px 0 0;
+}
+html.jellyflix .amb-hero-progress-track {
+  flex: 1 1 auto;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.26);
+  overflow: hidden;
+}
+html.jellyflix .amb-hero-progress-fill {
+  height: 100%;
+  background: var(--amb-brand, #e50914);
+}
+html.jellyflix .amb-hero-left {
+  flex: 0 0 auto;
+  color: #dcdcdc;
+  font-size: 13px;
+  font-weight: 500;
+}
+html.jellyflix .amb-hero-actions {
+  margin: 22px 0 0;
+  gap: 12px;
+}
+html.jellyflix .amb-hero-actions .amb-btn {
+  height: 44px;
+  padding: 0 26px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: none;
+}
+html.jellyflix .amb-hero-actions .amb-hero-round {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background: rgba(42, 42, 42, 0.62);
+  color: #fff;
+}
+html.jellyflix .amb-hero-actions .amb-hero-round:hover {
+  border-color: #fff;
+  background: rgba(42, 42, 42, 0.8);
+}
+html.jellyflix .amb-hero-actions .amb-hero-round.is-on {
+  background: #fff;
+  border-color: #fff;
+  color: #141414;
+}
+
+/* ---------- rows: four wide cards, rounded, title inside the artwork ---- */
+html.jellyflix .nf-rows {
+  --nf-per: 4.3;
+  --nf-gap: 12px;
+}
+html.jellyflix .nf-row {
+  margin-bottom: 2.4vw;
+}
+html.jellyflix .nf-row-title {
+  color: #fff;
+  font-size: clamp(18px, 1.9vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+html.jellyflix .nf-card,
+html.jellyflix .nf-card .nf-card-art,
+html.jellyflix .nf-card.nf-skel {
+  border-radius: 12px;
+}
+html.jellyflix .nf-card .nf-card-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.72) 100%);
+}
+html.jellyflix .nf-card-title {
+  left: 12px;
+  right: 12px;
+  bottom: 30px;
+  z-index: 2;
+  font-size: clamp(13px, 1.05vw, 17px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+}
+html.jellyflix .nf-card.nf-has-sub .nf-card-title,
+html.jellyflix .nf-card:has(.nf-card-sub) .nf-card-title {
+  bottom: 32px;
+}
+html.jellyflix .nf-card-sub {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 13px;
+  font-weight: 500;
+}
+html.jellyflix .nf-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 3px;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+}
+html.jellyflix .nf-ribbon {
+  left: 10px;
+  top: 10px;
+  bottom: auto;
+  transform: none;
+  padding: 3px 7px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: none;
+}
+html.jellyflix.amb-mouse .nf-card:hover {
+  transform: scale(1.045);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- top 10: outlined numeral behind a 2:3 poster ---------------- */
+html.jellyflix .amb-top10-track {
+  gap: 2px;
+}
+html.jellyflix .amb-top10-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: 5vw;
+}
+html.jellyflix .amb-top10-num {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  color: transparent;
+  font-size: 14.6vw;
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  -webkit-text-stroke: 4px #595959;
+  text-stroke: 4px #595959;
+}
+html.jellyflix .amb-top10-poster {
+  position: relative;
+  z-index: 2;
+  width: 9vw;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  background: #2f2f2f center / cover no-repeat;
+}
+html.jellyflix .amb-top10-rank {
+  position: absolute;
+  left: 5vw;
+  top: 8px;
+  z-index: 3;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--amb-brand, #e50914);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+@media (max-width: 799px) {
+  html.jellyflix .nf-rows {
+    --nf-per: 2.4;
+    --nf-gap: 8px;
+  }
+  html.jellyflix .amb-hero-actions .amb-hero-round {
+    flex: 0 0 44px;
+    width: 44px;
+  }
+  html.jellyflix .amb-hero-badges,
+  html.jellyflix .amb-hero-progress {
+    display: none;
+  }
+}
+
+/* ---------- hero paging: round arrows and a dashed indicator ------------- */
+html.jellyflix .amb-hero-nav {
+  position: absolute;
+  right: 4%;
+  bottom: 5.5%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+html.jellyflix .amb-hero-arrow {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(20, 20, 20, 0.45);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+html.jellyflix .amb-hero-arrow:hover {
+  background: rgba(20, 20, 20, 0.8);
+  border-color: #fff;
+}
+html.jellyflix .amb-hero-arrow .material-icons {
+  font-size: 22px;
+}
+html.jellyflix .amb-hero-seg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+html.jellyflix .amb-hero-seg span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.32);
+}
+html.jellyflix .amb-hero-seg span.is-on {
+  background: #fff;
+}
+@media (max-width: 799px) {
+  html.jellyflix .amb-hero-nav {
+    display: none;
+  }
+}
+
+/* StreamFlix header: the active section wears a soft pill. */
+html.jellyflix .nf-nav-link {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #e5e5e5;
+}
+html.jellyflix .nf-nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+html.jellyflix .nf-nav-link.is-active {
+  color: #fff;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* =========================================================================
+   Visual fixes (pass 1)
+   ========================================================================= */
+
+/* Scrolled header: fully opaque, so row titles never show through it. */
+html.jellyflix.nf-scrolled .skinHeader,
+html.jellyflix.nf-scrolled .MuiAppBar-root {
+  background: #141414 !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Hero: genres and rating already sit in the meta line. */
+@media (min-width: 801px) {
+  html.jellyflix .amb-hero-genres {
+    display: none !important;
+  }
+}
+html.jellyflix .amb-hero-side .nf-maturity {
+  display: none !important;
+}
+html.jellyflix .amb-hero-side {
+  pointer-events: none;
+}
+html.jellyflix .amb-hero-side .amb-hero-mute {
+  pointer-events: auto;
+}
+
+/* Hero paging sits on the action row, clear of the first content row. */
+html.jellyflix .amb-hero-nav {
+  bottom: auto;
+  top: calc(50% + 8vw);
+}
+
+/* Top 10: numeral anchored to the bottom of the poster, never clipped. */
+html.jellyflix .amb-top10-track {
+  padding-top: 10px;
+  gap: 0.6vw;
+}
+html.jellyflix .amb-top10-item {
+  align-items: flex-end;
+  padding-left: 4.4vw;
+}
+html.jellyflix .amb-top10-num {
+  top: auto;
+  bottom: -0.12em;
+  transform: none;
+  line-height: 1;
+  font-size: 13vw;
+}
+html.jellyflix .amb-top10-rank {
+  left: 4.4vw;
+}
+
+/* Sign-in: neutral focus ring, no coloured glow. */
+html.jellyflix .amb-login-card .emby-input:focus {
+  box-shadow: none !important;
+}
+
+/* Phone billboard card: text title (no logo image) pinned to the bottom. */
+@media (max-width: 800px) {
+  html.jellyflix .amb-hero-slide .amb-hero-body {
+    position: absolute !important;
+    top: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    transform: none !important;
+    display: block;
+  }
+  html.jellyflix .amb-hero-slide .amb-hero-title {
+    display: block !important;
+    margin: 0 0 6px;
+    font-size: clamp(24px, 8vw, 34px);
+    line-height: 1.02;
+    text-align: center;
+  }
+  html.jellyflix .amb-hero-actions {
+    display: flex;
+  }
+}
+
+/* Phone: Top 10 posters at a readable size, compact card captions. */
+@media (max-width: 800px) {
+  html.jellyflix .amb-top10-track {
+    gap: 2vw;
+  }
+  html.jellyflix .amb-top10-item {
+    padding-left: 11vw;
+  }
+  html.jellyflix .amb-top10-poster {
+    width: 27vw;
+  }
+  html.jellyflix .amb-top10-num {
+    font-size: 34vw;
+    -webkit-text-stroke-width: 2px;
+  }
+  html.jellyflix .amb-top10-rank {
+    left: 11vw;
+    top: 6px;
+    font-size: 10px;
+  }
+  html.jellyflix .nf-card-title {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    font-size: 13px;
+    -webkit-line-clamp: 1;
+  }
+  html.jellyflix .nf-card:has(.nf-card-sub) .nf-card-title {
+    bottom: 24px;
+  }
+  html.jellyflix .nf-card-sub {
+    left: 8px;
+    bottom: 8px;
+    font-size: 11px;
+  }
+  html.jellyflix .nf-ribbon {
+    left: 6px;
+    top: 6px;
+    padding: 2px 5px;
+    font-size: 9px;
+  }
+}
+
+/* TV: keep the billboard text clear of Jellyfin's TV header. */
+html.jellyflix.layout-tv .amb-hero {
+  height: 90vh;
+  max-height: none;
+}
+html.jellyflix.layout-tv .amb-hero-slide .amb-hero-body {
+  position: absolute;
+  left: 4%;
+  top: auto;
+  bottom: 8%;
+  transform: none;
+  width: min(50vw, 680px);
+}
+html.jellyflix.layout-tv .amb-hero-nav {
+  display: none;
+}
+html.jellyflix.layout-tv.nf-home .homePage.amb-with-hero .amb-hero + .amb-top10,
+html.jellyflix.layout-tv.nf-home .homePage.amb-with-hero .amb-hero ~ .nf-rows {
+  margin-top: 0 !important;
+}
+html.jellyflix.layout-tv.nf-home .homePage .tabContent > .nf-rows,
+html.jellyflix.layout-tv.nf-home .homePage .tabContent > .amb-top10,
+html.jellyflix.layout-tv.nf-home .homePage .nf-rows,
+html.jellyflix.layout-tv.nf-home .homePage .amb-top10 {
+  margin-top: 0 !important;
+}
+html.jellyflix.layout-tv .homePage .amb-hero {
+  margin-bottom: 0 !important;
+}
+
+/* =========================================================================
+   De-template pass: remove generic UI-kit touches.
+   ========================================================================= */
+html.jellyflix .amb-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Title art in the billboard, sized like the services do. */
+html.jellyflix .amb-hero-slide .amb-hero-logo {
+  display: block;
+  width: auto;
+  max-width: min(34vw, 520px);
+  max-height: min(11vw, 170px);
+  margin: 0 0 18px;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45));
+}
+
+/* Type label: quiet spaced text, not a chip. */
+html.jellyflix .amb-badge-type {
+  padding: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+html.jellyflix .amb-badge-rank {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Navigation: plain links, no segmented-control box, no pill. */
+html.jellyflix .nf-nav {
+  gap: 20px;
+  padding: 0;
+  margin-left: 28px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+html.jellyflix .nf-nav-link,
+html.jellyflix .nf-nav-link:hover,
+html.jellyflix .nf-nav-link.is-active {
+  padding: 4px 0;
+  border-radius: 0;
+  background: none !important;
+}
+html.jellyflix .nf-nav-link {
+  color: #e5e5e5;
+  font-weight: 400;
+}
+html.jellyflix .nf-nav-link:hover {
+  color: #b3b3b3;
+}
+html.jellyflix .nf-nav-link.is-active {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Secondary button: flat translucent grey, no outline. */
+html.jellyflix .amb-hero-actions .amb-btn-ghost {
+  border: 0 !important;
+  background: rgba(109, 109, 110, 0.7) !important;
+}
+html.jellyflix .amb-hero-actions .amb-btn-ghost:hover {
+  background: rgba(109, 109, 110, 0.4) !important;
+}
+
+/* Billboard rotates on its own: no carousel arrows. */
+html.jellyflix .amb-hero-nav {
+  display: none !important;
+}
+
+/* Top 10: the outlined numeral is the rank; no extra badge. */
+html.jellyflix .amb-top10-rank {
+  display: none !important;
+}
+
+/* Profile button: avatar plus caret, no framed pill. */
+html.jellyflix .nf-profile-btn,
+html.jellyflix .nf-profile-btn:hover,
+html.jellyflix .nf-profile-btn[aria-expanded='true'] {
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html.jellyflix .nf-profile-btn .nf-avatar {
+  border-radius: 4px;
+}
+html.jellyflix .nf-profile-btn .material-icons {
+  transition: transform 0.2s ease;
+}
+html.jellyflix .nf-profile-btn[aria-expanded='true'] .material-icons {
+  transform: rotate(180deg);
+}
+
+/* Row titles: lighter, like the services (not poster headlines). */
+html.jellyflix .nf-row-title,
+html.jellyflix .amb-top10-title {
+  font-size: clamp(17px, 1.45vw, 22px) !important;
+  font-weight: 700 !important;
+  color: #e5e5e5 !important;
+  letter-spacing: 0 !important;
+}
+
+/* =========================================================================
+   Portrait posters (2:3) in every home row.
+   ========================================================================= */
+html.jellyflix .nf-rows {
+  --nf-per: 7.3;
+  --nf-gap: 10px;
+}
+@media (max-width: 1399px) {
+  html.jellyflix .nf-rows { --nf-per: 6.3; }
+}
+@media (max-width: 1099px) {
+  html.jellyflix .nf-rows { --nf-per: 5.3; }
+}
+@media (max-width: 799px) {
+  html.jellyflix .nf-rows { --nf-per: 3.3; --nf-gap: 8px; }
+}
+html.jellyflix.layout-tv .nf-rows {
+  --nf-per: 6.3;
+  --nf-gap: 16px;
+}
+html.jellyflix .nf-card .nf-card-art,
+html.jellyflix .nf-card.nf-skel {
+  aspect-ratio: 2 / 3 !important;
+  border-radius: 8px !important;
+  background-position: center !important;
+}
+html.jellyflix .nf-card {
+  border-radius: 8px !important;
+}
+/* The title is printed on the poster: no gradient unless we add text. */
+html.jellyflix .nf-card .nf-card-art.nf-baked::after {
+  background: none;
+}
+html.jellyflix .nf-card:has(.nf-card-sub) .nf-card-art::after {
+  background: linear-gradient(180deg, transparent 62%, rgba(0, 0, 0, 0.85) 100%) !important;
+}
+/* Time left sits at the bottom of the poster, above the progress bar. */
+html.jellyflix .nf-card-sub {
+  bottom: 9px;
+  font-size: 12px;
+}
+html.jellyflix .nf-card:has(.nf-card-sub) .nf-card-title {
+  bottom: 28px;
+}
+@media (max-width: 799px) {
+  html.jellyflix .nf-card-sub {
+    left: 6px;
+    right: 4px;
+    font-size: 10px;
+    letter-spacing: -0.01em;
+    text-overflow: clip;
+  }
+}
+
+/* Smaller posters: about 9 per row on a large screen. */
+html.jellyflix .nf-rows {
+  --nf-per: 9.3;
+  --nf-gap: 8px;
+}
+@media (max-width: 1399px) {
+  html.jellyflix .nf-rows { --nf-per: 8.3; }
+}
+@media (max-width: 1099px) {
+  html.jellyflix .nf-rows { --nf-per: 6.3; }
+}
+@media (max-width: 799px) {
+  html.jellyflix .nf-rows { --nf-per: 2.8; --nf-gap: 8px; }
+}
+html.jellyflix.layout-tv .nf-rows {
+  --nf-per: 7.3;
+  --nf-gap: 14px;
+}
+html.jellyflix .nf-card .nf-card-art,
+html.jellyflix .nf-card.nf-skel,
+html.jellyflix .nf-card {
+  border-radius: 6px !important;
+}
+/* Top 10 scaled to match. */
+html.jellyflix .amb-top10-poster {
+  width: 7.4vw;
+}
+html.jellyflix .amb-top10-item {
+  padding-left: 3.8vw;
+}
+html.jellyflix .amb-top10-num {
+  font-size: 10.5vw;
+}
+@media (max-width: 800px) {
+  html.jellyflix .amb-top10-poster { width: 23vw; }
+  html.jellyflix .amb-top10-item { padding-left: 9.5vw; }
+  html.jellyflix .amb-top10-num { font-size: 29vw; }
+}
+/* Top 10 posters keep a true 2:3 ratio, same size as the row posters. */
+html.jellyflix .amb-top10-poster {
+  width: 8.6vw !important;
+  height: auto !important;
+  aspect-ratio: 2 / 3 !important;
+  border-radius: 6px;
+}
+html.jellyflix .amb-top10-item {
+  height: auto !important;
+}
+@media (max-width: 800px) {
+  html.jellyflix .amb-top10-poster { width: 23vw !important; }
+}
+
+/* Continue Watching: small remove button, top right of the poster. */
+html.jellyflix .nf-card .nf-card-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 3;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.8);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+html.jellyflix .nf-card .nf-card-remove .material-icons {
+  font-size: 16px;
+}
+html.jellyflix .nf-card:hover .nf-card-remove,
+html.jellyflix .nf-card:focus-within .nf-card-remove,
+html.jellyflix:not(.amb-mouse) .nf-card .nf-card-remove {
+  opacity: 1;
+}
+html.jellyflix .nf-card .nf-card-remove:hover {
+  border-color: #fff;
+  background: #141414;
+}
+html.jellyflix.layout-tv .nf-card .nf-card-remove {
+  display: none;
+}
+html.jellyflix .nf-card.is-leaving {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Hover card watched button: white disc when watched. */
+html.jellyflix .amb-nfp .amb-nfp-watched .material-icons {
+  color: rgba(255, 255, 255, 0.55);
+}
+html.jellyflix .amb-nfp .amb-nfp-watched.is-on {
+  background: #fff !important;
+  border-color: #fff !important;
+}
+html.jellyflix .amb-nfp .amb-nfp-watched.is-on .material-icons {
+  color: #141414 !important;
+}
+html.jellyflix .amb-nfp .amb-nfp-name {
+  color: #fff !important;
+  text-decoration: none;
+}
+/* Hover card with four round buttons: tighter so nothing is clipped. */
+html.jellyflix .amb-nfp .amb-nfp-actions:has(.amb-nfp-remove) {
+  gap: 6px;
+}
+html.jellyflix .amb-nfp .amb-nfp-actions:has(.amb-nfp-remove) .amb-nfp-btn:not(.amb-nfp-play) {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+}
+html.jellyflix .amb-nfp .amb-nfp-actions:has(.amb-nfp-remove) .amb-nfp-play {
+  padding-left: 12px;
+  padding-right: 14px;
+}
+
+/* Brand logo: size set in the plugin settings (--nf-logo-h). */
+html.jellyflix .nf-brand.is-logo {
+  height: auto;
+  min-height: 40px;
+}
+html.jellyflix .nf-brand.is-logo img {
+  width: auto;
+  height: var(--nf-logo-h, 44px);
+  max-height: var(--nf-logo-h, 44px);
+  max-width: 340px;
+  object-fit: contain;
+}
+@media (max-width: 799px) {
+  html.jellyflix .nf-brand.is-logo img {
+    height: min(var(--nf-logo-h, 44px), 36px);
+    max-width: 60vw;
+  }
+}
+html.jellyflix .amb-login-brand .amb-login-logo {
+  display: block;
+  width: auto;
+  height: var(--nf-logo-h, 44px);
+  max-width: 100%;
+  margin: 0 auto;
+  object-fit: contain;
+}
+html.jellyflix .amb-login-brand.has-logo .amb-login-name {
+  display: none;
+}
+
+/* Back button (the experimental layout has none): phone only. */
+html.jellyflix .nf-back {
+  display: none;
+}
+@media (max-width: 799px) {
+  html.jellyflix .MuiToolbar-root > .nf-back:not([hidden]) {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin: 0 4px 0 -8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  }
+  html.jellyflix .nf-back .material-icons {
+    font-size: 26px;
+  }
+}

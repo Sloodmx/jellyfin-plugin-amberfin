@@ -1,4 +1,4 @@
-# Amberfin
+# Jellyflix
 
 A streaming-service style skin for the Jellyfin web client, shipped as a server plugin. The visual language is adapted from StreamFlix, without its glass and motion effects. Install it once on the server and every browser gets the new look: nothing to install on the clients.
 
@@ -36,22 +36,22 @@ The plugin never edits files on disk: disabling or uninstalling it gives the sto
 
 1. Dashboard > Plugins > Repositories > **+**, then add:
    ```
-   https://raw.githubusercontent.com/Sloodmx/jellyfin-plugin-amberfin/manifest/manifest.json
+   https://raw.githubusercontent.com/Sloodmx/jellyfin-plugin-jellyflix/manifest/manifest.json
    ```
-2. Dashboard > Plugins > Catalog > **Amberfin** > Install.
+2. Dashboard > Plugins > Catalog > **Jellyflix** > Install.
 3. Restart Jellyfin, then reload the web page (Ctrl+F5).
 
 Updates then appear in the catalog like any other plugin.
 
 ### Manually
 
-1. Download `amberfin_<version>.zip` from the [releases](https://github.com/Sloodmx/jellyfin-plugin-amberfin/releases).
-2. Extract `Jellyfin.Plugin.Amberfin.dll` into `<config>/plugins/Amberfin_<version>/`.
+1. Download `jellyflix_<version>.zip` from the [releases](https://github.com/Sloodmx/jellyfin-plugin-jellyflix/releases).
+2. Extract `Jellyfin.Plugin.Jellyflix.dll` into `<config>/plugins/Jellyflix_<version>/`.
 3. Restart Jellyfin.
 
 ## Settings
 
-Dashboard > Plugins > Amberfin. Changes apply at the next page load (F5), no restart needed.
+Dashboard > Plugins > Jellyflix. Changes apply at the next page load (F5), no restart needed.
 
 | Setting | Default | Description |
 |---|---|---|
@@ -74,7 +74,7 @@ Dashboard > Plugins > Amberfin. Changes apply at the next page load (F5), no res
 | New episodes row | on | Recently added episodes you have not watched. |
 | Genre rows | on | One row per popular genre. |
 | Number of genre rows | `3` | How many genre rows to show. |
-| Hand-picked row tag | `amberfin-featured` | Tag movies or series with this (Edit metadata, Tags) to show them in a row. Empty hides the row. |
+| Hand-picked row tag | `jellyflix-featured` | Tag movies or series with this (Edit metadata, Tags) to show them in a row. Empty hides the row. |
 | Hand-picked row title | empty | Empty uses "Staff picks" in the user's language. |
 | Hide the large library tiles | on | The top menu already lists the libraries. |
 | Preview card on hover | on | Desktop only: hovering a card expands it with details and quick actions. |
@@ -101,24 +101,24 @@ Dashboard > Plugins > Amberfin. Changes apply at the next page load (F5), no res
 
 - **Account list hidden by default**: the sign-in page always asks for a username and password. Account tiles (and the Switch Profile menu entry) only appear if you enable them, and even then only for users not hidden from the login screen in Jellyfin.
 - **Poster wall off by default**: the sign-in background follows Jellyfin's own branding. The optional poster wall shows random posters to visitors who are not signed in, so it is opt-in (titles rated above 13 are skipped).
-- `GET /Amberfin/Config` is anonymous because the sign-in page needs it; it only contains the display settings above, never a secret.
+- `GET /Jellyflix/Config` is anonymous because the sign-in page needs it; it only contains the display settings above, never a secret.
 - Trailers (opt-out) load from `youtube-nocookie.com` on desktop browsers only.
 
 ## Uninstall
 
-Dashboard > Plugins > Amberfin > Uninstall, then restart Jellyfin and reload the page. To switch the look off without uninstalling, untick **Enable the skin** under Advanced.
+Dashboard > Plugins > Jellyflix > Uninstall, then restart Jellyfin and reload the page. To switch the look off without uninstalling, untick **Enable the skin** under Advanced.
 
 ## How it works
 
 - A middleware adds one `<link>` and one `<script>` tag to the web client's `index.html` as it is served. The file on disk is not modified.
-- `GET /Amberfin/amberfin.css` and `GET /Amberfin/amberfin.js` serve the embedded assets; URLs carry a content hash, so upgrades bust the browser cache.
+- `GET /Jellyflix/jellyflix.css` and `GET /Jellyflix/jellyflix.js` serve the embedded assets; URLs carry a content hash, so upgrades bust the browser cache.
 - The script only adds classes and a few elements. It never patches the web client's code, so an unexpected web client change degrades to the stock look instead of breaking the page.
 
 ## Build
 
 ```bash
-dotnet build src/Jellyfin.Plugin.Amberfin -c Release -o out
-dotnet test tests/Jellyfin.Plugin.Amberfin.Tests
+dotnet build src/Jellyfin.Plugin.Jellyflix -c Release -o out
+dotnet test tests/Jellyfin.Plugin.Jellyflix.Tests
 ```
 
 Releases: push a tag `vX.Y.Z.W`. The `Release` workflow builds the zip, publishes the GitHub release and updates `manifest.json` on the `manifest` branch. See [CHANGELOG.md](CHANGELOG.md).

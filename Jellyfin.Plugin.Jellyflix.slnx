@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Jellyfin.Plugin.Jellyflix/Jellyfin.Plugin.Jellyflix.csproj" />
+  <Project Path="tests/Jellyfin.Plugin.Jellyflix.Tests/Jellyfin.Plugin.Jellyflix.Tests.csproj" />
+</Solution>

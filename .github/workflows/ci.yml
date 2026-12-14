@@ -21,23 +21,23 @@ jobs:
         with:
           node-version: "24"
       - name: Check the web script
-        run: node --check src/Jellyfin.Plugin.Amberfin/Web/amberfin.js
+        run: node --check src/Jellyfin.Plugin.Jellyflix/Web/jellyflix.js
       - name: Check versions match
         run: |
-          CSPROJ=$(grep -oP '(?<=<AssemblyVersion>)[^<]+' src/Jellyfin.Plugin.Amberfin/Jellyfin.Plugin.Amberfin.csproj)
+          CSPROJ=$(grep -oP '(?<=<AssemblyVersion>)[^<]+' src/Jellyfin.Plugin.Jellyflix/Jellyfin.Plugin.Jellyflix.csproj)
           YAML=$(grep -E '^version:' build.yaml | sed -E 's/.*"(.*)".*/\1/')
           echo "csproj=$CSPROJ build.yaml=$YAML"
           test "$CSPROJ" = "$YAML"
       - name: Build
-        run: dotnet build src/Jellyfin.Plugin.Amberfin -c Release -o out
+        run: dotnet build src/Jellyfin.Plugin.Jellyflix -c Release -o out
       - name: Test
-        run: dotnet test tests/Jellyfin.Plugin.Amberfin.Tests -c Release
+        run: dotnet test tests/Jellyfin.Plugin.Jellyflix.Tests -c Release
       - name: Package
         run: |
           mkdir pkg
-          cp out/Jellyfin.Plugin.Amberfin.dll pkg/
-          (cd pkg && zip -q ../amberfin-${GITHUB_SHA::7}.zip *)
+          cp out/Jellyfin.Plugin.Jellyflix.dll pkg/
+          (cd pkg && zip -q ../jellyflix-${GITHUB_SHA::7}.zip *)
       - uses: actions/upload-artifact@v4
         with:
-          name: amberfin-${{ github.sha }}
-          path: amberfin-*.zip
+          name: jellyflix-${{ github.sha }}
+          path: jellyflix-*.zip

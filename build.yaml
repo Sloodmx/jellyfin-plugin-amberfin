@@ -1,12 +1,12 @@
 ---
-name: "Amberfin"
+name: "Jellyflix"
 guid: "4f3b7a52-8f0e-4c7a-9a8e-5b1d2c3e4f60"
 version: "1.1.1.0"
 targetAbi: "12.4.0.0"
 framework: "net10.0"
 overview: "Streaming-style skin for the Jellyfin web client, adapted from StreamFlix"
 description: >
-  Amberfin restyles the Jellyfin web client like a modern streaming service
+  Jellyflix restyles the Jellyfin web client like a modern streaming service
   (visual language adapted from StreamFlix):
   top navigation bar, billboard, 16:9 rows with hover previews, Top 10,
   redesigned details and episode pages, sign-in page and player skin.
@@ -14,6 +14,6 @@ description: >
 category: "General"
 owner: "Sloodmx"
 artifacts:
-  - "Jellyfin.Plugin.Amberfin.dll"
+  - "Jellyfin.Plugin.Jellyflix.dll"
 changelog: >
   1.1.1.0: Fixes overlapping buttons on TV, a stale "Play S2:E2" label on films, and a less templated look.

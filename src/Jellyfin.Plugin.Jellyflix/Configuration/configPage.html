@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Jellyflix</title>
+</head>
+<body>
+    <div id="JellyflixConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-select,emby-checkbox">
+        <style>
+            #JellyflixConfigPage .amb-cfg-section { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 6px; padding: .4em 1.4em 1em; margin: 0 0 1.4em; }
+            #JellyflixConfigPage .amb-cfg-section > .sectionTitle { margin: .8em 0 .9em; font-weight: 600; letter-spacing: .02em; }
+            #JellyflixConfigPage .amb-cfg-intro { opacity: .8; max-width: 52em; }
+            #JellyflixConfigPage .amb-cfg-save { position: sticky; bottom: 0; padding: .8em 0; background: inherit; z-index: 2; }
+        </style>
+        <div data-role="content">
+            <div class="content-primary">
+                <form id="JellyflixConfigForm">
+                    <div class="verticalSection">
+                        <h2 class="sectionTitle">Jellyflix</h2>
+                        <p class="amb-cfg-intro">A Netflix-style skin for the Jellyfin web client. Changes apply on the next page load (F5). Native apps (Android TV, Roku, iOS...) draw their own interface and are not affected.</p>
+                    </div>
+
+                    <div class="verticalSection amb-cfg-section">
+                        <h3 class="sectionTitle">Marque</h3>
+                        <div class="inputContainer">
+                            <input id="BrandName" name="BrandName" type="text" is="emby-input" maxlength="60" label="Brand name" />
+                            <div class="fieldDescription">Text shown top left and on the sign-in page. Empty uses the server name.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <input id="BrandLogoUrl" name="BrandLogoUrl" type="url" is="emby-input" maxlength="300" label="Brand logo URL" />
+                            <div class="fieldDescription">Optional image (https://... or /path) shown instead of the brand name. Empty keeps the text.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <input id="BrandLogoSize" name="BrandLogoSize" type="number" is="emby-input" min="20" max="100" label="Logo height (px)" />
+                            <div class="fieldDescription">Height of the logo in the top bar. 44 by default; the sign-in page shows it twice as large.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="AccentColor">Accent color</label>
+                            <input id="AccentColor" name="AccentColor" type="color" style="width:6em;height:2.6em;padding:0;border:0;background:none;cursor:pointer" />
+                            <div class="fieldDescription">Buttons, progress bars and highlights. Netflix red is #e50914.</div>
+                        </div>
+                        <div class="selectContainer">
+                            <select is="emby-select" id="CardSize" name="CardSize" label="Poster size"><option value="Small">Small</option><option value="Medium">Medium</option><option value="Large">Large</option></select>
+                            <div class="fieldDescription">Size of the cards in rows and libraries.</div>
+                        </div>
+                    </div>
+
+                    <div class="verticalSection amb-cfg-section">
+                        <h3 class="sectionTitle">Accueil</h3>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="ShowHero" name="ShowHero" type="checkbox" is="emby-checkbox" />
+                                <span>Billboard</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Large featured title at the top of the home page.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="HeroOnPhone" name="HeroOnPhone" type="checkbox" is="emby-checkbox" />
+                                <span>Billboard on phones too</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Poster-style billboard card with Play and My List on screens 800 px wide or less.</div>
+                        </div>
+                        <div class="selectContainer">
+                            <select is="emby-select" id="HeroSource" name="HeroSource" label="Billboard items"><option value="Latest">Recently added</option><option value="Random">Random</option><option value="Unwatched">Random, not watched yet</option></select>
+                            <div class="fieldDescription">Where the billboard picks its titles.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <input id="HeroItemCount" name="HeroItemCount" type="number" is="emby-input" min="1" max="20" label="Number of billboard items" />
+                            <div class="fieldDescription">How many titles the billboard rotates through.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <input id="HeroIntervalSeconds" name="HeroIntervalSeconds" type="number" is="emby-input" min="4" max="60" label="Seconds per billboard item" />
+                            <div class="fieldDescription">Delay before the billboard moves to the next title.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="HeroTrailers" name="HeroTrailers" type="checkbox" is="emby-checkbox" />
+                                <span>Play trailers in the billboard</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Muted YouTube trailer (youtube-nocookie.com), desktop only, never with reduced motion.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="StreamingHome" name="StreamingHome" type="checkbox" is="emby-checkbox" />
+                                <span>Streaming-style rows</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Replaces the stock home sections with full-width rows of 16:9 cards.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="ShowTop10" name="ShowTop10" type="checkbox" is="emby-checkbox" />
+                                <span>Top 10 row</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Most played titles, then the best rated ones.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="RowMyList" name="RowMyList" type="checkbox" is="emby-checkbox" />
+                                <span>My List row</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Your Jellyfin favorites.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="RowBecauseYouWatched" name="RowBecauseYouWatched" type="checkbox" is="emby-checkbox" />
+                                <span>Because you watched row</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Titles similar to the last movie or series you played.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="RowNewEpisodes" name="RowNewEpisodes" type="checkbox" is="emby-checkbox" />
+                                <span>New episodes row</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Recently added episodes you have not watched.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="RowGenres" name="RowGenres" type="checkbox" is="emby-checkbox" />
+                                <span>Genre rows</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">One row per popular genre.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <input id="GenreRowCount" name="GenreRowCount" type="number" is="emby-input" min="1" max="8" label="Number of genre rows" />
+                            <div class="fieldDescription">How many genre rows to show.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <input id="FeaturedTag" name="FeaturedTag" type="text" is="emby-input" maxlength="80" label="Hand-picked row tag" />
+                            <div class="fieldDescription">Tag movies or series with this (Edit metadata, Tags) to show them in a row. Empty hides the row.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <input id="FeaturedTitle" name="FeaturedTitle" type="text" is="emby-input" maxlength="80" label="Hand-picked row title" />
+                            <div class="fieldDescription">Empty uses &quot;Staff picks&quot; in the user&#x27;s language.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="HideMyMediaRow" name="HideMyMediaRow" type="checkbox" is="emby-checkbox" />
+                                <span>Hide the large library tiles</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">The top menu already lists the libraries.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="HoverPreview" name="HoverPreview" type="checkbox" is="emby-checkbox" />
+                                <span>Preview card on hover</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Desktop only: hovering a card expands it with details and quick actions.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="MyListButton" name="MyListButton" type="checkbox" is="emby-checkbox" />
+                                <span>My List buttons</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Adds a + button to the billboard and previews.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <input id="NewBadgeDays" name="NewBadgeDays" type="number" is="emby-input" min="0" max="90" label="NEW badge duration (days)" />
+                            <div class="fieldDescription">Titles added in the last N days get a NEW badge. 0 turns it off.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="UnwatchedDots" name="UnwatchedDots" type="checkbox" is="emby-checkbox" />
+                                <span>Dot on unwatched titles</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Small accent dot on movies and episodes not watched yet.</div>
+                        </div>
+                    </div>
+
+                    <div class="verticalSection amb-cfg-section">
+                        <h3 class="sectionTitle">Fiches</h3>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="EpisodeList" name="EpisodeList" type="checkbox" is="emby-checkbox" />
+                                <span>Redesigned episode list</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Thumbnails, runtimes and summaries on series and season pages.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="SpoilerBlur" name="SpoilerBlur" type="checkbox" is="emby-checkbox" />
+                                <span>Blur unwatched episode thumbnails</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Revealed on hover or focus.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="SpoilerBlurText" name="SpoilerBlurText" type="checkbox" is="emby-checkbox" />
+                                <span>Blur unwatched episode summaries too</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Only applies when thumbnail blur is on.</div>
+                        </div>
+                    </div>
+
+                    <div class="verticalSection amb-cfg-section">
+                        <h3 class="sectionTitle">Lecteur</h3>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="PlayerSkin" name="PlayerSkin" type="checkbox" is="emby-checkbox" />
+                                <span>Restyled player controls</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Seek bar, buttons, skip intro and the next-episode card.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="PauseScreen" name="PauseScreen" type="checkbox" is="emby-checkbox" />
+                                <span>Pause screen</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Shows the title and summary after the video has been paused for a while.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <input id="PauseScreenDelay" name="PauseScreenDelay" type="number" is="emby-input" min="2" max="60" label="Pause screen delay (seconds)" />
+                            <div class="fieldDescription">How long the video stays paused before the pause screen appears.</div>
+                        </div>
+                    </div>
+
+                    <div class="verticalSection amb-cfg-section">
+                        <h3 class="sectionTitle">Connexion</h3>
+                        <div class="selectContainer">
+                            <select is="emby-select" id="LoginBackground" name="LoginBackground" label="Background"><option value="Jellyfin">Jellyfin default (Dashboard, Branding, splash screen)</option><option value="PosterWall">Poster wall from the libraries</option><option value="Plain">Plain</option></select>
+                            <div class="fieldDescription">The poster wall shows random posters to visitors who are not signed in (ratings above 13 are skipped). Off by default.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <input id="ForgotPasswordUrl" name="ForgotPasswordUrl" type="url" is="emby-input" maxlength="300" label="Forgot password link" />
+                            <div class="fieldDescription">Optional https:// page (for example an LDAP self-service portal). Empty keeps Jellyfin&#x27;s own reset flow.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="ShowProfilePicker" name="ShowProfilePicker" type="checkbox" is="emby-checkbox" />
+                                <span>Show account tiles (&quot;Who&#x27;s watching?&quot;)</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Off: always ask for username and password. On: users not hidden from the login screen appear as tiles.</div>
+                        </div>
+                    </div>
+
+                    <div class="verticalSection amb-cfg-section">
+                        <h3 class="sectionTitle">Avance</h3>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="Enabled" name="Enabled" type="checkbox" is="emby-checkbox" />
+                                <span>Enable the skin</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Turn off to get the stock web client back without uninstalling.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input id="ShowSearchBox" name="ShowSearchBox" type="checkbox" is="emby-checkbox" />
+                                <span>Search in the header</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">Search icon in the top bar that opens a search field.</div>
+                        </div>
+                    </div>
+
+                    <div class="amb-cfg-save">
+                        <button is="emby-button" type="submit" class="raised button-submit block emby-button">
+                            <span>Save</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <script type="text/javascript">
+            var JellyflixConfig = {
+                pluginUniqueId: '4f3b7a52-8f0e-4c7a-9a8e-5b1d2c3e4f60',
+                bools: ["ShowHero", "HeroOnPhone", "HeroTrailers", "StreamingHome", "ShowTop10", "RowMyList", "RowBecauseYouWatched", "RowNewEpisodes", "RowGenres", "HideMyMediaRow", "HoverPreview", "MyListButton", "UnwatchedDots", "EpisodeList", "SpoilerBlur", "SpoilerBlurText", "PlayerSkin", "PauseScreen", "ShowProfilePicker", "Enabled", "ShowSearchBox"],
+                ints: ["HeroItemCount", "HeroIntervalSeconds", "GenreRowCount", "BrandLogoSize", "NewBadgeDays", "PauseScreenDelay"],
+                texts: ["BrandName", "BrandLogoUrl", "FeaturedTag", "FeaturedTitle", "ForgotPasswordUrl"],
+                selects: ["CardSize", "HeroSource", "LoginBackground"]
+            };
+
+            document.querySelector('#JellyflixConfigPage').addEventListener('pageshow', function () {
+                var page = this;
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(JellyflixConfig.pluginUniqueId).then(function (config) {
+                    JellyflixConfig.bools.forEach(function (k) {
+                        page.querySelector('#' + k).checked = !!config[k];
+                    });
+                    JellyflixConfig.ints.concat(JellyflixConfig.texts, JellyflixConfig.selects).forEach(function (k) {
+                        page.querySelector('#' + k).value = config[k] == null ? '' : config[k];
+                    });
+                    page.querySelector('#AccentColor').value = /^#[0-9a-f]{6}$/i.test(config.AccentColor) ? config.AccentColor : '#e50914';
+                    Dashboard.hideLoadingMsg();
+                });
+            });
+
+            document.querySelector('#JellyflixConfigForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                var form = this;
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(JellyflixConfig.pluginUniqueId).then(function (config) {
+                    JellyflixConfig.bools.forEach(function (k) {
+                        config[k] = form.querySelector('#' + k).checked;
+                    });
+                    JellyflixConfig.ints.forEach(function (k) {
+                        var input = form.querySelector('#' + k);
+                        var v = parseInt(input.value, 10);
+                        if (!isNaN(v)) {
+                            config[k] = Math.max(+input.min, Math.min(+input.max, v));
+                        }
+                    });
+                    JellyflixConfig.texts.concat(JellyflixConfig.selects).forEach(function (k) {
+                        config[k] = form.querySelector('#' + k).value.trim();
+                    });
+                    config.AccentColor = form.querySelector('#AccentColor').value;
+                    ApiClient.updatePluginConfiguration(JellyflixConfig.pluginUniqueId, config).then(function (result) {
+                        Dashboard.processPluginConfigurationUpdateResult(result);
+                    });
+                });
+                return false;
+            });
+        </script>
+    </div>
+</body>
+</html>

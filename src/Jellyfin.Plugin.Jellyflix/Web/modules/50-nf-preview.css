@@ -1,0 +1,272 @@
+/* Jellyflix module: nf-preview - StreamFlix hover preview
+   Adapted from StreamFlix (GPLv3). 12px rounded card, 16:9 image,
+   play pill button, three round buttons, meta row, genres. */
+html.jellyflix .amb-preview {
+  display: none !important;
+}
+html.jellyflix .amb-nfp {
+  position: fixed;
+  z-index: 1200;
+  left: 0; top: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1b1b20;
+  color: #fff;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.9), 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(var(--nfp-from, 0.7));
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s ease, visibility 0s linear 0.32s;
+  font-family: inherit;
+}
+html.jellyflix .amb-nfp.is-open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  visibility: visible;
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s ease, visibility 0s;
+}
+
+/* ---- Media (16:9 image with scrim) ---- */
+html.jellyflix .amb-nfp-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: #1c1c1c center / cover no-repeat;
+  cursor: pointer;
+  overflow: hidden;
+}
+html.jellyflix .amb-nfp-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(27, 27, 32, 0) 42%, rgba(27, 27, 32, 0.58) 74%, #1b1b20 100%);
+}
+html.jellyflix .amb-nfp-logo {
+  position: absolute;
+  z-index: 1;
+  left: 16px;
+  bottom: 12px;
+  max-width: 58%;
+  max-height: 44%;
+  object-fit: contain;
+  object-position: left bottom;
+}
+html.jellyflix .amb-nfp-name {
+  position: absolute;
+  z-index: 1;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* ---- Body ---- */
+html.jellyflix .amb-nfp-body {
+  padding: 14px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+}
+html.jellyflix .amb-nfp-body > * {
+  animation: nfpRise 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s both;
+}
+@keyframes nfpRise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.jellyflix .amb-nfp-body > * { animation: none; }
+}
+
+/* ---- Action buttons ---- */
+html.jellyflix .amb-nfp-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+html.jellyflix .amb-nfp-spacer { flex: 1; }
+
+/* Play pill button (white, icon + "Lecture" text) */
+html.jellyflix .amb-nfp-btn.amb-nfp-play {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: #fff;
+  color: #0a0a0a;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html.jellyflix .amb-nfp-btn.amb-nfp-play .material-icons {
+  flex: 0 0 15px;
+  font-size: 15px;
+  color: #0a0a0a;
+}
+html.jellyflix .amb-nfp-btn.amb-nfp-play:hover,
+html.jellyflix .amb-nfp-btn.amb-nfp-play:focus-visible {
+  background: rgba(255, 255, 255, 0.86);
+  transform: scale(1.03);
+  outline: none;
+}
+
+/* Round buttons */
+html.jellyflix .amb-nfp-btn {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html.jellyflix .amb-nfp-btn .material-icons {
+  font-size: 16px;
+}
+html.jellyflix .amb-nfp-btn:hover,
+html.jellyflix .amb-nfp-btn:focus-visible {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  transform: scale(1.06);
+  outline: none;
+}
+html.jellyflix .amb-nfp-btn.amb-nfp-more {
+  margin-left: auto;
+}
+
+/* ---- Title (episodes) ---- */
+html.jellyflix .amb-nfp-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- Meta row ---- */
+html.jellyflix .amb-nfp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.7);
+}
+html.jellyflix .amb-nfp-box {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  padding: 0 5px;
+  font-size: 12px;
+  line-height: 18px;
+}
+html.jellyflix .amb-nfp-year { color: #bcbcbc; }
+html.jellyflix .amb-nfp-hd {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 3px;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+}
+
+/* ---- Progress bar ---- */
+html.jellyflix .amb-nfp-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  color: #bcbcbc;
+}
+html.jellyflix .amb-nfp-bar {
+  flex: 1;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 3px;
+  overflow: hidden;
+}
+html.jellyflix .amb-nfp-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #e50914;
+}
+
+/* ---- Genres ---- */
+html.jellyflix .amb-nfp-genres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 7px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.86);
+}
+html.jellyflix .amb-nfp-sep {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  display: inline-block;
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  html.jellyflix .amb-nfp {
+    transition: opacity 0.1s linear;
+    transform: none;
+  }
+  html.jellyflix .amb-nfp-body > * { animation: none; }
+}
+html.jellyflix.layout-tv .amb-nfp {
+  display: none !important;
+}
+
+/* Play is a pill with its label, never squeezed into a 34px circle. */
+html.jellyflix .amb-nfp-actions .amb-nfp-play {
+  width: auto !important;
+  min-width: 0;
+  height: 34px;
+  padding: 0 16px 0 10px !important;
+  gap: 6px;
+  border-radius: 999px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  background: #fff !important;
+  color: #141414 !important;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: visible;
+}
+html.jellyflix .amb-nfp-actions .amb-nfp-play .material-icons {
+  font-size: 22px;
+}
