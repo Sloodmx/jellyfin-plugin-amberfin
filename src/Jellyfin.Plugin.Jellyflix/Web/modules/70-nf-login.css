@@ -42,11 +42,11 @@ html.jellyflix .amb-login-card {
   max-width: calc(100vw - 32px);
   min-height: 0;
   padding: 60px 68px 40px !important;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgb(0 0 0);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   border: 0;
-  border-radius: 4px;
+  border-radius: 15px;
   box-shadow: none;
   animation: none;
 }
