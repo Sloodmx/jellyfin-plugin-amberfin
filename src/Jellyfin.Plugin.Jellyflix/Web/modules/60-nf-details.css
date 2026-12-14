@@ -940,3 +940,28 @@ html.jellyflix .itemDetailPage.amb-nf .mainDetailButtons .detailButton.btnPlayst
     height: 100px !important;
   }
 }
+
+/* Desktop: bigger round avatars, same size for cast, crew and guest stars. */
+@media (min-width: 800px) {
+  html.jellyflix body .personCard {
+    width: 156px !important;
+    min-width: 156px !important;
+    flex: 0 0 156px !important;
+  }
+  html.jellyflix body .personCard .cardScalable {
+    width: 140px !important;
+    height: 140px !important;
+    margin: 0 auto !important;
+  }
+  html.jellyflix body .personCard .cardPadder {
+    width: 140px !important;
+    padding-bottom: 140px !important;
+  }
+  html.jellyflix body .personCard .cardImageContainer {
+    width: 140px !important;
+    height: 140px !important;
+  }
+  html.jellyflix body .personCard .cardText {
+    font-size: 14px;
+  }
+}

@@ -858,6 +858,10 @@
       nav.setAttribute('aria-label', t('libraries'));
       nav.setAttribute('data-key', key);
       navEntries().forEach(function (e) {
+        // The logo is the home button: no separate "Home" link in the bar.
+        if (e.key === 'home') {
+          return;
+        }
         var a = el('a', 'nf-nav-link', e.label);
         a.href = e.href;
         a.setAttribute('data-key', e.key);
