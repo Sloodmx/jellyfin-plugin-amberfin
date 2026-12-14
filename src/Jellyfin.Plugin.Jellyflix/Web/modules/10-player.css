@@ -785,3 +785,34 @@ html.jellyflix.amb-in-player .actionSheet.opened .jf-sheet-close:hover {
 html.jellyflix.amb-in-player .actionSheet.opened:has(.jf-sheet-close) .actionSheetContent {
   padding-top: 36px;
 }
+
+/* Seek bar: the thumb is always visible (it used to appear on hover only, so
+   it vanished when the pointer left the bar during a fast drag, and never
+   showed on touch), and nothing animates while seeking. */
+html.jellyflix.amb-player-skin .videoOsdBottom .osdPositionSlider::-webkit-slider-thumb {
+  transform: scale(1) !important;
+  transition: none !important;
+}
+html.jellyflix.amb-player-skin .videoOsdBottom .osdPositionSlider::-moz-range-thumb {
+  transform: scale(1) !important;
+  transition: none !important;
+}
+html.jellyflix.amb-player-skin .videoOsdBottom .sliderContainer:hover .osdPositionSlider::-webkit-slider-thumb,
+html.jellyflix.amb-player-skin .videoOsdBottom .osdPositionSlider:active::-webkit-slider-thumb,
+html.jellyflix.amb-player-skin .videoOsdBottom .osdPositionSlider:focus::-webkit-slider-thumb {
+  transform: scale(1.3) !important;
+}
+html.jellyflix.amb-player-skin .videoOsdBottom .sliderContainer:hover .osdPositionSlider::-moz-range-thumb,
+html.jellyflix.amb-player-skin .videoOsdBottom .osdPositionSlider:active::-moz-range-thumb,
+html.jellyflix.amb-player-skin .videoOsdBottom .osdPositionSlider:focus::-moz-range-thumb {
+  transform: scale(1.3) !important;
+}
+html.jellyflix.amb-player-skin .videoOsdBottom .osdPositionSlider,
+html.jellyflix.amb-player-skin .videoOsdBottom .sliderContainer .mdl-slider-background-lower,
+html.jellyflix.amb-player-skin .videoOsdBottom .sliderContainer .mdl-slider-background-upper {
+  transition: none !important;
+}
+html.jellyflix.amb-player-skin .videoOsdBottom .osdControls > .flex .sliderContainer:has(.osdPositionSlider:active) .mdl-slider-background-flex {
+  height: 7px;
+  margin-top: -3.5px;
+}
