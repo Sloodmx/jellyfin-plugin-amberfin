@@ -2,7 +2,7 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
-## [Unreleased]
+## [1.3.0.4] - 2026-12-15
 
 ### Fixed
 - Hover preview sometimes did not open until the mouse left the card and came back (pointer already on the card after a scroll, a re-render or before the first mouse move): a light mousemove check now catches up.
