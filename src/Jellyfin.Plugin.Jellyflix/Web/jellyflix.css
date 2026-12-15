@@ -529,6 +529,12 @@ html.jellyflix .playedIndicator {
 html.jellyflix .playedIndicator .material-icons {
   font-size: 15px !important;
 }
+/* Library pages use MUI's CheckIcon (svg), which inherits a dark fill. */
+html.jellyflix .playedIndicator svg,
+html.jellyflix .playedIndicator .indicatorIcon {
+  fill: #fff !important;
+  color: #fff !important;
+}
 html.jellyflix .countIndicator {
   background: var(--amb-accent) !important;
   color: var(--amb-on-accent) !important;

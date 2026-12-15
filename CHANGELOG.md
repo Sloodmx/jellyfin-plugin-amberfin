@@ -10,6 +10,7 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 ### Fixed
 - Header search: typing no longer stops when the search page opens after the first letters.
 - Desktop profile menu: no more horizontal scrollbar.
+- Library pages: the watched check mark is white again (it was drawn dark on the grey badge).
 - Top 10 row: paging arrows like the other rows (it could only be scrolled with a trackpad or Shift+wheel).
 
 ### Changed
