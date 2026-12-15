@@ -2,6 +2,12 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
+## [Unreleased]
+
+### Fixed
+- Hover preview: the card under it is hidden, so its edge and badges no longer peek out like a cut white line.
+- Section title links (My List: Movies >, Shows >): chevron centred on the text.
+
 ## [1.3.0.5] - 2026-12-15
 
 ### Fixed

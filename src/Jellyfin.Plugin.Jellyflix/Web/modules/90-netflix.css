@@ -2268,3 +2268,24 @@ html.jellyflix body .amb-nfp .amb-nfp-actions.is-crowded .amb-nfp-play {
 html.jellyflix body .amb-nfp .amb-nfp-actions.is-crowded .amb-nfp-play > span:not(.material-icons) {
   display: none;
 }
+
+/* Card under an open hover preview: hidden so nothing peeks around it. */
+html.jellyflix body .amb-nfp-src .cardBox,
+html.jellyflix body .amb-nfp-src .cardScalable,
+html.jellyflix body .nf-card.amb-nfp-src {
+  visibility: hidden;
+}
+/* Section title links (My List: Movies >, Shows >): chevron centred on the text. */
+html.jellyflix body .sectionTitleTextButton {
+  display: inline-flex !important;
+  align-items: center !important;
+}
+html.jellyflix body .sectionTitleTextButton .sectionTitle {
+  margin: 0 !important;
+  line-height: 1.2 !important;
+}
+html.jellyflix body .sectionTitleTextButton .material-icons {
+  line-height: 1 !important;
+  margin: 2px 0 0 2px !important;
+  vertical-align: middle;
+}

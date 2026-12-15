@@ -63,6 +63,7 @@
     clearTimeout(st.enter);
     st.enter = null;
     clearTimeout(st.leave);
+    if (st.card) { st.card.classList.remove('amb-nfp-src'); }
     st.card = null;
     st.id = null;
     if (st.node) {
@@ -193,6 +194,10 @@
       var n = node();
       n.textContent = '';
       n.style.pointerEvents = '';
+      // Hide the card under the preview: its edges (and badges) peeked out
+      // around the zoomed card like a cut white line.
+      Array.prototype.forEach.call(document.querySelectorAll('.amb-nfp-src'), function (c) { c.classList.remove('amb-nfp-src'); });
+      card.classList.add('amb-nfp-src');
       n.setAttribute('aria-label', item.Name);
 
       var media = A.el('a', 'amb-nfp-media');
