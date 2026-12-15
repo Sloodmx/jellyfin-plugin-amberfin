@@ -2,7 +2,7 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
-## [Unreleased]
+## [1.3.0.1] - 2026-12-15
 
 ### Fixed
 - My List: titles no longer sit right under the top bar, and posters line up with the row titles.
