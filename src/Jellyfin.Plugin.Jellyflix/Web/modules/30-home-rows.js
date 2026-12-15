@@ -212,9 +212,97 @@
       var inner = track.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       return Math.max(1, inner + (parseFloat(cs.columnGap) || 0));
     }
+    // Netflix paging: the last card shown (even cut) becomes the first one,
+    // and back. Eased glide with the snap off while it runs, so the browser
+    // does not fight the animation.
+    function cardsOf() {
+      return Array.prototype.filter.call(track.children, function (c) {
+        return c.offsetWidth > 0;
+      });
+    }
+    function targetFor(dir) {
+      var cs = window.getComputedStyle(track);
+      var padL = parseFloat(cs.paddingLeft) || 0;
+      var padR = parseFloat(cs.paddingRight) || 0;
+      var max = track.scrollWidth - track.clientWidth;
+      var tl = track.getBoundingClientRect().left;
+      var S = track.scrollLeft;
+      // card x in scroll coordinates
+      var pos = cardsOf().map(function (c) {
+        var r = c.getBoundingClientRect();
+        return { l: r.left - tl + S, r: r.right - tl + S };
+      });
+      if (!pos.length) {
+        return Math.max(0, Math.min(max, S + dir * pageWidth()));
+      }
+      var viewL = S + padL;
+      var viewR = S + track.clientWidth - padR;
+      var i;
+      if (dir > 0) {
+        // last card that is not fully shown becomes the first one
+        for (i = 0; i < pos.length; i++) {
+          if (pos[i].r > viewR + 1) {
+            return Math.min(max, pos[i].l - padL);
+          }
+        }
+        return max;
+      }
+      // back: the first card shown (even cut) becomes the last one
+      var first = 0;
+      for (i = 0; i < pos.length; i++) {
+        if (pos[i].r > viewL + 1) { first = i; break; }
+      }
+      var anchor = pos[first].l < viewL - 1 ? first : Math.max(0, first - 1);
+      var want = pos[anchor].r - (track.clientWidth - padR);
+      for (i = 0; i < pos.length; i++) {
+        if (pos[i].l - padL >= want - 1) {
+          return Math.max(0, Math.min(max, pos[i].l - padL));
+        }
+      }
+      return 0;
+    }
+    var anim = null;
+    function glide(to) {
+      if (A.reducedMotion) {
+        track.scrollLeft = to;
+        return;
+      }
+      if (anim) {
+        window.cancelAnimationFrame(anim);
+      }
+      var from = track.scrollLeft;
+      var dist = to - from;
+      if (Math.abs(dist) < 1) {
+        return;
+      }
+      var dur = Math.min(900, Math.max(520, Math.abs(dist) * 0.55));
+      var t0 = null;
+      track.style.scrollSnapType = 'none';
+      track.classList.add('is-gliding');
+      function step(ts) {
+        if (t0 === null) {
+          t0 = ts;
+        }
+        var k = Math.min(1, (ts - t0) / dur);
+        // easeInOutCubic
+        var e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        track.scrollLeft = from + dist * e;
+        if (k < 1) {
+          anim = window.requestAnimationFrame(step);
+        } else {
+          anim = null;
+          track.classList.remove('is-gliding');
+          window.setTimeout(function () {
+            if (!anim) {
+              track.style.scrollSnapType = '';
+            }
+          }, 60);
+        }
+      }
+      anim = window.requestAnimationFrame(step);
+    }
     function page(dir) {
-      var w = pageWidth();
-      track.scrollBy({ left: dir * w, behavior: A.reducedMotion ? 'auto' : 'smooth' });
+      glide(targetFor(dir));
     }
     prev.addEventListener('click', function () {
       page(-1);

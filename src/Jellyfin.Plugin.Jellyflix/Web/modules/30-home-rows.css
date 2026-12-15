@@ -451,3 +451,17 @@ html.jellyflix .amb-played .material-icons {
     padding-bottom: 0 !important;
   }
 }
+
+/* Row arrows: Netflix-like hover and press feedback. */
+html.jellyflix .nf-row-arrow .material-icons {
+  transition: transform 0.18s ease;
+}
+html.jellyflix .nf-row-arrow:hover .material-icons {
+  transform: scale(1.3);
+}
+html.jellyflix .nf-row-arrow:active .material-icons {
+  transform: scale(1.1);
+}
+html.jellyflix .is-gliding {
+  pointer-events: none;
+}

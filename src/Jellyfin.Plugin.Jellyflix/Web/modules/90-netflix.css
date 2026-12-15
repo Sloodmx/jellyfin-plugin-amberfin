@@ -2356,3 +2356,19 @@ html.jellyflix body .jellyseerr-card .cardScalable,
 html.jellyflix body .je-recommendations-tile .cardScalable {
   outline-offset: -2px !important;
 }
+
+/* Seerr category pages (Pixar, a network, a genre): the top bar already has
+   a back arrow, and the header scrolls away with the page instead of
+   following it under the top bar with a dark band. */
+html.jellyflix body #je-recommendations-category-back {
+  display: none !important;
+}
+html.jellyflix body .je-recommendations-category-header {
+  position: static !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html.jellyflix body .je-recommendations-category-header::before,
+html.jellyflix body .je-recommendations-category-header::after {
+  display: none !important;
+}

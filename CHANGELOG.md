@@ -2,6 +2,14 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
+## [Unreleased]
+
+### Changed
+- Row arrows (every page): Netflix paging, the last card shown (even cut) becomes the first one and back, with an eased glide instead of the browser's jump; arrows grow on hover.
+
+### Fixed
+- Seerr category pages (Pixar, networks, genres): Jellyfin Enhanced's own back arrow hidden (the top bar has one) and the header no longer follows the page under the top bar with a dark band.
+
 ## [1.3.0.8] - 2026-12-15
 
 ### Fixed
