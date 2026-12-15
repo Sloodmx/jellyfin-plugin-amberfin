@@ -1104,6 +1104,7 @@
         }
       });
       input.addEventListener('input', function () {
+        searchTypingUntil = Date.now() + 3000;
         clearTimeout(timer);
         timer = setTimeout(function () {
           if (input.value.trim().length >= 2 || route() === '/search') {
@@ -1112,6 +1113,15 @@
         }, 300);
       });
       input.addEventListener('blur', function () {
+        // The search page mounts its own field (autofocus) and then hides
+        // it, which drops the focus to <body> while the user is typing:
+        // take it back.
+        if (Date.now() < searchTypingUntil) {
+          setTimeout(function () {
+            reclaimSearchFocus(input);
+          }, 0);
+          return;
+        }
         if (!input.value.trim() && route() !== '/search') {
           box.classList.remove('is-open');
           input.tabIndex = -1;
@@ -1132,6 +1142,9 @@
       nav.insertAdjacentElement('afterend', box);
     }
     var onSearch = route() === '/search';
+    if (onSearch && Date.now() < searchTypingUntil && document.activeElement !== input2) {
+      reclaimSearchFocus(input2);
+    }
     if (document.activeElement !== input2) {
       var q = onSearch ? (hashParams().get('query') || '') : '';
       input2.value = q;
@@ -1149,6 +1162,22 @@
   }
 
   var searchFocused = false;
+  var searchTypingUntil = 0;
+
+  function reclaimSearchFocus(input) {
+    var act = document.activeElement;
+    if (act === input || !input.isConnected || input.offsetParent === null) {
+      return;
+    }
+    if (act && act !== document.body && !(act.closest && act.closest('.searchPage'))) {
+      return;
+    }
+    input.focus({ preventScroll: true });
+    var end = input.value.length;
+    try {
+      input.setSelectionRange(end, end);
+    } catch (e) { /* type=search may refuse */ }
+  }
 
   function goSearch(q) {
     q = (q || '').trim();

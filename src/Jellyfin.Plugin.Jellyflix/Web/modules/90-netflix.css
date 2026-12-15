@@ -1893,7 +1893,7 @@ html.jellyflix .nf-card:has(.nf-card-sub) .nf-card-title {
 /* Smaller posters: about 11 per row on a large screen. */
 html.jellyflix .nf-rows {
   --nf-per: 10.8;
-  --nf-gap: 8px;
+  --nf-gap: 14px;
 }
 @media (max-width: 1399px) {
   html.jellyflix .nf-rows { --nf-per: 9.6; }
