@@ -2252,3 +2252,19 @@ html.jellyflix body .amb-nf-round.is-on .material-icons,
 html.jellyflix body .amb-hero-round.is-on .material-icons {
   color: #141414 !important;
 }
+
+/* Hover preview, Continue Watching (6 buttons): round Play, tighter gaps. */
+html.jellyflix body .amb-nfp .amb-nfp-actions.is-crowded {
+  gap: 5px;
+}
+html.jellyflix body .amb-nfp .amb-nfp-actions.is-crowded .amb-nfp-play {
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 !important;
+  justify-content: center;
+  border-radius: 50% !important;
+}
+html.jellyflix body .amb-nfp .amb-nfp-actions.is-crowded .amb-nfp-play > span:not(.material-icons) {
+  display: none;
+}

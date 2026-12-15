@@ -302,6 +302,13 @@
       more.setAttribute('aria-label', more.title);
       more.appendChild(A.icon('expand_more'));
       row.appendChild(more);
+      // Continue Watching adds a remove button: keep the row inside the card
+      // by turning Play / Resume into a round icon button.
+      if (row.querySelector('.amb-nfp-remove')) {
+        row.classList.add('is-crowded');
+        play.title = play.textContent.trim();
+        play.setAttribute('aria-label', play.title);
+      }
       body.appendChild(row);
 
       if (item.Type === 'Episode') {
