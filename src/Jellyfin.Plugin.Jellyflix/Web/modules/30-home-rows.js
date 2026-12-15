@@ -241,21 +241,25 @@
       var viewR = S + track.clientWidth - padR;
       var i;
       if (dir > 0) {
-        // last card that is not fully shown becomes the first one
+        // the last card shown (fully or cut) becomes the first one
+        var last = -1;
         for (i = 0; i < pos.length; i++) {
-          if (pos[i].r > viewR + 1) {
-            return Math.min(max, pos[i].l - padL);
+          if (pos[i].l < viewR - 1) {
+            last = i;
           }
         }
-        return max;
+        if (last <= 0) {
+          return Math.min(max, S + pageWidth());
+        }
+        return Math.min(max, pos[last].l - padL);
       }
       // back: the first card shown (even cut) becomes the last one
       var first = 0;
       for (i = 0; i < pos.length; i++) {
         if (pos[i].r > viewL + 1) { first = i; break; }
       }
-      var anchor = pos[first].l < viewL - 1 ? first : Math.max(0, first - 1);
-      var want = pos[anchor].r - (track.clientWidth - padR);
+      // the first card shown becomes the last one
+      var want = pos[first].r - (track.clientWidth - padR);
       for (i = 0; i < pos.length; i++) {
         if (pos[i].l - padL >= want - 1) {
           return Math.max(0, Math.min(max, pos[i].l - padL));

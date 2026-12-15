@@ -5,6 +5,7 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 ## [Unreleased]
 
 ### Changed
+- Row arrows: the last card shown, even fully visible, becomes the first one after a click (and the first one becomes the last going back).
 - Seerr recommendation rows: Jellyfin Enhanced's scroll buttons replaced by the Jellyflix row arrows (same Netflix paging and glide as the home rows).
 
 ## [1.3.0.9] - 2026-12-15
