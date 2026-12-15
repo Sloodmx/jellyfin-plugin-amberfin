@@ -1142,61 +1142,62 @@ html.jellyflix .homePage .tabContent.amb-mylist .itemsContainer {
   }
 }
 
-/* My List, Netflix-like: a page title, small grey group labels, a clean
-   poster grid (no titles, ribbons or counts under the posters: the hover
-   preview has them), and no zoom or white ring on hover, which the row
-   clipped at the top. */
+/* My List looks like the Movies / TV Shows library pages: big bold page
+   title, wrapped poster grid (same card size and spacing), titles and years
+   under the posters, no zoom ring on hover. */
 html.jellyflix .homePage .tabContent.amb-mylist > .amb-mylist-title {
-  margin: 0 0 14px;
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  margin: 0 0 10px;
+  font-size: 2.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   color: #fff;
 }
-html.jellyflix .homePage .tabContent.amb-mylist .sectionTitleTextButton {
-  pointer-events: auto;
-}
 html.jellyflix .homePage .tabContent.amb-mylist .sectionTitle {
-  font-size: 1.05rem !important;
+  font-size: 1.15rem !important;
   font-weight: 600 !important;
-  color: rgba(255, 255, 255, 0.62) !important;
-  text-transform: none;
+  color: rgba(255, 255, 255, 0.7) !important;
 }
 html.jellyflix .homePage .tabContent.amb-mylist .sectionTitleTextButton:hover .sectionTitle {
   color: #fff !important;
 }
-html.jellyflix .homePage .tabContent.amb-mylist .cardFooter,
-html.jellyflix .homePage .tabContent.amb-mylist .cardText,
-html.jellyflix .homePage .tabContent.amb-mylist .nf-ribbon,
-html.jellyflix .homePage .tabContent.amb-mylist .countIndicator {
+html.jellyflix .homePage .tabContent.amb-mylist .emby-scroller,
+html.jellyflix .homePage .tabContent.amb-mylist .emby-scroller-container {
+  overflow: visible !important;
+}
+html.jellyflix .homePage .tabContent.amb-mylist .itemsContainer.scrollSlider {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  transform: none !important;
+  white-space: normal !important;
+  width: auto !important;
+}
+html.jellyflix .homePage .tabContent.amb-mylist .scrollbuttoncontainer {
   display: none !important;
 }
+html.jellyflix .homePage .tabContent.amb-mylist .itemsContainer > .card {
+  width: var(--amb-lib-card, 147px) !important;
+  max-width: none !important;
+  flex: none !important;
+}
 html.jellyflix .homePage .tabContent.amb-mylist .card .cardBox,
-html.jellyflix .homePage .tabContent.amb-mylist .card:hover .cardBox,
-html.jellyflix .homePage .tabContent.amb-mylist .card:focus-within .cardBox {
+html.jellyflix .homePage .tabContent.amb-mylist .card:hover .cardBox {
   transform: none !important;
 }
 html.jellyflix .homePage .tabContent.amb-mylist .card .cardScalable,
 html.jellyflix .homePage .tabContent.amb-mylist .card:hover .cardScalable {
   outline: 0 !important;
-  box-shadow: none !important;
-  border-radius: 6px;
 }
-html.jellyflix .homePage .tabContent.amb-mylist .card.show-focus:focus .cardScalable,
 html.jellyflix .homePage .tabContent.amb-mylist .card:focus-visible .cardScalable {
   outline: 2px solid #fff !important;
   outline-offset: 2px;
 }
-html.jellyflix .homePage .tabContent.amb-mylist .itemsContainer {
-  row-gap: 14px;
-}
-html.jellyflix .homePage .tabContent.amb-mylist .sections > .verticalSection {
-  margin-bottom: 1.2em !important;
-}
 @media (max-width: 799px) {
   html.jellyflix .homePage .tabContent.amb-mylist > .amb-mylist-title {
-    font-size: 1.5rem;
-    margin-bottom: 10px;
+    font-size: 1.6rem;
+  }
+  html.jellyflix .homePage .tabContent.amb-mylist .itemsContainer > .card {
+    width: 33.333% !important;
   }
 }
 
