@@ -2,7 +2,7 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
-## [Unreleased]
+## [1.3.1.1] - 2026-12-15
 
 ### Fixed
 - Seerr recommendation rows: Jellyflix arrows removed again, Jellyfin Enhanced's own round buttons are back (the two systems doubled the buttons and misaligned the cards after paging).
