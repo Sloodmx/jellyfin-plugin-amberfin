@@ -2,11 +2,14 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
-## [Unreleased]
+## [1.3.0.6] - 2026-12-15
 
 ### Fixed
 - Hover preview: the badges of the card under it (watched check, counts, ribbons) are hidden while it is open, so they no longer peek out above it.
 - Section title links (My List: Movies >, Shows >): chevron centred on the text.
+
+### Added
+- Style for the active filter button of the Jellyseerr recommendations (Jellyfin Enhanced).
 
 ## [1.3.0.5] - 2026-12-15
 
