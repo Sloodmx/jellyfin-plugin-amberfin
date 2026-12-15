@@ -2,6 +2,11 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
+## [Unreleased]
+
+### Fixed
+- Seasonal row: a title needs two of the season's tags or the holiday in its name, so films with a single Christmas scene (Harry Potter, Iron Man 3, Superman) stay out.
+
 ## [1.3.0.2] - 2026-12-15
 
 ### Changed

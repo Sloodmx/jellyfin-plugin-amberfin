@@ -494,9 +494,11 @@
 
   var SEASONS = [
     { key: 'christmas', from: function (y) { return day(y, 12, 1); }, to: function (y) { return day(y, 12, 26); },
-      tags: ['christmas', 'xmas', 'christmas eve', 'christmas party', 'christmas tree', 'santa claus', 'santa', 'christmas spirit', 'holiday season', 'north pole', 'elf', 'snowman', 'no\u00ebl'] },
+      tags: ['christmas', 'xmas', 'christmas eve', 'christmas party', 'christmas tree', 'santa claus', 'santa', 'christmas spirit', 'holiday season', 'holiday', 'north pole', 'elf', 'snowman', 'no\u00ebl', 'saving christmas', 'christmas wish', 'letter to santa claus', 'holiday comedy', 'reindeer', 'grinch'],
+      title: /no[e\u00eb]l|christmas|xmas|santa|grinch|sapin|scrooge/i },
     { key: 'valentine', from: function (y) { return day(y, 2, 1); }, to: function (y) { return day(y, 2, 14); },
       tags: ['valentine\'s day', 'romantic comedy', 'love at first sight', 'romance', 'true love', 'saint valentin'],
+      title: /valentin/i,
       genres: ['Romance'] },
     { key: 'easter', from: function (y) { return addDays(easter(y), -10); }, to: function (y) { return addDays(easter(y), 1); },
       tags: ['easter', 'easter bunny', 'easter egg', 'bunny', 'rabbit', 'p\u00e2ques'] },
@@ -504,6 +506,7 @@
       tags: ['summer', 'summer vacation', 'summer camp', 'beach', 'road trip', 'vacation', 'surfing', '\u00e9t\u00e9'] },
     { key: 'halloween', from: function (y) { return day(y, 10, 1); }, to: function (y) { return day(y, 10, 31); },
       tags: ['halloween', 'haunted house', 'ghost', 'witch', 'zombie', 'vampire', 'werewolf', 'monster', 'trick or treating', 'pumpkin', 'slasher', 'possession'],
+      title: /halloween/i,
       genres: ['Horror', 'Horreur', 'Horror Film', 'Terror'] }
   ];
 
@@ -527,24 +530,44 @@
     })[0] || null;
   }
 
+  /* A single keyword is not enough: TMDb tags Harry Potter or Iron Man 3
+     "christmas" because one scene happens then. A title needs two of the
+     season's tags, or the holiday in its name; titles from the genre
+     fallback (Horror, Romance) always count. */
+  function seasonal(season, it) {
+    if (season.title && season.title.test(it.Name || '')) {
+      return true;
+    }
+    var want = {};
+    season.tags.forEach(function (t) {
+      want[t.toLowerCase()] = 1;
+    });
+    var hits = (it.Tags || []).filter(function (t) {
+      return want[String(t).toLowerCase()];
+    }).length;
+    return hits >= 2;
+  }
+
   function loadSeason(season) {
     var list = [];
     var seen = {};
-    function take(r) {
+    function take(r, check) {
       (r.Items || []).forEach(function (it) {
-        if (!seen[it.Id]) {
+        if (!seen[it.Id] && (!check || seasonal(season, it))) {
           seen[it.Id] = 1;
           list.push(it);
         }
       });
     }
-    var base = { IncludeItemTypes: 'Movie,Series', SortBy: 'Random', Limit: 24 };
-    return items(Object.assign({ Tags: season.tags.join('|') }, base)).then(function (r) {
-      take(r);
+    var base = { IncludeItemTypes: 'Movie,Series', SortBy: 'Random', Limit: 60 };
+    return items(Object.assign({ Tags: season.tags.join('|'), Fields: FIELDS + ',Tags' }, base)).then(function (r) {
+      take(r, true);
       if (list.length >= 12 || !season.genres) {
         return null;
       }
-      return items(Object.assign({ Genres: season.genres.join('|') }, base)).then(take);
+      return items(Object.assign({ Genres: season.genres.join('|') }, base, { Limit: 24 })).then(function (g) {
+        take(g, false);
+      });
     }).then(function () {
       return { items: list.slice(0, 24), min: 3 };
     });
