@@ -158,6 +158,13 @@ public class PluginConfiguration : BasePluginConfiguration
     public string Top10Source { get; set; } = "Trending";
 
     /// <summary>
+    /// Gets or sets the order of the home rows, as comma-separated keys:
+    /// continue, latest, top10, seasonal, mylist, because, neweps, featured, genres.
+    /// Missing keys follow in the default order.
+    /// </summary>
+    public string RowOrder { get; set; } = "continue,latest,top10,seasonal,mylist,because,neweps,featured,genres";
+
+    /// <summary>
     /// Gets or sets a value indicating whether the home page shows genre rows.
     /// </summary>
     public bool RowGenres { get; set; } = true;

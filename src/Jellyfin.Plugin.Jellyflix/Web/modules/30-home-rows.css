@@ -425,3 +425,15 @@ html.jellyflix .amb-played .material-icons {
     font-size: 12px !important;
   }
 }
+
+/* Touch: free momentum scrolling. Snap points stopped a fast swipe on every
+   card, which felt like the row was stuck. */
+@media (hover: none), (max-width: 799px) {
+  html.jellyflix:not(.amb-mouse) .nf-row-track,
+  html.jellyflix:not(.amb-mouse) .amb-top10-track {
+    scroll-snap-type: none !important;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+  }
+}

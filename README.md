@@ -76,6 +76,7 @@ Dashboard > Plugins > Jellyflix. Changes apply at the next page load (F5), no re
 | Because you watched row | on | Titles similar to the last movie or series you played. |
 | New episodes row | on | Recently added episodes you have not watched. |
 | Top 10 source | Trending | Trending: this week's TMDb trends that are in the library, topped up with the most played titles. Local: most played titles. |
+| Row order | continue, latest, top10, seasonal, mylist, because, neweps, featured, genres | Order of the home rows, set with arrows in the Rows tab. |
 | Seasonal row | on | Themed row around holidays (Halloween in October, Christmas in December, Valentine's Day, Easter, summer), picked from tags (TMDb keywords) with a genre fallback. |
 | Genre rows | on | One row per popular genre. |
 | Number of genre rows | `3` | How many genre rows to show. |

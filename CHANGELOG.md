@@ -2,9 +2,11 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
-## [Unreleased]
+## [1.3.0.0] - 2026-12-15
 
 ### Added
+- Settings page split into tabs (Brand, Home, Rows, Details, Player, Sign-in, Advanced).
+- Home row order setting: tick the rows to show and order them with arrows (Rows tab).
 - Top 10 source setting, "Trending" by default: this week's TMDb trends found in the library (most trending first, refreshed every 6 hours, using Jellyfin's built-in TMDb access), topped up with the most played titles. "Local" keeps the old ranking.
 - Small watched badge on home row posters and the Top 10, on every device.
 - Seasonal home row (setting, on by default): Halloween all October, Christmas in December, Valentine's Day, Easter and summer. Titles come from tags (TMDb keywords), with a genre fallback for Halloween and Valentine's Day.
@@ -21,6 +23,7 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 ### Changed
 - Desktop: smaller posters in the home rows (about 11 per row on a large screen); the whole Top 10 fits on one line, no scrolling.
 - Desktop sign-in card: dark glass (translucent, blurred, thin border and shadow) instead of a flat black block.
+- Phones: free momentum scrolling in rows and the Top 10 (no more stop on every card); the "10" of the Top 10 is readable.
 - Hover preview opens faster on row cards (220 ms instead of 400 ms; the Top 10 keeps 400 ms).
 
 ## [1.2.0.0] - 2026-12-14

@@ -2186,3 +2186,16 @@ html.jellyflix .nf-back .material-icons {
     box-shadow: 0 6px 18px rgba(229, 9, 20, 0.28);
   }
 }
+
+/* Phones and tablets: "10" is twice as wide as one digit, so give the 10th
+   slot more room on the left and a slightly smaller numeral, else the
+   poster hides the 0. */
+@media (max-width: 1099px) {
+  html.jellyflix body .amb-top10-item:nth-child(10) {
+    padding-left: 84px !important;
+  }
+  html.jellyflix body .amb-top10-item:nth-child(10) .amb-top10-num {
+    font-size: 80px !important;
+    letter-spacing: -0.08em !important;
+  }
+}

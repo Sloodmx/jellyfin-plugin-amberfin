@@ -576,12 +576,21 @@
     ctx.sections.insertAdjacentElement('afterend', host);
     calls = 0;
     ribboned.clear();
-    var add = function (r) {
-      host.appendChild(r);
+    /* Row order comes from the RowOrder setting: one hidden slot per row
+       kind, and each row is inserted just before its slot, so rows that
+       load late (genres) and the core's Top 10 still land in place. */
+    var order = rowOrder(cfg);
+    order.forEach(function (key) {
+      var slot = A.el('i', 'nf-slot');
+      slot.hidden = true;
+      slot.setAttribute('data-slot', key);
+      host.appendChild(slot);
+    });
+    var add = function (r, key) {
+      var slot = host.querySelector(':scope > [data-slot="' + key + '"]');
+      host.insertBefore(r, slot);
       observeRow(r);
     };
-    /* Order: Continue watching, New movies, New TV shows, Top 10,
-       My List and the personalised rows. */
     var rest = function (views) {
       if (cfg.StreamingHome !== false) {
         var libs = views.filter(function (v) {
@@ -589,7 +598,7 @@
         }).sort(function (x, y) {
           return (x.CollectionType === 'movies' ? 0 : 1) - (y.CollectionType === 'movies' ? 0 : 1);
         });
-        add(makeRow('continue', '', loadContinue, { progress: true }));
+        add(makeRow('continue', '', loadContinue, { progress: true }), 'continue');
         libs.forEach(function (v) {
           // "New Movies" / "New TV Shows"; the library name only when two
           // libraries of the same kind would share a title.
@@ -600,29 +609,29 @@
           // The row title already says "new": no ribbons there.
           add(makeRow('latest-' + v.Id, title, function () {
             return loadLatest(v);
-          }, { noRibbon: true }));
+          }, { noRibbon: true }), 'latest');
         });
       }
       var season = cfg.RowSeasonal !== false ? currentSeason() : null;
       if (season) {
         add(makeRow('season-' + season.key, A.t('hrSeason_' + season.key), function () {
           return loadSeason(season);
-        }));
+        }), 'seasonal');
       }
       if (cfg.RowMyList) {
-        add(makeRow('mylist', A.t('hrMyList'), loadMyList));
+        add(makeRow('mylist', A.t('hrMyList'), loadMyList), 'mylist');
       }
       if (cfg.RowBecauseYouWatched) {
-        add(makeRow('because', '', loadBecause));
+        add(makeRow('because', '', loadBecause), 'because');
       }
       if (cfg.RowNewEpisodes) {
-        add(makeRow('neweps', A.t('hrNewEps'), loadNewEpisodes, { noRibbon: true }));
+        add(makeRow('neweps', A.t('hrNewEps'), loadNewEpisodes, { noRibbon: true }), 'neweps');
       }
       var tag = (cfg.FeaturedTag || '').trim();
       if (tag) {
         add(makeRow('featured', (cfg.FeaturedTitle || '').trim() || A.t('hrStaff'), function () {
           return loadFeatured(tag);
-        }));
+        }), 'featured');
       }
       var n = Math.max(0, Math.min(8, cfg.GenreRowCount | 0));
       if (cfg.RowGenres && n) {
@@ -630,12 +639,13 @@
           genres.forEach(function (g) {
             add(makeRow('genre', g, function () {
               return loadGenre(g);
-            }));
+            }), 'genres');
           });
         }).catch(function () {});
       }
       placeTop10(ctx, host);
     };
+
     A.api().getUserViews({}, uid()).then(function (r) {
       rest((r && r.Items) || []);
     }).catch(function () {
@@ -663,17 +673,31 @@
   }
 
   /* Order: Continue Watching, New movies, New TV shows, then the Top 10. */
+  var ROW_KEYS = ['continue', 'latest', 'top10', 'seasonal', 'mylist', 'because', 'neweps', 'featured', 'genres'];
+
+  /* Saved order first (unknown keys dropped), then any key it lacks in the
+     default order, so a new row kind always shows up somewhere. */
+  function rowOrder(cfg) {
+    var saved = String(cfg.RowOrder || '').split(',').map(function (k) {
+      return k.trim();
+    }).filter(function (k, i, all) {
+      return ROW_KEYS.indexOf(k) >= 0 && all.indexOf(k) === i;
+    });
+    return saved.concat(ROW_KEYS.filter(function (k) {
+      return saved.indexOf(k) < 0;
+    }));
+  }
+
   function placeTop10(ctx, host) {
     var top = ctx.tab.querySelector('.amb-top10');
     if (!top || !host) {
       return;
     }
     pageTop10(top);
-    var latest = host.querySelectorAll(':scope > [data-row^="latest-"]');
-    var anchor = latest.length ? latest[latest.length - 1] : host.querySelector(':scope > [data-row="continue"]');
-    if (anchor) {
-      if (anchor.nextElementSibling !== top) {
-        anchor.insertAdjacentElement('afterend', top);
+    var slot = host.querySelector(':scope > [data-slot="top10"]');
+    if (slot) {
+      if (slot.previousElementSibling !== top) {
+        host.insertBefore(top, slot);
       }
     } else if (host.firstElementChild !== top) {
       host.insertBefore(top, host.firstElementChild);

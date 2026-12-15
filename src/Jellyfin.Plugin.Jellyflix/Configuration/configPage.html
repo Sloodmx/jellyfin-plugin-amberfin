@@ -10,6 +10,21 @@
             #JellyflixConfigPage .amb-cfg-section { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 6px; padding: .4em 1.4em 1em; margin: 0 0 1.4em; }
             #JellyflixConfigPage .amb-cfg-section > .sectionTitle { margin: .8em 0 .9em; font-weight: 600; letter-spacing: .02em; }
             #JellyflixConfigPage .amb-cfg-intro { opacity: .8; max-width: 52em; }
+            #JellyflixConfigPage .amb-cfg-tabs { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: .4em; padding: .6em 0; margin: 0 0 1em; background: var(--theme-body-background, #101010); }
+            #JellyflixConfigPage .amb-cfg-tab { border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.04); color: inherit; border-radius: 999px; padding: .45em 1.1em; font: inherit; cursor: pointer; }
+            #JellyflixConfigPage .amb-cfg-tab:hover { background: rgba(255,255,255,.1); }
+            #JellyflixConfigPage .amb-cfg-tab.is-active { background: #fff; color: #111; border-color: #fff; font-weight: 600; }
+            #JellyflixConfigPage .amb-cfg-section[data-tab]:not(.is-active) { display: none; }
+            #JellyflixConfigPage .amb-row-list { list-style: none; margin: 0 0 1.4em; padding: 0; }
+            #JellyflixConfigPage .amb-row-item { display: flex; align-items: center; gap: .8em; padding: .5em .7em; margin: 0 0 .4em; border-radius: 6px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
+            #JellyflixConfigPage .amb-row-toggle { width: 2.2em; flex: none; display: flex; justify-content: center; }
+            #JellyflixConfigPage .amb-row-toggle .emby-checkbox-label { margin: 0; padding-left: 1.8em; min-height: 1.8em; }
+            #JellyflixConfigPage .amb-row-always { opacity: .5; }
+            #JellyflixConfigPage .amb-row-text { flex: 1; display: flex; flex-direction: column; }
+            #JellyflixConfigPage .amb-row-text small { opacity: .65; }
+            #JellyflixConfigPage .amb-row-item button { background: none; border: 0; color: inherit; cursor: pointer; padding: .2em; border-radius: 50%; }
+            #JellyflixConfigPage .amb-row-item button:hover { background: rgba(255,255,255,.12); }
+            #JellyflixConfigPage .amb-row-item:first-child .amb-row-up, #JellyflixConfigPage .amb-row-item:last-child .amb-row-down { visibility: hidden; }
             #JellyflixConfigPage .amb-cfg-save { position: sticky; bottom: 0; padding: .8em 0; background: inherit; z-index: 2; }
         </style>
         <div data-role="content">
@@ -20,8 +35,18 @@
                         <p class="amb-cfg-intro">A Netflix-style skin for the Jellyfin web client. Changes apply on the next page load (F5). Native apps (Android TV, Roku, iOS...) draw their own interface and are not affected.</p>
                     </div>
 
-                    <div class="verticalSection amb-cfg-section">
-                        <h3 class="sectionTitle">Marque</h3>
+                    <div class="amb-cfg-tabs" role="tablist">
+                        <button type="button" role="tab" class="amb-cfg-tab" data-tab="brand">Brand</button>
+                        <button type="button" role="tab" class="amb-cfg-tab" data-tab="home">Home</button>
+                        <button type="button" role="tab" class="amb-cfg-tab" data-tab="rows">Rows</button>
+                        <button type="button" role="tab" class="amb-cfg-tab" data-tab="details">Details</button>
+                        <button type="button" role="tab" class="amb-cfg-tab" data-tab="player">Player</button>
+                        <button type="button" role="tab" class="amb-cfg-tab" data-tab="signin">Sign-in</button>
+                        <button type="button" role="tab" class="amb-cfg-tab" data-tab="advanced">Advanced</button>
+                    </div>
+
+                    <div class="verticalSection amb-cfg-section" data-tab="brand">
+                        <h3 class="sectionTitle">Brand</h3>
                         <div class="inputContainer">
                             <input id="BrandName" name="BrandName" type="text" is="emby-input" maxlength="60" label="Brand name" />
                             <div class="fieldDescription">Text shown top left and on the sign-in page. Empty uses the server name.</div>
@@ -45,8 +70,8 @@
                         </div>
                     </div>
 
-                    <div class="verticalSection amb-cfg-section">
-                        <h3 class="sectionTitle">Accueil</h3>
+                    <div class="verticalSection amb-cfg-section" data-tab="home">
+                        <h3 class="sectionTitle">Home</h3>
                         <div class="checkboxContainer checkboxContainer-withDescription">
                             <label class="emby-checkbox-label">
                                 <input id="ShowHero" name="ShowHero" type="checkbox" is="emby-checkbox" />
@@ -89,64 +114,6 @@
                         </div>
                         <div class="checkboxContainer checkboxContainer-withDescription">
                             <label class="emby-checkbox-label">
-                                <input id="ShowTop10" name="ShowTop10" type="checkbox" is="emby-checkbox" />
-                                <span>Top 10 row</span>
-                            </label>
-                            <div class="fieldDescription checkboxFieldDescription">The ten titles picked by the source below.</div>
-                        </div>
-                        <div class="selectContainer">
-                            <select is="emby-select" id="Top10Source" name="Top10Source" label="Top 10 source"><option value="Trending">Trending this week (TMDb)</option><option value="Local">Most played on this server</option></select>
-                            <div class="fieldDescription">Trending: this week's most popular movies and shows on TMDb that are in your library, refreshed every 6 hours, topped up with the most played titles. Uses Jellyfin's built-in TMDb access, nothing to configure.</div>
-                        </div>
-                        <div class="checkboxContainer checkboxContainer-withDescription">
-                            <label class="emby-checkbox-label">
-                                <input id="RowMyList" name="RowMyList" type="checkbox" is="emby-checkbox" />
-                                <span>My List row</span>
-                            </label>
-                            <div class="fieldDescription checkboxFieldDescription">Your Jellyfin favorites.</div>
-                        </div>
-                        <div class="checkboxContainer checkboxContainer-withDescription">
-                            <label class="emby-checkbox-label">
-                                <input id="RowBecauseYouWatched" name="RowBecauseYouWatched" type="checkbox" is="emby-checkbox" />
-                                <span>Because you watched row</span>
-                            </label>
-                            <div class="fieldDescription checkboxFieldDescription">Titles similar to the last movie or series you played.</div>
-                        </div>
-                        <div class="checkboxContainer checkboxContainer-withDescription">
-                            <label class="emby-checkbox-label">
-                                <input id="RowNewEpisodes" name="RowNewEpisodes" type="checkbox" is="emby-checkbox" />
-                                <span>New episodes row</span>
-                            </label>
-                            <div class="fieldDescription checkboxFieldDescription">Recently added episodes you have not watched.</div>
-                        </div>
-                        <div class="checkboxContainer checkboxContainer-withDescription">
-                            <label class="emby-checkbox-label">
-                                <input id="RowSeasonal" name="RowSeasonal" type="checkbox" is="emby-checkbox" />
-                                <span>Seasonal row</span>
-                            </label>
-                            <div class="fieldDescription checkboxFieldDescription">A themed row around holidays: Halloween in October, Christmas in December, Valentine's Day, Easter and summer. Titles are picked from their tags (TMDb keywords such as "christmas" or "halloween"), with a genre fallback for Halloween and Valentine's Day.</div>
-                        </div>
-                        <div class="checkboxContainer checkboxContainer-withDescription">
-                            <label class="emby-checkbox-label">
-                                <input id="RowGenres" name="RowGenres" type="checkbox" is="emby-checkbox" />
-                                <span>Genre rows</span>
-                            </label>
-                            <div class="fieldDescription checkboxFieldDescription">One row per popular genre.</div>
-                        </div>
-                        <div class="inputContainer">
-                            <input id="GenreRowCount" name="GenreRowCount" type="number" is="emby-input" min="1" max="8" label="Number of genre rows" />
-                            <div class="fieldDescription">How many genre rows to show.</div>
-                        </div>
-                        <div class="inputContainer">
-                            <input id="FeaturedTag" name="FeaturedTag" type="text" is="emby-input" maxlength="80" label="Hand-picked row tag" />
-                            <div class="fieldDescription">Tag movies or series with this (Edit metadata, Tags) to show them in a row. Empty hides the row.</div>
-                        </div>
-                        <div class="inputContainer">
-                            <input id="FeaturedTitle" name="FeaturedTitle" type="text" is="emby-input" maxlength="80" label="Hand-picked row title" />
-                            <div class="fieldDescription">Empty uses &quot;Staff picks&quot; in the user&#x27;s language.</div>
-                        </div>
-                        <div class="checkboxContainer checkboxContainer-withDescription">
-                            <label class="emby-checkbox-label">
                                 <input id="HideMyMediaRow" name="HideMyMediaRow" type="checkbox" is="emby-checkbox" />
                                 <span>Hide the large library tiles</span>
                             </label>
@@ -179,8 +146,85 @@
                         </div>
                     </div>
 
-                    <div class="verticalSection amb-cfg-section">
-                        <h3 class="sectionTitle">Fiches</h3>
+                    <div class="verticalSection amb-cfg-section" data-tab="rows">
+                        <h3 class="sectionTitle">Home rows</h3>
+                        <div class="fieldDescription" style="margin-bottom:.8em">Tick the rows to show and use the arrows to set their order on the home page.</div>
+                        <ul id="RowOrder" class="amb-row-list">
+                            <li class="amb-row-item" data-key="continue">
+                                <span class="amb-row-toggle"><span class="amb-row-always">&#10003;</span></span>
+                                <span class="amb-row-text"><b>Continue Watching</b><small>Titles in progress.</small></span>
+                                <button type="button" is="paper-icon-button-light" class="amb-row-up" title="Move up"><span class="material-icons keyboard_arrow_up" aria-hidden="true"></span></button>
+                                <button type="button" is="paper-icon-button-light" class="amb-row-down" title="Move down"><span class="material-icons keyboard_arrow_down" aria-hidden="true"></span></button>
+                            </li>
+                            <li class="amb-row-item" data-key="latest">
+                                <span class="amb-row-toggle"><span class="amb-row-always">&#10003;</span></span>
+                                <span class="amb-row-text"><b>New Movies / New TV Shows</b><small>Recently added, one row per library.</small></span>
+                                <button type="button" is="paper-icon-button-light" class="amb-row-up" title="Move up"><span class="material-icons keyboard_arrow_up" aria-hidden="true"></span></button>
+                                <button type="button" is="paper-icon-button-light" class="amb-row-down" title="Move down"><span class="material-icons keyboard_arrow_down" aria-hidden="true"></span></button>
+                            </li>
+                            <li class="amb-row-item" data-key="top10">
+                                <span class="amb-row-toggle"><label class="emby-checkbox-label"><input id="ShowTop10" name="ShowTop10" type="checkbox" is="emby-checkbox" /><span></span></label></span>
+                                <span class="amb-row-text"><b>Top 10</b><small>Source below.</small></span>
+                                <button type="button" is="paper-icon-button-light" class="amb-row-up" title="Move up"><span class="material-icons keyboard_arrow_up" aria-hidden="true"></span></button>
+                                <button type="button" is="paper-icon-button-light" class="amb-row-down" title="Move down"><span class="material-icons keyboard_arrow_down" aria-hidden="true"></span></button>
+                            </li>
+                            <li class="amb-row-item" data-key="seasonal">
+                                <span class="amb-row-toggle"><label class="emby-checkbox-label"><input id="RowSeasonal" name="RowSeasonal" type="checkbox" is="emby-checkbox" /><span></span></label></span>
+                                <span class="amb-row-text"><b>Seasonal row</b><small>Halloween, Christmas, Valentine's Day, Easter, summer (from tags).</small></span>
+                                <button type="button" is="paper-icon-button-light" class="amb-row-up" title="Move up"><span class="material-icons keyboard_arrow_up" aria-hidden="true"></span></button>
+                                <button type="button" is="paper-icon-button-light" class="amb-row-down" title="Move down"><span class="material-icons keyboard_arrow_down" aria-hidden="true"></span></button>
+                            </li>
+                            <li class="amb-row-item" data-key="mylist">
+                                <span class="amb-row-toggle"><label class="emby-checkbox-label"><input id="RowMyList" name="RowMyList" type="checkbox" is="emby-checkbox" /><span></span></label></span>
+                                <span class="amb-row-text"><b>My List</b><small>Favorites.</small></span>
+                                <button type="button" is="paper-icon-button-light" class="amb-row-up" title="Move up"><span class="material-icons keyboard_arrow_up" aria-hidden="true"></span></button>
+                                <button type="button" is="paper-icon-button-light" class="amb-row-down" title="Move down"><span class="material-icons keyboard_arrow_down" aria-hidden="true"></span></button>
+                            </li>
+                            <li class="amb-row-item" data-key="because">
+                                <span class="amb-row-toggle"><label class="emby-checkbox-label"><input id="RowBecauseYouWatched" name="RowBecauseYouWatched" type="checkbox" is="emby-checkbox" /><span></span></label></span>
+                                <span class="amb-row-text"><b>Because You Watched</b><small>Similar to the last title played.</small></span>
+                                <button type="button" is="paper-icon-button-light" class="amb-row-up" title="Move up"><span class="material-icons keyboard_arrow_up" aria-hidden="true"></span></button>
+                                <button type="button" is="paper-icon-button-light" class="amb-row-down" title="Move down"><span class="material-icons keyboard_arrow_down" aria-hidden="true"></span></button>
+                            </li>
+                            <li class="amb-row-item" data-key="neweps">
+                                <span class="amb-row-toggle"><label class="emby-checkbox-label"><input id="RowNewEpisodes" name="RowNewEpisodes" type="checkbox" is="emby-checkbox" /><span></span></label></span>
+                                <span class="amb-row-text"><b>New Episodes</b><small>Unwatched recent episodes.</small></span>
+                                <button type="button" is="paper-icon-button-light" class="amb-row-up" title="Move up"><span class="material-icons keyboard_arrow_up" aria-hidden="true"></span></button>
+                                <button type="button" is="paper-icon-button-light" class="amb-row-down" title="Move down"><span class="material-icons keyboard_arrow_down" aria-hidden="true"></span></button>
+                            </li>
+                            <li class="amb-row-item" data-key="featured">
+                                <span class="amb-row-toggle"><span class="amb-row-always">&#10003;</span></span>
+                                <span class="amb-row-text"><b>Hand-picked row</b><small>Shown when the tag below is set.</small></span>
+                                <button type="button" is="paper-icon-button-light" class="amb-row-up" title="Move up"><span class="material-icons keyboard_arrow_up" aria-hidden="true"></span></button>
+                                <button type="button" is="paper-icon-button-light" class="amb-row-down" title="Move down"><span class="material-icons keyboard_arrow_down" aria-hidden="true"></span></button>
+                            </li>
+                            <li class="amb-row-item" data-key="genres">
+                                <span class="amb-row-toggle"><label class="emby-checkbox-label"><input id="RowGenres" name="RowGenres" type="checkbox" is="emby-checkbox" /><span></span></label></span>
+                                <span class="amb-row-text"><b>Genre rows</b><small>One row per popular genre.</small></span>
+                                <button type="button" is="paper-icon-button-light" class="amb-row-up" title="Move up"><span class="material-icons keyboard_arrow_up" aria-hidden="true"></span></button>
+                                <button type="button" is="paper-icon-button-light" class="amb-row-down" title="Move down"><span class="material-icons keyboard_arrow_down" aria-hidden="true"></span></button>
+                            </li>
+                        </ul>
+                        <div class="selectContainer">
+                            <select is="emby-select" id="Top10Source" name="Top10Source" label="Top 10 source"><option value="Trending">Trending this week (TMDb)</option><option value="Local">Most played on this server</option></select>
+                            <div class="fieldDescription">Trending: this week's most popular movies and shows on TMDb that are in your library, refreshed every 6 hours, topped up with the most played titles. Uses Jellyfin's built-in TMDb access, nothing to configure.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <input id="GenreRowCount" name="GenreRowCount" type="number" is="emby-input" min="1" max="8" label="Number of genre rows" />
+                            <div class="fieldDescription">How many genre rows to show.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <input id="FeaturedTag" name="FeaturedTag" type="text" is="emby-input" maxlength="80" label="Hand-picked row tag" />
+                            <div class="fieldDescription">Your own hand-picked row. Type a tag name here, then add that same tag to the movies or series you want (&#8942; &gt; Edit metadata &gt; Tags). Empty hides the row.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <input id="FeaturedTitle" name="FeaturedTitle" type="text" is="emby-input" maxlength="80" label="Hand-picked row title" />
+                            <div class="fieldDescription">Empty uses &quot;Staff picks&quot; in the user&#x27;s language.</div>
+                        </div>
+                    </div>
+
+                    <div class="verticalSection amb-cfg-section" data-tab="details">
+                        <h3 class="sectionTitle">Details</h3>
                         <div class="checkboxContainer checkboxContainer-withDescription">
                             <label class="emby-checkbox-label">
                                 <input id="EpisodeList" name="EpisodeList" type="checkbox" is="emby-checkbox" />
@@ -204,8 +248,8 @@
                         </div>
                     </div>
 
-                    <div class="verticalSection amb-cfg-section">
-                        <h3 class="sectionTitle">Lecteur</h3>
+                    <div class="verticalSection amb-cfg-section" data-tab="player">
+                        <h3 class="sectionTitle">Player</h3>
                         <div class="checkboxContainer checkboxContainer-withDescription">
                             <label class="emby-checkbox-label">
                                 <input id="PlayerSkin" name="PlayerSkin" type="checkbox" is="emby-checkbox" />
@@ -226,8 +270,8 @@
                         </div>
                     </div>
 
-                    <div class="verticalSection amb-cfg-section">
-                        <h3 class="sectionTitle">Connexion</h3>
+                    <div class="verticalSection amb-cfg-section" data-tab="signin">
+                        <h3 class="sectionTitle">Sign-in</h3>
                         <div class="selectContainer">
                             <select is="emby-select" id="LoginBackground" name="LoginBackground" label="Background"><option value="Jellyfin">Jellyfin default (Dashboard, Branding, splash screen)</option><option value="PosterWall">Poster wall from the libraries</option><option value="Plain">Plain</option></select>
                             <div class="fieldDescription">The poster wall shows random posters to visitors who are not signed in (ratings above 13 are skipped). Off by default.</div>
@@ -252,8 +296,8 @@
                         </div>
                     </div>
 
-                    <div class="verticalSection amb-cfg-section">
-                        <h3 class="sectionTitle">Avance</h3>
+                    <div class="verticalSection amb-cfg-section" data-tab="advanced">
+                        <h3 class="sectionTitle">Advanced</h3>
                         <div class="checkboxContainer checkboxContainer-withDescription">
                             <label class="emby-checkbox-label">
                                 <input id="Enabled" name="Enabled" type="checkbox" is="emby-checkbox" />
@@ -287,6 +331,33 @@
                 selects: ["CardSize", "HeroSource", "LoginBackground", "Top10Source"]
             };
 
+            (function () {
+                var page = document.querySelector('#JellyflixConfigPage');
+                function show(key) {
+                    page.querySelectorAll('.amb-cfg-tab').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-tab') === key); b.setAttribute('aria-selected', b.getAttribute('data-tab') === key); });
+                    page.querySelectorAll('.amb-cfg-section[data-tab]').forEach(function (sec) { sec.classList.toggle('is-active', sec.getAttribute('data-tab') === key); });
+                    try { sessionStorage.setItem('jellyflix-cfg-tab', key); } catch (e) { /* private mode */ }
+                }
+                page.querySelector('.amb-cfg-tabs').addEventListener('click', function (e) {
+                    var b = e.target.closest('.amb-cfg-tab');
+                    if (b) { show(b.getAttribute('data-tab')); }
+                });
+                page.querySelector('#RowOrder').addEventListener('click', function (e) {
+                    var b = e.target.closest('.amb-row-up, .amb-row-down');
+                    if (!b) { return; }
+                    e.preventDefault();
+                    var li = b.closest('.amb-row-item');
+                    if (b.classList.contains('amb-row-up') && li.previousElementSibling) {
+                        li.parentNode.insertBefore(li, li.previousElementSibling);
+                    } else if (b.classList.contains('amb-row-down') && li.nextElementSibling) {
+                        li.parentNode.insertBefore(li.nextElementSibling, li);
+                    }
+                });
+                var first = 'brand';
+                try { first = sessionStorage.getItem('jellyflix-cfg-tab') || 'brand'; } catch (e) { /* private mode */ }
+                show(page.querySelector('.amb-cfg-tab[data-tab="' + first + '"]') ? first : 'brand');
+            })();
+
             document.querySelector('#JellyflixConfigPage').addEventListener('pageshow', function () {
                 var page = this;
                 Dashboard.showLoadingMsg();
@@ -298,6 +369,11 @@
                         page.querySelector('#' + k).value = config[k] == null ? '' : config[k];
                     });
                     page.querySelector('#AccentColor').value = /^#[0-9a-f]{6}$/i.test(config.AccentColor) ? config.AccentColor : '#e50914';
+                    var list = page.querySelector('#RowOrder');
+                    String(config.RowOrder || '').split(',').reverse().forEach(function (k) {
+                        var li = list.querySelector('[data-key="' + k.trim() + '"]');
+                        if (li) { list.insertBefore(li, list.firstChild); }
+                    });
                     Dashboard.hideLoadingMsg();
                 });
             });
@@ -321,6 +397,9 @@
                         config[k] = form.querySelector('#' + k).value.trim();
                     });
                     config.AccentColor = form.querySelector('#AccentColor').value;
+                    config.RowOrder = Array.prototype.map.call(form.querySelectorAll('#RowOrder > [data-key]'), function (li) {
+                        return li.getAttribute('data-key');
+                    }).join(',');
                     ApiClient.updatePluginConfiguration(JellyflixConfig.pluginUniqueId, config).then(function (result) {
                         Dashboard.processPluginConfigurationUpdateResult(result);
                     });
