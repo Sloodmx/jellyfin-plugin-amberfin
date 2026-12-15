@@ -2295,9 +2295,33 @@ html.jellyflix body .sectionTitleTextButton .material-icons {
   vertical-align: middle;
 }
 
-/* Jellyseerr / Jellyfin Enhanced recommendations: active filter button. */
-.je-recommendations-category-header .jellyseerr-filter-btn.emby-tab-button-active,
-.je-reco-tools .jellyseerr-filter-btn.emby-tab-button-active {
-  background: #0c0707;
-  color: var(--jf-palette-background-default, #101010);
+/* Jellyfin Enhanced (Seerr) recommendations tab: no title or logo (the nav
+   already says Recommendations), filters on the right, Netflix-style pills:
+   active = white with dark text, others = grey text turning white. */
+html.jellyflix body .je-reco-heading {
+  display: none !important;
+}
+html.jellyflix body .je-recommendations-title.je-reco-header {
+  justify-content: flex-end !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+html.jellyflix body .je-reco-tools .jellyseerr-discovery-filter {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 0 !important;
+}
+html.jellyflix body .je-recommendations-category-header .jellyseerr-filter-btn,
+html.jellyflix body .je-reco-tools .jellyseerr-filter-btn {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+html.jellyflix body .je-recommendations-category-header .jellyseerr-filter-btn:hover,
+html.jellyflix body .je-reco-tools .jellyseerr-filter-btn:hover {
+  color: #fff !important;
+}
+html.jellyflix body .je-recommendations-category-header .jellyseerr-filter-btn.emby-tab-button-active,
+html.jellyflix body .je-reco-tools .jellyseerr-filter-btn.emby-tab-button-active {
+  background: #fff !important;
+  color: #141414 !important;
 }
