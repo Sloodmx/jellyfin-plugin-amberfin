@@ -1242,3 +1242,54 @@ html.jellyflix #library-view-menu .MuiMenu-paper {
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6) !important;
 }
+
+/* My List page (#/list of favorites): header like the library pages. */
+html.jellyflix .amb-mylist-page .itemsViewSettingsContainer {
+  justify-content: flex-end !important;
+  gap: 6px;
+  padding-top: 50px !important;
+  padding-bottom: 8px !important;
+}
+html.jellyflix .amb-mylist-page .itemsViewSettingsContainer > .amb-mylist-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-right: auto;
+}
+html.jellyflix .amb-mylist-page .amb-mylist-h1 {
+  margin: 0;
+  font-size: 2.35rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: #fff;
+}
+html.jellyflix .amb-mylist-page .amb-mylist-count {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+html.jellyflix .amb-mylist-page .itemsViewSettingsContainer > .paging,
+html.jellyflix .amb-mylist-page .padded-bottom-page > .flex:last-child .paging,
+html.jellyflix .amb-mylist-page .itemsContainer + .flex .listPaging {
+  display: none !important;
+}
+html.jellyflix .amb-mylist-page .amb-ml-foot {
+  padding: 8px 2px 4px;
+  text-align: left;
+}
+html.jellyflix .amb-mylist-page .amb-ml-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.jellyflix .amb-mylist-page .amb-ml-year {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 2px;
+}
+html.jellyflix .amb-mylist-page .amb-mylist-head {
+  padding-left: 10px;
+}

@@ -377,6 +377,74 @@
     return sk;
   }
 
+  /* My List page (#/list of favorite movies and series): a title and count
+     on the left, the toolbar on the right, like the Movies / TV Shows pages. */
+  function runMyListPage() {
+    var page = document.querySelector('.page.libraryPage:not(.hide)');
+    var bar = page && page.querySelector('.itemsViewSettingsContainer');
+    if (!bar) {
+      return;
+    }
+    page.classList.add('amb-mylist-page');
+    var head = bar.querySelector(':scope > .amb-mylist-head');
+    if (!head) {
+      head = A.el('div', 'amb-mylist-head');
+      head.appendChild(A.el('h1', 'amb-mylist-h1', A.t('myList')));
+      head.appendChild(A.el('span', 'amb-mylist-count', ''));
+      bar.insertBefore(head, bar.firstChild);
+    }
+    var paging = bar.querySelector('.listPaging span');
+    var m = paging && /of\s+(\d+)|\/\s*(\d+)|(\d+)\s*$/.exec(paging.textContent || '');
+    var n = m ? (m[1] || m[2] || m[3]) : '';
+    var cnt = head.querySelector('.amb-mylist-count');
+    if (cnt.textContent !== n) {
+      cnt.textContent = n;
+    }
+    // The list page draws bare posters: add title and year under each one,
+    // like the library grids.
+    var cards = page.querySelectorAll('.itemsContainer .card[data-id]:not(.amb-ml-text)');
+    if (!cards.length) {
+      return;
+    }
+    var need = [];
+    Array.prototype.forEach.call(cards, function (c) {
+      var info = mlInfo[c.getAttribute('data-id')];
+      if (info) {
+        addMlText(c, info);
+      } else {
+        need.push(c.getAttribute('data-id'));
+      }
+    });
+    if (need.length && !mlPending && A.api()) {
+      mlPending = true;
+      var c = A.api();
+      c.getItems(c.getCurrentUserId(), { Ids: need.join(','), Fields: 'ProductionYear' }).then(function (r) {
+        (r.Items || []).forEach(function (it) {
+          mlInfo[it.Id] = { name: it.Name, year: it.ProductionYear || '' };
+        });
+        mlPending = false;
+        A.schedule();
+      }, function () { mlPending = false; });
+    }
+  }
+
+  var mlInfo = {};
+  var mlPending = false;
+
+  function addMlText(card, info) {
+    card.classList.add('amb-ml-text');
+    var box = card.querySelector('.cardBox') || card;
+    if (box.querySelector('.amb-ml-foot')) {
+      return;
+    }
+    var foot = A.el('div', 'amb-ml-foot');
+    foot.appendChild(A.el('div', 'amb-ml-name', info.name));
+    if (info.year) {
+      foot.appendChild(A.el('div', 'amb-ml-year', String(info.year)));
+    }
+    box.appendChild(foot);
+  }
+
   function runMyList() {
     var tab = document.querySelector('.homePage:not(.hide) .tabContent.is-active');
     if (!tab) {
@@ -444,7 +512,10 @@
       } else if (route === '/search') {
         runSearch();
       } else if (route === '/home' && A.hashParams().get('tab') === '1') {
-        runMyList();
+        // Old links to the home favorites tab open the My List page.
+        window.location.replace(A.myListHref());
+      } else if (A.isMyListRoute()) {
+        runMyListPage();
       }
     }
   });

@@ -810,6 +810,16 @@
 
   /* The libraries shown as top links: movies first, then TV shows, then
      "My List", then the rest (collections excluded). */
+  function myListHref() {
+    var c = api();
+    var sid = c && c.serverId ? c.serverId() : '';
+    return '#/list?type=Movie,Series&IsFavorite=true' + (sid ? '&serverId=' + sid : '');
+  }
+
+  function isMyListRoute() {
+    return /^\/list/.test(route()) && hashParams().get('IsFavorite') === 'true' && !hashParams().get('parentId');
+  }
+
   function customTabs() {
     return Array.prototype.map.call(document.querySelectorAll('[id^="customTabButton_"]'), function (a) {
       return { href: a.getAttribute('href') || '#/home', label: (a.textContent || '').trim(), key: a.id };
@@ -829,7 +839,9 @@
         out.push({ href: viewHref(v), label: v.Name, key: v.Id, ct: ct });
       });
     });
-    out.push({ href: '#/home?tab=1', label: t('myList'), key: 'favorites' });
+    // My List opens a real list page (favorite movies and series) so it
+    // looks and works like the Movies / TV Shows pages: sort, filter, grid.
+    out.push({ href: myListHref(), label: t('myList'), key: 'favorites' });
     // Tabs added by the Custom Tabs plugin (anchors it puts in the stock
     // toolbar, which Jellyflix hides): list them in the nav too.
     customTabs().forEach(function (c) {
@@ -1000,7 +1012,7 @@
     }
     tab('#/home', 'home', t('home'), 'home');
     tab('#/search', 'search', t('search'), 'search');
-    tab('#/home?tab=1', 'check', t('myList'), 'favorites');
+    tab(myListHref(), 'check', t('myList'), 'favorites');
     var me = el('button', 'nf-tab nf-tab-profile');
     me.type = 'button';
     me.setAttribute('aria-haspopup', 'menu');
@@ -1031,6 +1043,9 @@
       key = tabN === 1 ? 'favorites' : tabN >= 2 ? 'customTabButton_' + (tabN - 2) : 'home';
     } else if (/^\/search/.test(r)) {
       key = 'search';
+    }
+    if (isMyListRoute()) {
+      key = 'favorites';
     }
     root.classList.toggle('nf-route-home', key === 'home');
     root.classList.toggle('nf-chips-on', key === 'home' || key === 'favorites');
@@ -2357,6 +2372,8 @@
     },
     reducedMotion: reducedMotion,
     duration: duration,
+    isMyListRoute: isMyListRoute,
+    myListHref: myListHref,
     endsAt: endsAt,
     imageUrl: imageUrl,
     brandName: brandName,
