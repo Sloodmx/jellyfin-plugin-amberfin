@@ -11,7 +11,8 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 - Top 10 row: paging arrows like the other rows (it could only be scrolled with a trackpad or Shift+wheel).
 
 ### Changed
-- Desktop: smaller posters in the home rows (about 11 per row on a large screen) and in the Top 10 (7).
+- Desktop: smaller posters in the home rows (about 11 per row on a large screen); the whole Top 10 fits on one line, no scrolling.
+- Hover preview opens faster on row cards (220 ms instead of 400 ms; the Top 10 keeps 400 ms).
 
 ## [1.2.0.0] - 2026-12-14
 

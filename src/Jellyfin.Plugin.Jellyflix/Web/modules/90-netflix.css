@@ -2108,3 +2108,36 @@ html.jellyflix .nf-brand span,
 html.jellyflix .nf-back .material-icons {
   pointer-events: none;
 }
+
+/* Desktop: the whole Top 10 on one line, no scrolling. Each slot is a
+   tenth of the row: the numeral sits at the left, the poster on the right
+   overlaps it, as on Netflix. Body-scoped to beat the older !important
+   poster widths above. */
+@media (min-width: 1100px) {
+  html.jellyflix:not(.layout-tv) body .amb-top10-track {
+    --t10-slot: calc((100vw - 8% - 9 * var(--sf-gap)) / 10);
+    overflow: visible;
+  }
+  html.jellyflix:not(.layout-tv) body .amb-top10-item {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    padding-left: 0;
+    justify-content: flex-end;
+  }
+  html.jellyflix:not(.layout-tv) body .amb-top10-poster {
+    width: 64% !important;
+    margin-left: auto;
+  }
+  html.jellyflix:not(.layout-tv) body .amb-top10-num {
+    font-size: calc(var(--t10-slot) * 0.7);
+  }
+  html.jellyflix:not(.layout-tv) body .amb-top10-item:nth-child(10) .amb-top10-num {
+    font-size: calc(var(--t10-slot) * 0.46);
+    letter-spacing: -0.12em;
+    bottom: -0.1em;
+  }
+  html.jellyflix:not(.layout-tv) body .amb-top10-item:nth-child(10) .amb-top10-poster {
+    width: 60% !important;
+  }
+}

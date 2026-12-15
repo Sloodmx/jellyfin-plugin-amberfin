@@ -15,7 +15,10 @@
   });
 
   var TYPES = { Movie: 1, Series: 1, Episode: 1, Season: 1, BoxSet: 1, MusicVideo: 1, Video: 1 };
+  // Row cards open faster than the Top 10 (which lifts on hover, so it
+  // already gives instant feedback).
   var OPEN_DELAY = 400;
+  var OPEN_DELAY_CARD = 220;
   var st = { node: null, card: null, id: null, enter: null, leave: null };
 
   function enabled() {
@@ -40,7 +43,7 @@
     st.card = card;
     var quick = st.node && st.node.classList.contains('is-open');
     if (quick) { close(true); st.card = card; }
-    st.enter = setTimeout(function () { open(card); }, quick ? 120 : OPEN_DELAY);
+    st.enter = setTimeout(function () { open(card); }, quick ? 120 : (card.classList.contains('amb-top10-item') ? OPEN_DELAY : OPEN_DELAY_CARD));
   }
 
   function scheduleClose() {
