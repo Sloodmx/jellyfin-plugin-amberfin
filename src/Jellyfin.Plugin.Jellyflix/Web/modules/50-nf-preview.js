@@ -8,10 +8,10 @@
   A.hoverOwner = 'nf-preview';
 
   A.addStrings({
-    en: { nfpMore: 'More info', nfpEp: 'S{0}:E{1}', nfpOf: '{0} of {1}', nfpPlay: 'Play', nfpResume: 'Resume' },
-    fr: { nfpMore: 'Plus d\u2019infos', nfpEp: 'S{0}:\u00c9{1}', nfpOf: '{0} sur {1}', nfpPlay: 'Lecture', nfpResume: 'Reprendre' },
-    de: { nfpMore: 'Mehr Infos', nfpEp: 'S{0}:F{1}', nfpOf: '{0} von {1}', nfpPlay: 'Abspielen', nfpResume: 'Fortsetzen' },
-    es: { nfpMore: 'Mas info', nfpEp: 'T{0}:E{1}', nfpOf: '{0} de {1}', nfpPlay: 'Reproducir', nfpResume: 'Reanudar' }
+    en: { nfpMenu: 'Options', nfpMore: 'More info', nfpEp: 'S{0}:E{1}', nfpOf: '{0} of {1}', nfpPlay: 'Play', nfpResume: 'Resume' },
+    fr: { nfpMenu: 'Options', nfpMore: 'Plus d\u2019infos', nfpEp: 'S{0}:\u00c9{1}', nfpOf: '{0} sur {1}', nfpPlay: 'Lecture', nfpResume: 'Reprendre' },
+    de: { nfpMenu: 'Optionen', nfpMore: 'Mehr Infos', nfpEp: 'S{0}:F{1}', nfpOf: '{0} von {1}', nfpPlay: 'Abspielen', nfpResume: 'Fortsetzen' },
+    es: { nfpMenu: 'Opciones', nfpMore: 'Mas info', nfpEp: 'T{0}:E{1}', nfpOf: '{0} de {1}', nfpPlay: 'Reproducir', nfpResume: 'Reanudar' }
   });
 
   var TYPES = { Movie: 1, Series: 1, Episode: 1, Season: 1, BoxSet: 1, MusicVideo: 1, Video: 1 };
@@ -127,7 +127,34 @@
     return m;
   }
 
+  var isAdmin = false;
+  function checkAdmin() {
+    var c = A.api();
+    if (!c || !c.getCurrentUser) { return; }
+    c.getCurrentUser().then(function (u) {
+      isAdmin = !!(u && u.Policy && u.Policy.IsAdministrator);
+    }).catch(function () { isAdmin = false; });
+  }
+
+  /* The native item menu: the card's own (hidden) menu button when there is
+     one, else the context menu Jellyfin opens on right click. */
+  function openItemMenu(card) {
+    close();
+    var btn = card.querySelector('button[data-action="menu"], .cardOverlayContainer .MuiIconButton-root:has([data-testid="MoreVertIcon"])');
+    if (btn) {
+      btn.click();
+      return;
+    }
+    var target = card.querySelector('.cardScalable, .amb-top10-poster') || card;
+    var r = target.getBoundingClientRect();
+    target.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, view: window, button: 2, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
+  }
+
   function open(card) {
+    if (A.api() && A.api().getCurrentUserId() !== st.adminFor) {
+      st.adminFor = A.api().getCurrentUserId();
+      checkAdmin();
+    }
     var id = card.getAttribute('data-id');
     if (!A.api() || !id || !card.isConnected) { return; }
     st.id = id;
@@ -226,8 +253,17 @@
         row.appendChild(rm);
       }
 
-      /* Spacer + more info link */
+      /* Spacer, admin item menu (edit metadata, identify...), more info */
       row.appendChild(A.el('span', 'amb-nfp-spacer'));
+      if (isAdmin) {
+        var menu = roundBtn('more_vert', A.t('nfpMenu'), 'amb-nfp-menu');
+        menu.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          openItemMenu(card);
+        });
+        row.appendChild(menu);
+      }
       var more = A.el('a', 'amb-nfp-btn amb-nfp-more');
       more.href = A.detailsHref(item);
       more.title = A.t('nfpMore');

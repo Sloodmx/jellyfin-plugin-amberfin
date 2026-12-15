@@ -98,6 +98,7 @@
     root.classList.toggle('amb-hide-mymedia', !!cfg.HideMyMediaRow);
     root.classList.toggle('amb-hide-avatar-edit', !!cfg.HideAvatarChange);
     root.classList.remove('amb-size-small', 'amb-size-large');
+    root.classList.toggle('amb-no-preview', cfg.HoverPreview === false);
     if (cfg.CardSize === 'Small' || cfg.CardSize === 'Large') {
       root.classList.add('amb-size-' + cfg.CardSize.toLowerCase());
     }

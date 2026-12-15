@@ -1113,6 +1113,18 @@ html.jellyflix .amb-nfb-listskel-card {
 
 /* Library and search grids: no red Play button over the poster (the hover
    preview card already has Play). */
-html.jellyflix .card .cardOverlayContainer > .MuiIconButton-root {
+html.jellyflix .card .cardOverlayContainer > .MuiIconButton-root,
+html.jellyflix .card .cardOverlayContainer .cardOverlayFab-primary,
+html.jellyflix .card .cardOverlayContainer button[data-action="play"],
+html.jellyflix .card .cardOverlayContainer button[data-action="resume"],
+html.jellyflix .card .cardOverlayContainer .MuiIconButton-root:has([data-testid="PlayArrowIcon"]) {
+  display: none !important;
+}
+
+/* Library and search grids, mouse users: no watched / favorite / menu
+   buttons over the poster; the hover preview has them (menu: admins). */
+html.jellyflix.amb-mouse:not(.amb-no-preview) .card .cardOverlayContainer .MuiIconButton-root,
+html.jellyflix.amb-mouse:not(.amb-no-preview) .card .cardOverlayContainer .cardOverlayButton-br,
+html.jellyflix.amb-mouse:not(.amb-no-preview) .card .cardOverlayContainer button[data-action] {
   display: none !important;
 }
