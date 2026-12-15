@@ -2,7 +2,7 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
-## [Unreleased]
+## [1.3.0.2] - 2026-12-15
 
 ### Changed
 - Details page: the original title (shown when it differs from the localized name) is hidden too when the title logo is shown.
