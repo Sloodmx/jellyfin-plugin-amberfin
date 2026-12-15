@@ -2,7 +2,7 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
-## [Unreleased]
+## [1.3.1.0] - 2026-12-15
 
 ### Changed
 - Row arrows: the last card shown, even fully visible, becomes the first one after a click (and the first one becomes the last going back).
