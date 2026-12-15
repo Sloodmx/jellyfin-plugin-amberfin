@@ -2294,3 +2294,10 @@ html.jellyflix body .sectionTitleTextButton .material-icons {
   margin: 2px 0 0 2px !important;
   vertical-align: middle;
 }
+
+/* Jellyseerr / Jellyfin Enhanced recommendations: active filter button. */
+.je-recommendations-category-header .jellyseerr-filter-btn.emby-tab-button-active,
+.je-reco-tools .jellyseerr-filter-btn.emby-tab-button-active {
+  background: #0c0707;
+  color: var(--jf-palette-background-default, #101010);
+}
