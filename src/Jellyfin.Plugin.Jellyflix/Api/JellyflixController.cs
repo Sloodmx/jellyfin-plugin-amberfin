@@ -192,6 +192,52 @@ public class JellyflixController : ControllerBase
         return items.Select(i => i.Id.ToString("N", System.Globalization.CultureInfo.InvariantCulture)).ToArray();
     }
 
+    /// <summary>
+    /// Gets a CSS-only version of the skin for TV apps that run the web client
+    /// from their own package (Samsung Tizen, LG webOS): the script cannot be
+    /// injected there, but Jellyfin's custom CSS (Branding) is applied. Import
+    /// it from Dashboard > General > Custom CSS with
+    /// <c>@import url("https://your-server/Jellyflix/tv.css");</c>.
+    /// Rules are scoped to the TV layout, so browsers are not affected.
+    /// </summary>
+    /// <returns>The stylesheet.</returns>
+    [HttpGet("tv.css")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public ActionResult GetTvCss()
+    {
+        var css = TvCss.Value;
+        Response.Headers.CacheControl = "public, max-age=3600";
+        Response.Headers.AccessControlAllowOrigin = "*";
+        return Content(css, "text/css; charset=utf-8");
+    }
+
+    private static readonly Lazy<string> TvCss = new(BuildTvCss);
+
+    private static string BuildTvCss()
+    {
+        using var stream = WebAssets.Open("jellyflix.css");
+        if (stream is null)
+        {
+            return string.Empty;
+        }
+
+        using var reader = new System.IO.StreamReader(stream);
+        var css = reader.ReadToEnd();
+
+        // No script on TV apps: drop the boot curtain (it waits for the script).
+        css = System.Text.RegularExpressions.Regex.Replace(css, @"html:not\(\.amb-ready\)[^{]*\{[^}]*\}", string.Empty);
+
+        // Settings the script would turn on by default.
+        foreach (var flag in new[] { ".amb-player-skin", ".amb-episodes", ".amb-newbadges", ".amb-hide-mymedia", ".amb-pause-screen" })
+        {
+            css = css.Replace("html.jellyflix" + flag, "html.jellyflix", StringComparison.Ordinal);
+        }
+
+        // Scope to the TV layout (set by the web client itself, no script needed).
+        css = css.Replace("html.jellyflix", "html.layout-tv", StringComparison.Ordinal);
+        return "/* Jellyflix " + typeof(JellyflixController).Assembly.GetName().Version + " - CSS-only build for TV apps */\n" + css;
+    }
+
     private ActionResult Asset(string name, string contentType)
     {
         var stream = WebAssets.Open(name);

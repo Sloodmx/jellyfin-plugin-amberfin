@@ -5,6 +5,7 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 ## [Unreleased]
 
 ### Added
+- `GET /Jellyflix/tv.css`: CSS-only build of the skin for TV apps that ship their own web client (Samsung Tizen, LG webOS), to import from Jellyfin's custom CSS. Scoped to the TV layout. The script-built parts (billboard, rows, Top 10, hover preview) need the browser version.
 - "Ends at 22:45" next to the runtime on details pages, the billboard, the hover preview and the pause screen, as in stock Jellyfin.
 
 ### Fixed
