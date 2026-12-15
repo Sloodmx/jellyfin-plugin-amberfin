@@ -385,6 +385,10 @@
     if (!tab.classList.contains('amb-mylist')) {
       tab.classList.add('amb-mylist');
     }
+    // Page title, as on Netflix ("My List" above the grid).
+    if (!tab.querySelector(':scope > .amb-mylist-title')) {
+      tab.insertBefore(A.el('h1', 'amb-mylist-title padded-left padded-right', A.t('myList')), tab.firstChild);
+    }
     if (listCount === null) {
       fetchListCount();
     }

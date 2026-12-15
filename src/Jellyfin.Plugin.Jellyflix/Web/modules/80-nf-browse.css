@@ -1142,6 +1142,64 @@ html.jellyflix .homePage .tabContent.amb-mylist .itemsContainer {
   }
 }
 
+/* My List, Netflix-like: a page title, small grey group labels, a clean
+   poster grid (no titles, ribbons or counts under the posters: the hover
+   preview has them), and no zoom or white ring on hover, which the row
+   clipped at the top. */
+html.jellyflix .homePage .tabContent.amb-mylist > .amb-mylist-title {
+  margin: 0 0 14px;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+html.jellyflix .homePage .tabContent.amb-mylist .sectionTitleTextButton {
+  pointer-events: auto;
+}
+html.jellyflix .homePage .tabContent.amb-mylist .sectionTitle {
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+  color: rgba(255, 255, 255, 0.62) !important;
+  text-transform: none;
+}
+html.jellyflix .homePage .tabContent.amb-mylist .sectionTitleTextButton:hover .sectionTitle {
+  color: #fff !important;
+}
+html.jellyflix .homePage .tabContent.amb-mylist .cardFooter,
+html.jellyflix .homePage .tabContent.amb-mylist .cardText,
+html.jellyflix .homePage .tabContent.amb-mylist .nf-ribbon,
+html.jellyflix .homePage .tabContent.amb-mylist .countIndicator {
+  display: none !important;
+}
+html.jellyflix .homePage .tabContent.amb-mylist .card .cardBox,
+html.jellyflix .homePage .tabContent.amb-mylist .card:hover .cardBox,
+html.jellyflix .homePage .tabContent.amb-mylist .card:focus-within .cardBox {
+  transform: none !important;
+}
+html.jellyflix .homePage .tabContent.amb-mylist .card .cardScalable,
+html.jellyflix .homePage .tabContent.amb-mylist .card:hover .cardScalable {
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 6px;
+}
+html.jellyflix .homePage .tabContent.amb-mylist .card.show-focus:focus .cardScalable,
+html.jellyflix .homePage .tabContent.amb-mylist .card:focus-visible .cardScalable {
+  outline: 2px solid #fff !important;
+  outline-offset: 2px;
+}
+html.jellyflix .homePage .tabContent.amb-mylist .itemsContainer {
+  row-gap: 14px;
+}
+html.jellyflix .homePage .tabContent.amb-mylist .sections > .verticalSection {
+  margin-bottom: 1.2em !important;
+}
+@media (max-width: 799px) {
+  html.jellyflix .homePage .tabContent.amb-mylist > .amb-mylist-title {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+}
+
 /* Library title menu (Movies / Suggestions / Genres...): the title itself is
    the button, with a small chevron instead of a boxed arrow; the menu opens
    right under the title. */
