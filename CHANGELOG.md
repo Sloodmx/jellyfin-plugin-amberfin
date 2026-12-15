@@ -2,7 +2,7 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
-## [Unreleased]
+## [1.3.1.2] - 2026-12-16
 
 ### Changed
 - README rewritten for the current features, screenshots retaken (hover preview and My List added).
