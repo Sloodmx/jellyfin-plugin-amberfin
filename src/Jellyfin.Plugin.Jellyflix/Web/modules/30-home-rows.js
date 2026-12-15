@@ -823,24 +823,6 @@
     }
   }
 
-  /* Jellyfin Enhanced (Seerr) rows: our arrows instead of its own. */
-  function pageSeerrRows() {
-    var secs = document.querySelectorAll('.je-recommendations-section:not(.amb-paged), .je-reco-rows > .verticalSection:not(.amb-paged)');
-    Array.prototype.forEach.call(secs, function (sec) {
-      var track = sec.querySelector('.emby-scroller');
-      if (!track || !track.parentNode) {
-        return;
-      }
-      sec.classList.add('amb-paged', 'nf-row', 'amb-je-row');
-      var wrap = A.el('div', 'nf-row-wrap');
-      track.parentNode.insertBefore(wrap, track);
-      wrap.appendChild(track);
-      var paint = attachPaging(sec, track, null);
-      window.requestAnimationFrame(paint);
-      window.setTimeout(paint, 800);
-    });
-  }
-
   /* The core builds the Top 10 track; give it the same arrows as the rows. */
   function pageTop10(top) {
     var track = top.querySelector(':scope > .amb-top10-track');
@@ -994,7 +976,6 @@
         ensureRows();
       }
       ensureBadges();
-      pageSeerrRows();
     }
   });
 })();
