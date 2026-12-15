@@ -146,6 +146,12 @@ public class PluginConfiguration : BasePluginConfiguration
     public bool RowNewEpisodes { get; set; } = true;
 
     /// <summary>
+    /// Gets or sets a value indicating whether the home page shows a seasonal row
+    /// (Halloween in October, Christmas in December, Valentine's Day, ...).
+    /// </summary>
+    public bool RowSeasonal { get; set; } = true;
+
+    /// <summary>
     /// Gets or sets a value indicating whether the home page shows genre rows.
     /// </summary>
     public bool RowGenres { get; set; } = true;

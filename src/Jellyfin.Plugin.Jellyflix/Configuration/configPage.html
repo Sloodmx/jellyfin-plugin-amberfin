@@ -117,6 +117,13 @@
                         </div>
                         <div class="checkboxContainer checkboxContainer-withDescription">
                             <label class="emby-checkbox-label">
+                                <input id="RowSeasonal" name="RowSeasonal" type="checkbox" is="emby-checkbox" />
+                                <span>Seasonal row</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">A themed row around holidays: Halloween in October, Christmas in December, Valentine's Day, Easter, New Year, summer and more. Titles are picked from their tags (TMDb keywords such as "christmas" or "halloween"), with a genre fallback for Halloween and Valentine's Day.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
                                 <input id="RowGenres" name="RowGenres" type="checkbox" is="emby-checkbox" />
                                 <span>Genre rows</span>
                             </label>
@@ -270,7 +277,7 @@
         <script type="text/javascript">
             var JellyflixConfig = {
                 pluginUniqueId: '4f3b7a52-8f0e-4c7a-9a8e-5b1d2c3e4f60',
-                bools: ["ShowHero", "HeroOnPhone", "HeroTrailers", "StreamingHome", "ShowTop10", "RowMyList", "RowBecauseYouWatched", "RowNewEpisodes", "RowGenres", "HideMyMediaRow", "HoverPreview", "MyListButton", "UnwatchedDots", "EpisodeList", "SpoilerBlur", "SpoilerBlurText", "PlayerSkin", "PauseScreen", "ShowProfilePicker", "HideAvatarChange", "Enabled", "ShowSearchBox"],
+                bools: ["ShowHero", "HeroOnPhone", "HeroTrailers", "StreamingHome", "ShowTop10", "RowMyList", "RowBecauseYouWatched", "RowNewEpisodes", "RowSeasonal", "RowGenres", "HideMyMediaRow", "HoverPreview", "MyListButton", "UnwatchedDots", "EpisodeList", "SpoilerBlur", "SpoilerBlurText", "PlayerSkin", "PauseScreen", "ShowProfilePicker", "HideAvatarChange", "Enabled", "ShowSearchBox"],
                 ints: ["HeroItemCount", "HeroIntervalSeconds", "GenreRowCount", "BrandLogoSize", "NewBadgeDays", "PauseScreenDelay"],
                 texts: ["BrandName", "BrandLogoUrl", "FeaturedTag", "FeaturedTitle", "ForgotPasswordUrl"],
                 selects: ["CardSize", "HeroSource", "LoginBackground"]

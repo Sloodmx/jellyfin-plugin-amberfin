@@ -366,6 +366,8 @@ html.jellyflix.amb-mouse body .nf-row.has-next .nf-next {
 }
 html.jellyflix.amb-mouse body .nf-row.has-prev:hover .nf-prev,
 html.jellyflix.amb-mouse body .nf-row.has-next:hover .nf-next,
+html.jellyflix.amb-mouse body .amb-top10.has-prev:hover .nf-prev,
+html.jellyflix.amb-mouse body .amb-top10.has-next:hover .nf-next,
 html.jellyflix.amb-mouse body .nf-row-arrow:focus-visible {
   opacity: 1;
   pointer-events: auto;
@@ -382,4 +384,9 @@ html.jellyflix body .nf-row-wrap > .nf-row-arrow:focus-visible .material-icons {
   html.jellyflix body .nf-row-wrap > .nf-row-arrow .material-icons {
     transition: none;
   }
+}
+
+/* Top 10: same arrows; the wrap only positions them over the posters. */
+html.jellyflix .amb-top10 > .nf-row-wrap {
+  position: relative;
 }

@@ -15,10 +15,10 @@
   }
 
   A.addStrings({
-    en: { hrNewEp: 'New Episode', hrContinuePlain: 'Continue Watching', hrContinue: 'Continue Watching', hrMyList: 'My List', hrBecause: 'Because You Watched {0}', hrNewEps: 'New Episodes', hrStaff: 'Staff Picks', hrNew: 'Recently Added', hrNewSeason: 'New Episodes', hrLatest: 'New in {0}', hrNewMovies: 'New Movies', hrNewShows: 'New TV Shows', hrEp: 'S{0}:E{1}', hrRemove: 'Remove from Continue Watching' },
-    fr: { hrNewEp: 'Nouvel \u00e9pisode', hrContinuePlain: 'Continuer \u00e0 regarder', hrContinue: 'Continuer \u00e0 regarder', hrMyList: 'Ma liste', hrBecause: 'Parce que vous avez regard\u00e9 {0}', hrNewEps: 'Nouveaux \u00e9pisodes', hrStaff: 'La s\u00e9lection', hrNew: 'Ajout r\u00e9cent', hrNewSeason: 'Nouveaux \u00e9pisodes', hrLatest: 'Nouveaut\u00e9s : {0}', hrNewMovies: 'Nouveaux films', hrNewShows: 'Nouvelles s\u00e9ries', hrEp: 'S{0}:\u00c9{1}', hrRemove: 'Retirer de Continuer \u00e0 regarder' },
-    de: { hrNewEp: 'Neue Folge', hrContinuePlain: 'Weiterschauen', hrContinue: 'Weiterschauen', hrMyList: 'Meine Liste', hrBecause: 'Weil du {0} angesehen hast', hrNewEps: 'Neue Folgen', hrStaff: 'Unsere Auswahl', hrNew: 'Neu hinzugef\u00fcgt', hrNewSeason: 'Neue Folgen', hrLatest: 'Neu in {0}', hrNewMovies: 'Neue Filme', hrNewShows: 'Neue Serien', hrEp: 'S{0}:F{1}', hrRemove: 'Aus Weiterschauen entfernen' },
-    es: { hrNewEp: 'Nuevo episodio', hrContinuePlain: 'Seguir viendo', hrContinue: 'Seguir viendo', hrMyList: 'Mi lista', hrBecause: 'Porque viste {0}', hrNewEps: 'Nuevos episodios', hrStaff: 'Nuestra selecci\u00f3n', hrNew: 'Agregado recientemente', hrNewSeason: 'Nuevos episodios', hrLatest: 'Novedades en {0}', hrNewMovies: 'Nuevas pel\u00edculas', hrNewShows: 'Nuevas series', hrEp: 'T{0}:E{1}', hrRemove: 'Quitar de Seguir viendo' }
+    en: { hrSeason_newyear: 'Happy New Year', hrSeason_christmas: 'Christmas Movies', hrSeason_valentine: 'Valentine\'s Day Picks', hrSeason_patrick: 'St. Patrick\'s Day', hrSeason_easter: 'Easter Holidays', hrSeason_summer: 'Summer Vibes', hrSeason_halloween: 'Halloween Specials', hrSeason_thanksgiving: 'Thanksgiving Favorites', hrNewEp: 'New Episode', hrContinuePlain: 'Continue Watching', hrContinue: 'Continue Watching', hrMyList: 'My List', hrBecause: 'Because You Watched {0}', hrNewEps: 'New Episodes', hrStaff: 'Staff Picks', hrNew: 'Recently Added', hrNewSeason: 'New Episodes', hrLatest: 'New in {0}', hrNewMovies: 'New Movies', hrNewShows: 'New TV Shows', hrEp: 'S{0}:E{1}', hrRemove: 'Remove from Continue Watching' },
+    fr: { hrSeason_newyear: 'Bonne ann\u00e9e', hrSeason_christmas: 'Films de No\u00ebl', hrSeason_valentine: 'Sp\u00e9cial Saint-Valentin', hrSeason_patrick: 'Saint-Patrick', hrSeason_easter: 'Vacances de P\u00e2ques', hrSeason_summer: 'Un air d\u2019\u00e9t\u00e9', hrSeason_halloween: 'Sp\u00e9cial Halloween', hrSeason_thanksgiving: 'Sp\u00e9cial Thanksgiving', hrNewEp: 'Nouvel \u00e9pisode', hrContinuePlain: 'Continuer \u00e0 regarder', hrContinue: 'Continuer \u00e0 regarder', hrMyList: 'Ma liste', hrBecause: 'Parce que vous avez regard\u00e9 {0}', hrNewEps: 'Nouveaux \u00e9pisodes', hrStaff: 'La s\u00e9lection', hrNew: 'Ajout r\u00e9cent', hrNewSeason: 'Nouveaux \u00e9pisodes', hrLatest: 'Nouveaut\u00e9s : {0}', hrNewMovies: 'Nouveaux films', hrNewShows: 'Nouvelles s\u00e9ries', hrEp: 'S{0}:\u00c9{1}', hrRemove: 'Retirer de Continuer \u00e0 regarder' },
+    de: { hrSeason_newyear: 'Frohes neues Jahr', hrSeason_christmas: 'Weihnachtsfilme', hrSeason_valentine: 'Zum Valentinstag', hrSeason_patrick: 'St. Patrick\u2019s Day', hrSeason_easter: 'Osterferien', hrSeason_summer: 'Sommergef\u00fchle', hrSeason_halloween: 'Halloween-Special', hrSeason_thanksgiving: 'Thanksgiving', hrNewEp: 'Neue Folge', hrContinuePlain: 'Weiterschauen', hrContinue: 'Weiterschauen', hrMyList: 'Meine Liste', hrBecause: 'Weil du {0} angesehen hast', hrNewEps: 'Neue Folgen', hrStaff: 'Unsere Auswahl', hrNew: 'Neu hinzugef\u00fcgt', hrNewSeason: 'Neue Folgen', hrLatest: 'Neu in {0}', hrNewMovies: 'Neue Filme', hrNewShows: 'Neue Serien', hrEp: 'S{0}:F{1}', hrRemove: 'Aus Weiterschauen entfernen' },
+    es: { hrSeason_newyear: 'Feliz A\u00f1o Nuevo', hrSeason_christmas: 'Pel\u00edculas de Navidad', hrSeason_valentine: 'Especial San Valent\u00edn', hrSeason_patrick: 'D\u00eda de San Patricio', hrSeason_easter: 'Semana Santa', hrSeason_summer: 'Pel\u00edculas de verano', hrSeason_halloween: 'Especial Halloween', hrSeason_thanksgiving: 'Acci\u00f3n de Gracias', hrNewEp: 'Nuevo episodio', hrContinuePlain: 'Seguir viendo', hrContinue: 'Seguir viendo', hrMyList: 'Mi lista', hrBecause: 'Porque viste {0}', hrNewEps: 'Nuevos episodios', hrStaff: 'Nuestra selecci\u00f3n', hrNew: 'Agregado recientemente', hrNewSeason: 'Nuevos episodios', hrLatest: 'Novedades en {0}', hrNewMovies: 'Nuevas pel\u00edculas', hrNewShows: 'Nuevas series', hrEp: 'T{0}:E{1}', hrRemove: 'Quitar de Seguir viendo' }
   });
 
   var MIN_ITEMS = 4;
@@ -185,21 +185,10 @@
 
   /* ---------------- row with paging arrows ---------------- */
 
-  function makeRow(key, title, loader, opts) {
-    opts = opts || {};
-    var sec = A.el('section', 'nf-row is-loading');
-    sec.setAttribute('data-row', key);
-    var head = A.el('div', 'nf-row-head');
-    var h = A.el('h2', 'nf-row-title', title || '\u00a0');
-    head.appendChild(h);
-    var dots = A.el('div', 'nf-row-pages');
-    head.appendChild(dots);
-    sec.appendChild(head);
-    var wrap = A.el('div', 'nf-row-wrap');
-    var track = A.el('div', 'nf-row-track');
-    for (var i = 0; i < 7; i++) {
-      track.appendChild(A.el('div', 'nf-card nf-skel amb-skeleton'));
-    }
+  /* Paging arrows, page dots, Shift+wheel for a horizontal track that sits
+     in a .nf-row-wrap. Shared by the rows built here and the Top 10 row.
+     Returns the paint function (updates dots and has-prev / has-next). */
+  function attachPaging(sec, track, dots) {
     var prev = A.el('button', 'nf-row-arrow nf-prev');
     prev.type = 'button';
     prev.setAttribute('aria-label', A.t('prev'));
@@ -208,10 +197,8 @@
     next.type = 'button';
     next.setAttribute('aria-label', A.t('next'));
     next.appendChild(A.icon('chevron_right'));
-    wrap.appendChild(prev);
-    wrap.appendChild(track);
-    wrap.appendChild(next);
-    sec.appendChild(wrap);
+    track.parentNode.insertBefore(prev, track);
+    track.parentNode.insertBefore(next, track.nextSibling);
 
     // One page = the visible cards: the track width minus its gutters,
     // plus one gap so the next page starts exactly on a card.
@@ -239,13 +226,13 @@
       var total = track.scrollWidth - track.clientWidth;
       var pages = Math.max(1, Math.ceil(total / w - 0.05) + 1);
       var cur = Math.min(pages - 1, Math.round(track.scrollLeft / w));
-      if (dots.childElementCount !== pages) {
+      if (dots && dots.childElementCount !== pages) {
         dots.textContent = '';
         for (var k = 0; k < pages && pages > 1; k++) {
           dots.appendChild(A.el('span'));
         }
       }
-      Array.prototype.forEach.call(dots.children, function (d, k) {
+      Array.prototype.forEach.call(dots ? dots.children : [], function (d, k) {
         d.classList.toggle('is-on', k === cur);
       });
       sec.classList.toggle('has-prev', track.scrollLeft > 4);
@@ -268,6 +255,27 @@
       window.requestAnimationFrame(paint);
     }, { passive: true });
     window.addEventListener('resize', paint);
+    return paint;
+  }
+
+  function makeRow(key, title, loader, opts) {
+    opts = opts || {};
+    var sec = A.el('section', 'nf-row is-loading');
+    sec.setAttribute('data-row', key);
+    var head = A.el('div', 'nf-row-head');
+    var h = A.el('h2', 'nf-row-title', title || '\u00a0');
+    head.appendChild(h);
+    var dots = A.el('div', 'nf-row-pages');
+    head.appendChild(dots);
+    sec.appendChild(head);
+    var wrap = A.el('div', 'nf-row-wrap');
+    var track = A.el('div', 'nf-row-track');
+    for (var i = 0; i < 7; i++) {
+      track.appendChild(A.el('div', 'nf-card nf-skel amb-skeleton'));
+    }
+    wrap.appendChild(track);
+    sec.appendChild(wrap);
+    var paint = attachPaging(sec, track, dots);
 
     sec._ambLoad = function () {
       var p;
@@ -447,6 +455,101 @@
     });
   }
 
+  /* ---------------- seasonal row ----------------
+     One themed row while a holiday is near (Halloween all October,
+     Christmas all December, ...). Titles come from metadata tags (TMDb
+     keywords), with a genre fallback for the broad themes. For a preview,
+     localStorage 'jellyflix-season' forces a theme key. */
+
+  function easter(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4;
+    var f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    var h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+    var l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    var month = Math.floor((h + l - 7 * m + 114) / 31);
+    return new Date(y, month - 1, ((h + l - 7 * m + 114) % 31) + 1);
+  }
+
+  function nthWeekday(y, month, weekday, n) {
+    var d = new Date(y, month, 1);
+    var first = (weekday - d.getDay() + 7) % 7;
+    return new Date(y, month, 1 + first + (n - 1) * 7);
+  }
+
+  function day(y, m, d) {
+    return new Date(y, m - 1, d);
+  }
+
+  function addDays(date, n) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate() + n);
+  }
+
+  var SEASONS = [
+    { key: 'newyear', from: function (y) { return day(y, 1, 1); }, to: function (y) { return day(y, 1, 3); },
+      tags: ['new year\'s eve', 'new year', 'new year\'s day', 'new year\'s party'] },
+    { key: 'newyear', from: function (y) { return day(y, 12, 27); }, to: function (y) { return day(y, 12, 31); },
+      tags: ['new year\'s eve', 'new year', 'new year\'s day', 'new year\'s party'] },
+    { key: 'christmas', from: function (y) { return day(y, 12, 1); }, to: function (y) { return day(y, 12, 26); },
+      tags: ['christmas', 'xmas', 'christmas eve', 'christmas party', 'christmas tree', 'santa claus', 'santa', 'christmas spirit', 'holiday season', 'north pole', 'elf', 'snowman', 'no\u00ebl'] },
+    { key: 'valentine', from: function (y) { return day(y, 2, 1); }, to: function (y) { return day(y, 2, 14); },
+      tags: ['valentine\'s day', 'romantic comedy', 'love at first sight', 'romance', 'true love', 'saint valentin'],
+      genres: ['Romance'] },
+    { key: 'patrick', from: function (y) { return day(y, 3, 10); }, to: function (y) { return day(y, 3, 17); },
+      tags: ['st. patrick\'s day', 'saint patrick\'s day', 'ireland', 'irish', 'leprechaun', 'dublin, ireland'] },
+    { key: 'easter', from: function (y) { return addDays(easter(y), -10); }, to: function (y) { return addDays(easter(y), 1); },
+      tags: ['easter', 'easter bunny', 'easter egg', 'bunny', 'rabbit', 'p\u00e2ques'] },
+    { key: 'summer', from: function (y) { return day(y, 7, 1); }, to: function (y) { return day(y, 8, 31); },
+      tags: ['summer', 'summer vacation', 'summer camp', 'beach', 'road trip', 'vacation', 'surfing', '\u00e9t\u00e9'] },
+    { key: 'halloween', from: function (y) { return day(y, 10, 1); }, to: function (y) { return day(y, 10, 31); },
+      tags: ['halloween', 'haunted house', 'ghost', 'witch', 'zombie', 'vampire', 'werewolf', 'monster', 'trick or treating', 'pumpkin', 'slasher', 'possession'],
+      genres: ['Horror', 'Horreur', 'Horror Film', 'Terror'] },
+    { key: 'thanksgiving', from: function (y) { return addDays(nthWeekday(y, 10, 4, 4), -10); }, to: function (y) { return nthWeekday(y, 10, 4, 4); },
+      tags: ['thanksgiving', 'family gathering', 'family dinner', 'turkey'] }
+  ];
+
+  function currentSeason(now) {
+    now = now || new Date();
+    var forced = '';
+    try {
+      forced = window.localStorage.getItem('jellyflix-season') || '';
+    } catch (e) {
+      forced = '';
+    }
+    if (forced) {
+      return SEASONS.filter(function (s) {
+        return s.key === forced;
+      })[0] || null;
+    }
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var y = now.getFullYear();
+    return SEASONS.filter(function (s) {
+      return today >= s.from(y).getTime() && today <= s.to(y).getTime();
+    })[0] || null;
+  }
+
+  function loadSeason(season) {
+    var list = [];
+    var seen = {};
+    function take(r) {
+      (r.Items || []).forEach(function (it) {
+        if (!seen[it.Id]) {
+          seen[it.Id] = 1;
+          list.push(it);
+        }
+      });
+    }
+    var base = { IncludeItemTypes: 'Movie,Series', SortBy: 'Random', Limit: 24 };
+    return items(Object.assign({ Tags: season.tags.join('|') }, base)).then(function (r) {
+      take(r);
+      if (list.length >= 12 || !season.genres) {
+        return null;
+      }
+      return items(Object.assign({ Genres: season.genres.join('|') }, base)).then(take);
+    }).then(function () {
+      return { items: list.slice(0, 24), min: 3 };
+    });
+  }
+
   /* ---------------- build ---------------- */
 
   function observeRow(sec) {
@@ -499,6 +602,12 @@
             return loadLatest(v);
           }, { noRibbon: true }));
         });
+      }
+      var season = cfg.RowSeasonal !== false ? currentSeason() : null;
+      if (season) {
+        add(makeRow('season-' + season.key, A.t('hrSeason_' + season.key), function () {
+          return loadSeason(season);
+        }));
       }
       if (cfg.RowMyList) {
         add(makeRow('mylist', A.t('hrMyList'), loadMyList));
@@ -559,6 +668,7 @@
     if (!top || !host) {
       return;
     }
+    pageTop10(top);
     var latest = host.querySelectorAll(':scope > [data-row^="latest-"]');
     var anchor = latest.length ? latest[latest.length - 1] : host.querySelector(':scope > [data-row="continue"]');
     if (anchor) {
@@ -568,6 +678,20 @@
     } else if (host.firstElementChild !== top) {
       host.insertBefore(top, host.firstElementChild);
     }
+  }
+
+  /* The core builds the Top 10 track; give it the same arrows as the rows. */
+  function pageTop10(top) {
+    var track = top.querySelector(':scope > .amb-top10-track');
+    if (!track || top._ambPaged) {
+      return;
+    }
+    top._ambPaged = true;
+    var wrap = A.el('div', 'nf-row-wrap');
+    top.insertBefore(wrap, track);
+    wrap.appendChild(track);
+    var paint = attachPaging(top, track, null);
+    window.requestAnimationFrame(paint);
   }
 
   /* ---------------- "Recently added" ribbon ---------------- */
