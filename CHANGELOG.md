@@ -8,6 +8,7 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 - README rewritten for the current features, screenshots retaken (hover preview and My List added).
 
 ### Fixed
+- Seerr recommendation rows: one button per side. Jellyfin Enhanced's round buttons and the web client's scroll buttons are hidden, the Jellyflix arrows page the row and cards stay aligned (gutters measured from the cards).
 - My List page: the "Recently added" ribbon no longer covers the episode count.
 
 ## [1.3.1.1] - 2026-12-15

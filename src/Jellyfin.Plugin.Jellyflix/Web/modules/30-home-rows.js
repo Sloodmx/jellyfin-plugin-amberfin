@@ -223,9 +223,6 @@
       });
     }
     function targetFor(dir) {
-      var cs = window.getComputedStyle(track);
-      var padL = parseFloat(cs.paddingLeft) || 0;
-      var padR = parseFloat(cs.paddingRight) || 0;
       var max = track.scrollWidth - track.clientWidth;
       var tl = track.getBoundingClientRect().left;
       var S = track.scrollLeft;
@@ -237,6 +234,10 @@
       if (!pos.length) {
         return Math.max(0, Math.min(max, S + dir * pageWidth()));
       }
+      // Gutters measured from the cards themselves: the padding may sit on
+      // the track (home rows) or on an inner container (Seerr rows).
+      var padL = Math.max(0, pos[0].l);
+      var padR = Math.max(0, track.scrollWidth - pos[pos.length - 1].r);
       var viewL = S + padL;
       var viewR = S + track.clientWidth - padR;
       var i;
@@ -823,6 +824,27 @@
     }
   }
 
+  /* Jellyfin Enhanced (Seerr) rows come with two sets of buttons (its own
+     round ones and the web client's scroll buttons). Both are hidden and
+     the rows get the Jellyflix arrows, so every row on every page pages the
+     same way. */
+  function pageSeerrRows() {
+    var secs = document.querySelectorAll('.je-recommendations-section:not(.amb-paged)');
+    Array.prototype.forEach.call(secs, function (sec) {
+      var track = sec.querySelector('.emby-scroller');
+      if (!track || !track.parentNode || !track.querySelector('.card')) {
+        return;
+      }
+      sec.classList.add('amb-paged', 'nf-row', 'amb-je-row');
+      var wrap = A.el('div', 'nf-row-wrap');
+      track.parentNode.insertBefore(wrap, track);
+      wrap.appendChild(track);
+      var paint = attachPaging(sec, track, null);
+      window.requestAnimationFrame(paint);
+      window.setTimeout(paint, 800);
+    });
+  }
+
   /* The core builds the Top 10 track; give it the same arrows as the rows. */
   function pageTop10(top) {
     var track = top.querySelector(':scope > .amb-top10-track');
@@ -976,6 +998,7 @@
         ensureRows();
       }
       ensureBadges();
+      pageSeerrRows();
     }
   });
 })();

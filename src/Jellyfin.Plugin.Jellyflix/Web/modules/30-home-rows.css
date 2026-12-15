@@ -465,3 +465,19 @@ html.jellyflix .nf-row-arrow:active .material-icons {
 html.jellyflix .is-gliding {
   pointer-events: none;
 }
+
+/* Seerr rows: only the Jellyflix arrows (Jellyfin Enhanced's round buttons
+   and the web client's scroll buttons are hidden). */
+html.jellyflix body .je-recommendations-section .je-scroll-btn,
+html.jellyflix body .je-recommendations-section .emby-scrollbuttons,
+html.jellyflix body .je-recommendations-section .emby-scrollbuttons-button {
+  display: none !important;
+}
+html.jellyflix body .amb-je-row > .nf-row-wrap,
+html.jellyflix body .amb-je-row .nf-row-wrap {
+  position: relative;
+}
+html.jellyflix body .amb-je-row .emby-scroller {
+  scroll-snap-type: none !important;
+  scroll-behavior: auto !important;
+}
