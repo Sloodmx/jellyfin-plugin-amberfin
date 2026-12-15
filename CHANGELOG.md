@@ -5,7 +5,7 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 ## [Unreleased]
 
 ### Changed
-- Seerr recommendations tab (Jellyfin Enhanced): title and logo hidden, filter pills restyled (active white with dark text, others grey).
+- Seerr recommendations tab (Jellyfin Enhanced): title, logo and the dark sticky band behind the filters removed; filter pills restyled (active white with dark text, others grey).
 
 ## [1.3.0.6] - 2026-12-15
 

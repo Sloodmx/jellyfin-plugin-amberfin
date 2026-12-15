@@ -2302,10 +2302,17 @@ html.jellyflix body .je-reco-heading {
   display: none !important;
 }
 html.jellyflix body .je-recommendations-title.je-reco-header {
+  position: static !important;
+  margin-top: 74px !important;
   justify-content: flex-end !important;
   background: transparent !important;
   box-shadow: none !important;
   border: 0 !important;
+}
+/* The dark band Jellyfin Enhanced draws behind the sticky filter header. */
+html.jellyflix body .je-recommendations-title.je-reco-header::before,
+html.jellyflix body .je-recommendations-title.je-reco-header::after {
+  display: none !important;
 }
 html.jellyflix body .je-reco-tools .jellyseerr-discovery-filter {
   background: rgba(255, 255, 255, 0.08) !important;
