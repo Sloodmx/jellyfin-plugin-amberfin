@@ -127,15 +127,6 @@
     return m;
   }
 
-  var isAdmin = false;
-  function checkAdmin() {
-    var c = A.api();
-    if (!c || !c.getCurrentUser) { return; }
-    c.getCurrentUser().then(function (u) {
-      isAdmin = !!(u && u.Policy && u.Policy.IsAdministrator);
-    }).catch(function () { isAdmin = false; });
-  }
-
   /* The native item menu: the card's own (hidden) menu button when there is
      one, else the context menu Jellyfin opens on right click. */
   function openItemMenu(card) {
@@ -151,10 +142,6 @@
   }
 
   function open(card) {
-    if (A.api() && A.api().getCurrentUserId() !== st.adminFor) {
-      st.adminFor = A.api().getCurrentUserId();
-      checkAdmin();
-    }
     var id = card.getAttribute('data-id');
     if (!A.api() || !id || !card.isConnected) { return; }
     st.id = id;
@@ -253,9 +240,9 @@
         row.appendChild(rm);
       }
 
-      /* Spacer, admin item menu (edit metadata, identify...), more info */
+      /* Spacer, native item menu (its entries follow the user's rights), more info */
       row.appendChild(A.el('span', 'amb-nfp-spacer'));
-      if (isAdmin) {
+      (function () {
         var menu = roundBtn('more_vert', A.t('nfpMenu'), 'amb-nfp-menu');
         menu.addEventListener('click', function (e) {
           e.preventDefault();
@@ -263,7 +250,7 @@
           openItemMenu(card);
         });
         row.appendChild(menu);
-      }
+      })();
       var more = A.el('a', 'amb-nfp-btn amb-nfp-more');
       more.href = A.detailsHref(item);
       more.title = A.t('nfpMore');

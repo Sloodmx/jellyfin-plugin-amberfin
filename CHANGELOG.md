@@ -11,7 +11,7 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 - Header search: typing no longer stops when the search page opens after the first letters.
 - Desktop profile menu: no more horizontal scrollbar.
 - Library pages: refined watched badge (small dark glass disc, white check, thin ring).
-- Library and search grids: no Play, watched, favorite or menu buttons over the posters for mouse users (the hover preview has them); administrators get an options button (the native item menu) in the hover preview.
+- Library and search grids: no Play, watched, favorite or menu buttons over the posters for mouse users (the hover preview has them); the hover preview has an options button that opens the native item menu (its entries follow each user's rights).
 - Top 10 row: paging arrows like the other rows (it could only be scrolled with a trackpad or Shift+wheel).
 
 ### Changed
