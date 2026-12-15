@@ -185,11 +185,18 @@ html.jellyflix .itemDetailPage.amb-nf .mainDetailButtons .btnUserRating .detailB
   font-family: 'Material Icons';
   font-size: 24px; color: #fff;
 }
+/* In My List: the + stays, on a white disc (see below). */
 html.jellyflix .itemDetailPage.amb-nf .mainDetailButtons .btnUserRating .ratingbutton-icon-withrating::before {
-  content: 'check';
+  content: 'add';
+  color: #141414;
 }
-html.jellyflix .itemDetailPage.amb-nf .playstatebutton-icon-played,
-html.jellyflix .itemDetailPage.amb-nf .ratingbutton-icon-withrating {
+html.jellyflix .itemDetailPage.amb-nf .mainDetailButtons .detailButton.btnUserRating:has(.ratingbutton-icon-withrating),
+html.jellyflix .itemDetailPage.amb-nf .mainDetailButtons .detailButton.btnUserRating:has(.ratingbutton-icon-withrating):hover,
+html.jellyflix .itemDetailPage.amb-nf .mainDetailButtons .detailButton.btnUserRating:has(.ratingbutton-icon-withrating):focus-visible {
+  background: #fff !important;
+  border-color: #fff !important;
+}
+html.jellyflix .itemDetailPage.amb-nf .playstatebutton-icon-played {
   color: #fff !important;
 }
 
@@ -907,7 +914,7 @@ html.jellyflix.layout-tv .itemDetailPage .mainDetailButtons > .detailButton:focu
    watched = filled white disc with a dark check. Selectors mirror the
    round-button rule above so they win on specificity. */
 html.jellyflix .itemDetailPage.amb-nf .mainDetailButtons .detailButton.btnPlaystate:not(.btnPlay):not(.btnResume) .detailButton-icon {
-  color: rgba(255, 255, 255, 0.55) !important;
+  color: #fff !important;
 }
 html.jellyflix .itemDetailPage.amb-nf .mainDetailButtons .detailButton.btnPlaystate.playstatebutton-played:not(.btnPlay):not(.btnResume),
 html.jellyflix .itemDetailPage.amb-nf .mainDetailButtons .detailButton.btnPlaystate.playstatebutton-played:not(.btnPlay):not(.btnResume):hover,

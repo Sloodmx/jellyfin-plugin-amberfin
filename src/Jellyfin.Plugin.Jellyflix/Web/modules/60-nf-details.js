@@ -408,7 +408,8 @@
       b.title = on ? A.t('unlist') : A.t('list');
       b.setAttribute('aria-label', b.title);
       b.textContent = '';
-      b.appendChild(A.icon(on ? 'check' : 'add'));
+      b.appendChild(A.icon('add'));
+      b.classList.toggle('is-on', on);
     }
     paint();
     b.addEventListener('click', function (e) {

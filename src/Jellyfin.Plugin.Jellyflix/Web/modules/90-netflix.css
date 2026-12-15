@@ -1990,9 +1990,10 @@ html.jellyflix .nf-card.is-leaving {
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-/* Hover card watched and My List buttons: white disc when on. */
+/* Hover card watched and My List buttons: white disc when on; off, the
+   check is as white as the +. */
 html.jellyflix .amb-nfp .amb-nfp-watched .material-icons {
-  color: rgba(255, 255, 255, 0.55);
+  color: #fff;
 }
 html.jellyflix .amb-nfp .amb-nfp-watched.is-on,
 html.jellyflix .amb-nfp .amb-nfp-list.is-on {
@@ -2235,4 +2236,19 @@ html.jellyflix .nf-back .material-icons {
     font-size: 80px !important;
     letter-spacing: -0.08em !important;
   }
+}
+
+/* My List buttons everywhere (billboard, details, preview): the + stays,
+   a white disc means the title is in the list. */
+html.jellyflix body .amb-mylist-btn.is-on,
+html.jellyflix body .amb-nf-round.is-on,
+html.jellyflix body .amb-hero-round.is-on {
+  background: #fff !important;
+  border-color: #fff !important;
+  color: #141414 !important;
+}
+html.jellyflix body .amb-mylist-btn.is-on .material-icons,
+html.jellyflix body .amb-nf-round.is-on .material-icons,
+html.jellyflix body .amb-hero-round.is-on .material-icons {
+  color: #141414 !important;
 }

@@ -366,7 +366,8 @@
       b.setAttribute('aria-label', b.title);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.textContent = '';
-      b.appendChild(icon(on ? 'check' : 'add'));
+      // Always a +: a white fill means "in My List".
+      b.appendChild(icon('add'));
       if (withLabel) {
         b.appendChild(el('span', 'amb-label', t('myList')));
       }
