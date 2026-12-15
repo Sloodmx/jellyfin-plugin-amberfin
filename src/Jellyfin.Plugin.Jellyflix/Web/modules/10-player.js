@@ -337,6 +337,9 @@
     if (item.ProductionYear) { parts.push(String(item.ProductionYear)); }
     if (item.OfficialRating) { parts.push(item.OfficialRating); }
     if (item.RunTimeTicks) { parts.push(A.duration(item.RunTimeTicks)); }
+    var v = state.video;
+    var ends = v && v.duration && isFinite(v.duration) ? A.endsAt(item, (v.duration - v.currentTime) * 10000000) : A.endsAt(item);
+    if (ends) { parts.push(ends); }
     parts.forEach(function (p, i) {
       if (i) { meta.appendChild(A.el('span', 'amb-pause-dot', '\u00b7')); }
       meta.appendChild(A.el('span', null, p));

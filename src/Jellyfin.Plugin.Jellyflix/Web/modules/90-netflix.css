@@ -2187,29 +2187,40 @@ html.jellyflix .nf-back .material-icons {
   }
 }
 
-/* Phones and small tablets: the numeral sits fully left of the poster,
-   which only overlaps its last few pixels (Netflix app layout). "10" gets
-   a wider slot. */
+/* Phones: the numeral is laid out in the flow (not absolute), so every
+   number, "10" included, gets exactly its own width and the poster starts
+   right after it with a small tuck. Solid dark fill with a grey outline:
+   the gradient text clip rendered broken on some phones. */
 @media (max-width: 799px) {
-  html.jellyflix body .amb-top10-item {
-    padding-left: 58px !important;
-  }
-  html.jellyflix body .amb-top10-num {
-    left: -2px !important;
-    bottom: -0.1em !important;
-    font-size: 104px !important;
-    letter-spacing: -0.06em !important;
-    -webkit-text-stroke-width: 2px;
-  }
+  html.jellyflix body .amb-top10-item,
   html.jellyflix body .amb-top10-item:nth-child(10) {
-    padding-left: 100px !important;
+    width: auto !important;
+    padding-left: 0 !important;
+    display: flex !important;
+    align-items: flex-end !important;
   }
+  html.jellyflix body .amb-top10-num,
   html.jellyflix body .amb-top10-item:nth-child(10) .amb-top10-num {
-    font-size: 96px !important;
-    letter-spacing: -0.1em !important;
+    position: static !important;
+    transform: none !important;
+    flex: none;
+    font-family: 'Jellyflix Inter', 'Helvetica Neue', Arial, sans-serif !important;
+    font-weight: 900 !important;
+    font-size: 100px !important;
+    line-height: 0.76 !important;
+    letter-spacing: -0.06em !important;
+    margin: 0 -4px -2px 0 !important;
+    color: #141414 !important;
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.6) !important;
+    paint-order: stroke fill;
+    z-index: 0;
   }
-  html.jellyflix body .amb-top10-item:first-child .amb-top10-num {
-    left: 6px !important;
+  html.jellyflix body .amb-top10-poster {
+    position: relative;
+    z-index: 1;
   }
 }
 @media (min-width: 800px) and (max-width: 1099px) {

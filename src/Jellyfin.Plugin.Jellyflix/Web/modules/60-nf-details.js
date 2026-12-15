@@ -232,6 +232,10 @@
     if (rt) {
       m.appendChild(A.el('span', 'amb-nf-rt', rt));
     }
+    var ends = A.endsAt(item);
+    if (ends) {
+      m.appendChild(A.el('span', 'amb-nf-ends', ends));
+    }
     var specs = withQuality ? techSpecs(item) : [];
     specs.forEach(function (s) {
       m.appendChild(A.el('span', 'amb-nf-tech-badge amb-nf-tech-' + s.kind, s.label));

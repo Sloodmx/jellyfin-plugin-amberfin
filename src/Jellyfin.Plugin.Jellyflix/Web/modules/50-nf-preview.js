@@ -122,6 +122,8 @@
     if (item.ProductionYear) { m.appendChild(A.el('span', 'amb-nfp-year', String(item.ProductionYear))); }
     var rt = runtime(item);
     if (rt) { m.appendChild(A.el('span', null, rt)); }
+    var ends = A.endsAt(item);
+    if (ends) { m.appendChild(A.el('span', 'amb-nfp-ends', ends)); }
     var q = quality(item);
     if (q) { m.appendChild(A.el('span', 'amb-nfp-hd', q)); }
     return m;

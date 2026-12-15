@@ -4,7 +4,11 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 
 ## [Unreleased]
 
+### Added
+- "Ends at 22:45" next to the runtime on details pages, the billboard, the hover preview and the pause screen, as in stock Jellyfin.
+
 ### Fixed
+- Phones: Top 10 numerals redrawn (solid fill, outline, laid out next to the poster) so no number is cut, "10" included.
 - Seasonal row: a title needs two of the season's tags or the holiday in its name, so films with a single Christmas scene (Harry Potter, Iron Man 3, Superman) stay out.
 
 ## [1.3.0.2] - 2026-12-15

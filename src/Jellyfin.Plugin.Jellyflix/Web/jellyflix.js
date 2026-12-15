@@ -217,10 +217,10 @@
   };
 
   [
-    ['en', { top10Plain: 'Top 10 Most Watched', series: 'TV Shows', movies: 'Movies', profile: 'Profile', settings: 'Settings', switchProfile: 'Switch Profile', signOut: 'Sign out', accountMenu: 'Account menu', prev: 'Previous', next: 'Next', newPopular: 'New & Popular' }],
-    ['fr', { top10Plain: 'Top 10 des plus regard\u00e9s', series: 'S\u00e9ries', movies: 'Films', profile: 'Profil', settings: 'Param\u00e8tres', switchProfile: 'Changer de profil', signOut: 'Se d\u00e9connecter', accountMenu: 'Menu du compte', prev: 'Pr\u00e9c\u00e9dent', next: 'Suivant', newPopular: 'Nouveaut\u00e9s' }],
-    ['de', { top10Plain: 'Top 10 der meistgesehenen Titel', series: 'Serien', movies: 'Filme', profile: 'Profil', settings: 'Einstellungen', switchProfile: 'Profil wechseln', signOut: 'Abmelden', accountMenu: 'Kontomen\u00fc', prev: 'Zur\u00fcck', next: 'Weiter', newPopular: 'Neu und beliebt' }],
-    ['es', { top10Plain: 'Top 10 m\u00e1s vistos', series: 'Series', movies: 'Pel\u00edculas', profile: 'Perfil', settings: 'Ajustes', switchProfile: 'Cambiar de perfil', signOut: 'Cerrar sesi\u00f3n', accountMenu: 'Men\u00fa de la cuenta', prev: 'Anterior', next: 'Siguiente', newPopular: 'Novedades', typeFilm: 'Pel\u00edcula', typeSeries: 'Serie', typeEpisode: 'Episodio', typeCollection: 'Colecci\u00f3n', today: 'hoy' }],
+    ['en', { endsAt: 'Ends at {0}', top10Plain: 'Top 10 Most Watched', series: 'TV Shows', movies: 'Movies', profile: 'Profile', settings: 'Settings', switchProfile: 'Switch Profile', signOut: 'Sign out', accountMenu: 'Account menu', prev: 'Previous', next: 'Next', newPopular: 'New & Popular' }],
+    ['fr', { endsAt: 'Se termine \u00e0 {0}', top10Plain: 'Top 10 des plus regard\u00e9s', series: 'S\u00e9ries', movies: 'Films', profile: 'Profil', settings: 'Param\u00e8tres', switchProfile: 'Changer de profil', signOut: 'Se d\u00e9connecter', accountMenu: 'Menu du compte', prev: 'Pr\u00e9c\u00e9dent', next: 'Suivant', newPopular: 'Nouveaut\u00e9s' }],
+    ['de', { endsAt: 'Endet um {0}', top10Plain: 'Top 10 der meistgesehenen Titel', series: 'Serien', movies: 'Filme', profile: 'Profil', settings: 'Einstellungen', switchProfile: 'Profil wechseln', signOut: 'Abmelden', accountMenu: 'Kontomen\u00fc', prev: 'Zur\u00fcck', next: 'Weiter', newPopular: 'Neu und beliebt' }],
+    ['es', { endsAt: 'Termina a las {0}', top10Plain: 'Top 10 m\u00e1s vistos', series: 'Series', movies: 'Pel\u00edculas', profile: 'Perfil', settings: 'Ajustes', switchProfile: 'Cambiar de perfil', signOut: 'Cerrar sesi\u00f3n', accountMenu: 'Men\u00fa de la cuenta', prev: 'Anterior', next: 'Siguiente', newPopular: 'Novedades', typeFilm: 'Pel\u00edcula', typeSeries: 'Serie', typeEpisode: 'Episodio', typeCollection: 'Colecci\u00f3n', today: 'hoy' }],
     ['fr', { typeFilm: 'Film', typeSeries: 'S\u00e9rie', typeEpisode: '\u00c9pisode', typeCollection: 'Collection', today: 'aujourd\u2019hui' }],
     ['en', { typeFilm: 'Film', typeSeries: 'Series', typeEpisode: 'Episode', typeCollection: 'Collection', today: 'today' }],
     ['de', { typeFilm: 'Film', typeSeries: 'Serie', typeEpisode: 'Folge', typeCollection: 'Sammlung', today: 'heute' }]
@@ -243,6 +243,30 @@
     }
     var h = Math.floor(min / 60);
     return h ? h + ' ' + t('h') + ' ' + String(min % 60).padStart(2, '0') : min + ' ' + t('min');
+  }
+
+  /* "Ends at 22:45" like stock Jellyfin: now + what is left to watch.
+     Movies and episodes only; remaining ticks may be passed explicitly. */
+  function endsAt(item, remainingTicks) {
+    if (!item || item.Type === 'Series' || item.Type === 'Season' || item.Type === 'BoxSet') {
+      return null;
+    }
+    var left = remainingTicks;
+    if (left == null) {
+      var ud = item.UserData || {};
+      left = (item.RunTimeTicks || 0) - (ud.PlaybackPositionTicks || 0);
+    }
+    if (!left || left < 600000000) {
+      return null;
+    }
+    var end = new Date(Date.now() + left / 10000);
+    var time;
+    try {
+      time = end.toLocaleTimeString(lang(), { hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+      time = String(end.getHours()).padStart(2, '0') + ':' + String(end.getMinutes()).padStart(2, '0');
+    }
+    return t('endsAt', time);
   }
 
   function imageUrl(itemId, type, tag, width) {
@@ -300,6 +324,10 @@
       : duration(item.RunTimeTicks);
     if (rt) {
       add(el('span', null, rt));
+    }
+    var ends = endsAt(item);
+    if (ends) {
+      add(el('span', 'amb-ends', ends));
     }
     if (item.CommunityRating) {
       var r = el('span');
@@ -2312,6 +2340,7 @@
     },
     reducedMotion: reducedMotion,
     duration: duration,
+    endsAt: endsAt,
     imageUrl: imageUrl,
     brandName: brandName,
     backdropOf: backdropOf,
