@@ -402,6 +402,7 @@
     }
     // The list page draws bare posters: add title and year under each one,
     // like the library grids.
+    groupMyList(page);
     var cards = page.querySelectorAll('.itemsContainer .card[data-id]:not(.amb-ml-text)');
     if (!cards.length) {
       return;
@@ -420,7 +421,7 @@
       var c = A.api();
       c.getItems(c.getCurrentUserId(), { Ids: need.join(','), Fields: 'ProductionYear' }).then(function (r) {
         (r.Items || []).forEach(function (it) {
-          mlInfo[it.Id] = { name: it.Name, year: it.ProductionYear || '' };
+          mlInfo[it.Id] = { name: it.Name, year: it.ProductionYear || '', type: it.Type };
         });
         mlPending = false;
         A.schedule();
@@ -430,6 +431,38 @@
 
   var mlInfo = {};
   var mlPending = false;
+
+  /* Movies first, then series, each under its own heading (the sort chosen
+     in the toolbar is kept inside each group). */
+  function groupMyList(page) {
+    var box = page.querySelector('.itemsContainer');
+    if (!box) {
+      return;
+    }
+    var cards = Array.prototype.slice.call(box.querySelectorAll(':scope > .card[data-id]'));
+    if (!cards.length || cards.some(function (c) { return !mlInfo[c.getAttribute('data-id')]; })) {
+      return;
+    }
+    var movies = cards.filter(function (c) { return mlInfo[c.getAttribute('data-id')].type !== 'Series'; });
+    var shows = cards.filter(function (c) { return mlInfo[c.getAttribute('data-id')].type === 'Series'; });
+    var sig = cards.map(function (c) { return c.getAttribute('data-id'); }).join(',');
+    if (box.getAttribute('data-amb-group') === sig) {
+      return;
+    }
+    Array.prototype.forEach.call(box.querySelectorAll(':scope > .amb-ml-group'), function (h) { h.remove(); });
+    function head(label) {
+      return A.el('h2', 'amb-ml-group', label);
+    }
+    if (movies.length) {
+      box.appendChild(head(A.t('movies')));
+      movies.forEach(function (c) { box.appendChild(c); });
+    }
+    if (shows.length) {
+      box.appendChild(head(A.t('series')));
+      shows.forEach(function (c) { box.appendChild(c); });
+    }
+    box.setAttribute('data-amb-group', box.querySelectorAll(':scope > .card[data-id]').length ? Array.prototype.map.call(box.querySelectorAll(':scope > .card[data-id]'), function (c) { return c.getAttribute('data-id'); }).join(',') : '');
+  }
 
   function addMlText(card, info) {
     card.classList.add('amb-ml-text');

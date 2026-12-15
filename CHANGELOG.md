@@ -5,7 +5,7 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 ## [Unreleased]
 
 ### Changed
-- My List is now a real list page (favorite movies and series) like the Movies / TV Shows pages: big title with count, Play All, Shuffle, sort and filter, poster grid with titles and years. Old links to the home My List tab redirect to it.
+- My List is now a real list page (favorite movies and series) like the Movies / TV Shows pages: big title with count, Play All, Shuffle, sort and filter, poster grid with titles and years, movies and TV shows under their own headings. Old links to the home My List tab redirect to it.
 - Seerr recommendations tab (Jellyfin Enhanced): title, logo and the dark sticky band behind the filters removed; filter pills restyled (active white with dark text, others grey).
 
 ## [1.3.0.6] - 2026-12-15

@@ -1293,3 +1293,15 @@ html.jellyflix .amb-mylist-page .amb-ml-year {
 html.jellyflix .amb-mylist-page .amb-mylist-head {
   padding-left: 10px;
 }
+html.jellyflix .amb-mylist-page .itemsContainer > .amb-ml-group {
+  flex: 0 0 100%;
+  width: 100%;
+  margin: 14px 0 6px;
+  padding-left: 10px;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #fff;
+}
+html.jellyflix .amb-mylist-page .itemsContainer > .amb-ml-group:first-child {
+  margin-top: 0;
+}
