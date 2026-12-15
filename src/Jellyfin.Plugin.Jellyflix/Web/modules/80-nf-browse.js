@@ -382,6 +382,9 @@
     if (!tab) {
       return;
     }
+    if (!tab.classList.contains('amb-mylist')) {
+      tab.classList.add('amb-mylist');
+    }
     if (listCount === null) {
       fetchListCount();
     }

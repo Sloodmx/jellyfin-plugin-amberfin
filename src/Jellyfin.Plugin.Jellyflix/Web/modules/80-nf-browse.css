@@ -1128,3 +1128,24 @@ html.jellyflix.amb-mouse:not(.amb-no-preview) .card .cardOverlayContainer .cardO
 html.jellyflix.amb-mouse:not(.amb-no-preview) .card .cardOverlayContainer button[data-action] {
   display: none !important;
 }
+
+/* My List: clear the fixed top bar and line the posters up with the row
+   titles (the native card box has a 6px side margin). */
+html.jellyflix .homePage .tabContent.amb-mylist {
+  padding-top: 34px !important;
+}
+html.jellyflix .homePage .tabContent.amb-mylist .sections > .verticalSection {
+  margin-bottom: 1.6em;
+}
+html.jellyflix .homePage .tabContent.amb-mylist .sectionTitleContainer {
+  margin-bottom: .6em;
+}
+html.jellyflix .homePage .tabContent.amb-mylist .itemsContainer {
+  margin-left: -6px;
+  margin-right: -6px;
+}
+@media (max-width: 799px) {
+  html.jellyflix .homePage .tabContent.amb-mylist {
+    padding-top: 20px !important;
+  }
+}
