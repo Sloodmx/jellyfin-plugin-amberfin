@@ -2144,9 +2144,7 @@ html.jellyflix .nf-back .material-icons {
     letter-spacing: -0.08em;
     bottom: -0.1em;
   }
-  html.jellyflix:not(.layout-tv) body .amb-top10-item:nth-child(10) .amb-top10-poster {
-    width: 52% !important;
-  }
+
 }
 
 /* Sign-in card on desktop: dark glass over the poster wall instead of a
@@ -2221,6 +2219,10 @@ html.jellyflix .nf-back .material-icons {
   html.jellyflix body .amb-top10-poster {
     position: relative;
     z-index: 1;
+  }
+  /* "10": the poster covers the right half of the 0. */
+  html.jellyflix body .amb-top10-item:nth-child(10) .amb-top10-num {
+    margin-right: -0.3em !important;
   }
 }
 @media (min-width: 800px) and (max-width: 1099px) {

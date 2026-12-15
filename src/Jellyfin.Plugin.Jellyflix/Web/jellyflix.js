@@ -807,11 +807,11 @@
     tb.appendChild(wrap);
   }
 
-  /* The libraries shown as top links: TV shows and movies first, like the
-     Netflix "Series / Films" pair, then "My List", then the rest. */
+  /* The libraries shown as top links: movies first, then TV shows, then
+     "My List", then the rest (collections excluded). */
   function navEntries() {
     var views = viewsCache.views;
-    var order = ['tvshows', 'movies'];
+    var order = ['movies', 'tvshows'];
     var out = [{ href: '#/home', label: t('home'), key: 'home' }];
     order.forEach(function (ct) {
       views.filter(function (v) {
@@ -821,8 +821,9 @@
       });
     });
     out.push({ href: '#/home?tab=1', label: t('myList'), key: 'favorites' });
+    // Collections are left out of the navigation on every device.
     views.filter(function (v) {
-      return order.indexOf(v.CollectionType) < 0;
+      return order.indexOf(v.CollectionType) < 0 && v.CollectionType !== 'boxsets';
     }).forEach(function (v) {
       out.push({ href: viewHref(v), label: v.Name, key: v.Id });
     });

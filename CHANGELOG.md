@@ -2,6 +2,12 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
+## [Unreleased]
+
+### Changed
+- Navigation: Movies before TV Shows, Collections no longer listed (every device).
+- Top 10: the 10th poster has the same size as the others on desktop; on phones it covers the right half of the 0.
+
 ## [1.3.0.3] - 2026-12-15
 
 ### Added
