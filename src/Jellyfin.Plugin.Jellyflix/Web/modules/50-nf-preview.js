@@ -127,18 +127,58 @@
     return m;
   }
 
-  /* The native item menu: the card's own (hidden) menu button when there is
-     one, else the context menu Jellyfin opens on right click. */
-  function openItemMenu(card) {
+  /* The native item menu. Library cards carry their own (hidden) MUI menu
+     button. Our home cards do not, so a throwaway card with an itemAction
+     menu button is dropped into one of Jellyfin's (hidden) legacy items
+     containers, whose click handler opens the menu for that id. The sheet
+     is then moved next to our button (it opens at 0,0 since its anchor is
+     hidden). */
+  function placeSheet(anchor) {
+    var r = anchor.getBoundingClientRect();
+    var tries = 0;
+    (function look() {
+      var sheet = document.querySelector('.actionSheet.opened');
+      if (!sheet) {
+        if (++tries < 40) { setTimeout(look, 50); }
+        return;
+      }
+      var w = sheet.offsetWidth, h = sheet.offsetHeight;
+      var left = Math.min(window.innerWidth - w - 10, Math.max(10, r.left));
+      var top = r.bottom + 6;
+      if (top + h > window.innerHeight - 10) { top = Math.max(10, r.top - h - 6); }
+      sheet.style.left = left + 'px';
+      sheet.style.top = top + 'px';
+    })();
+  }
+
+  function openItemMenu(card, anchor) {
+    var id = card.getAttribute('data-id');
     close();
-    var btn = card.querySelector('button[data-action="menu"], .cardOverlayContainer .MuiIconButton-root:has([data-testid="MoreVertIcon"])');
-    if (btn) {
-      btn.click();
+    var own = card.querySelector('button[data-action="menu"], .cardOverlayContainer .MuiIconButton-root:has([data-testid="MoreVertIcon"])');
+    if (own) {
+      own.click();
+      placeSheet(anchor);
       return;
     }
-    var target = card.querySelector('.cardScalable, .amb-top10-poster') || card;
-    var r = target.getBoundingClientRect();
-    target.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, view: window, button: 2, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
+    var box = Array.prototype.filter.call(document.querySelectorAll('[is="emby-itemscontainer"]'), function (c) {
+      return typeof c.enableMultiSelect === 'function';
+    })[0];
+    if (!box) {
+      location.hash = A.detailsHref({ Id: id, ServerId: A.api().serverId() });
+      return;
+    }
+    var proxy = A.el('div', 'card amb-menu-proxy');
+    proxy.setAttribute('data-id', id);
+    proxy.setAttribute('data-type', card.getAttribute('data-type') || 'Movie');
+    proxy.setAttribute('data-serverid', A.api().serverId());
+    var b = A.el('button', 'itemAction');
+    b.type = 'button';
+    b.setAttribute('data-action', 'menu');
+    proxy.appendChild(b);
+    box.appendChild(proxy);
+    b.click();
+    placeSheet(anchor);
+    setTimeout(function () { proxy.remove(); }, 5000);
   }
 
   function open(card) {
@@ -247,7 +287,7 @@
         menu.addEventListener('click', function (e) {
           e.preventDefault();
           e.stopPropagation();
-          openItemMenu(card);
+          openItemMenu(card, menu);
         });
         row.appendChild(menu);
       })();

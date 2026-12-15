@@ -1670,6 +1670,14 @@
      Home: Top 10
      ======================================================================= */
 
+  /* Small "watched" badge for our own cards (home rows, Top 10). */
+  function played() {
+    var b = el('span', 'amb-played');
+    b.setAttribute('aria-hidden', 'true');
+    b.appendChild(icon('check'));
+    return b;
+  }
+
   function loadTop10(row) {
     var client = api();
     client.getItems(client.getCurrentUserId(), {
@@ -1700,6 +1708,9 @@
         var url = imageUrl(item.Id, 'Primary', item.ImageTags && item.ImageTags.Primary, 300);
         if (url) {
           poster.style.backgroundImage = 'url("' + url + '")';
+        }
+        if (item.UserData && item.UserData.Played) {
+          poster.appendChild(played());
         }
         a.appendChild(poster);
         track.appendChild(a);
@@ -2239,6 +2250,7 @@
     api: api,
     el: el,
     icon: icon,
+    played: played,
     t: t,
     addStrings: function (table) {
       Object.keys(table).forEach(function (l) {

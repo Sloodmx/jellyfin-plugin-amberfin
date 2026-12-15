@@ -119,6 +119,9 @@
     if (art.url) {
       scal.style.backgroundImage = 'url("' + art.url + '")';
     }
+    if (item.UserData && item.UserData.Played && item.Type !== 'Episode') {
+      scal.appendChild(A.played());
+    }
     var logo = null;
     var label = item.Type === 'Episode' ? (item.SeriesName || item.Name) : item.Name;
     if (art.baked) {
@@ -345,6 +348,17 @@
   };
 
   // Marked as watched elsewhere (hover card): it leaves Continue Watching.
+  document.addEventListener('jellyflix:played', function (e) {
+    var d = e.detail || {};
+    Array.prototype.forEach.call(document.querySelectorAll('.nf-card[data-id="' + d.id + '"] .nf-card-art, .amb-top10-item[data-id="' + d.id + '"] .amb-top10-poster'), function (art) {
+      var b = art.querySelector('.amb-played');
+      if (d.played && !b) {
+        art.appendChild(A.played());
+      } else if (!d.played && b) {
+        b.remove();
+      }
+    });
+  });
   document.addEventListener('jellyflix:played', function (e) {
     var d = e.detail || {};
     if (!d.played) { return; }

@@ -390,3 +390,38 @@ html.jellyflix body .nf-row-wrap > .nf-row-arrow:focus-visible .material-icons {
 html.jellyflix .amb-top10 > .nf-row-wrap {
   position: relative;
 }
+
+/* Watched badge on home cards and Top 10 posters (every device). */
+html.jellyflix .amb-played {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 4;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(16, 16, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  color: #fff;
+  pointer-events: none;
+}
+html.jellyflix .amb-played .material-icons {
+  font-size: 13px !important;
+  font-weight: 700;
+  line-height: 1;
+}
+@media (max-width: 799px) {
+  html.jellyflix .amb-played {
+    top: 4px;
+    right: 4px;
+    width: 18px;
+    height: 18px;
+  }
+  html.jellyflix .amb-played .material-icons {
+    font-size: 12px !important;
+  }
+}

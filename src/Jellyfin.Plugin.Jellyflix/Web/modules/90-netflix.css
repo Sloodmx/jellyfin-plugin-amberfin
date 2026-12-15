@@ -890,7 +890,11 @@ html.jellyflix .amb-top10-num {
   user-select: none;
   transition: -webkit-text-stroke-color 0.25s ease;
 }
-html.jellyflix .amb-top10-item[data-index="9"] .amb-top10-num {
+/* The core gives the 10th item a fixed 300px width: size it like the others. */
+html.jellyflix body .amb-top10-item:nth-child(10) {
+  width: auto;
+}
+html.jellyflix .amb-top10-item:nth-child(10) .amb-top10-num {
   letter-spacing: -0.14em;
   margin-right: -0.25em;
 }

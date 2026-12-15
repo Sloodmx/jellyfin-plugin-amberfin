@@ -5,9 +5,12 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 ## [Unreleased]
 
 ### Added
+- Small watched badge on home row posters and the Top 10, on every device.
 - Seasonal home row (setting, on by default): Halloween all October, Christmas in December, Valentine's Day, Easter and summer. Titles come from tags (TMDb keywords), with a genre fallback for Halloween and Valentine's Day.
 
 ### Fixed
+- Hover preview options button now opens the item menu on home rows and the Top 10 too, next to the button.
+- Phones: the 10th Top 10 title no longer sits away from its numeral.
 - Header search: typing no longer stops when the search page opens after the first letters.
 - Desktop profile menu: no more horizontal scrollbar.
 - Library pages: refined watched badge (small dark glass disc, white check, thin ring).
