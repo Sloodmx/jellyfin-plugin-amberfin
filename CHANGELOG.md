@@ -2,6 +2,11 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
+## [Unreleased]
+
+### Changed
+- Seerr recommendation rows: Jellyfin Enhanced's scroll buttons replaced by the Jellyflix row arrows (same Netflix paging and glide as the home rows).
+
 ## [1.3.0.9] - 2026-12-15
 
 ### Changed

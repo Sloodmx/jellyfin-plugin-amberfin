@@ -465,3 +465,11 @@ html.jellyflix .nf-row-arrow:active .material-icons {
 html.jellyflix .is-gliding {
   pointer-events: none;
 }
+
+/* Seerr rows: Jellyfin Enhanced's own scroll buttons are replaced by ours. */
+html.jellyflix body .je-scroll-btn {
+  display: none !important;
+}
+html.jellyflix body .amb-je-row > .nf-row-wrap {
+  position: relative;
+}
