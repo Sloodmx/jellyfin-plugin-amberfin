@@ -2269,11 +2269,16 @@ html.jellyflix body .amb-nfp .amb-nfp-actions.is-crowded .amb-nfp-play > span:no
   display: none;
 }
 
-/* Card under an open hover preview: hidden so nothing peeks around it. */
-html.jellyflix body .amb-nfp-src .cardBox,
-html.jellyflix body .amb-nfp-src .cardScalable,
-html.jellyflix body .nf-card.amb-nfp-src {
-  visibility: hidden;
+/* Card under an open hover preview stays visible; only its badges (watched
+   check, counts, ribbons) are hidden, they peeked above the preview like a
+   cut white circle. */
+html.jellyflix body .amb-nfp-src .indicators,
+html.jellyflix body .amb-nfp-src .playedIndicator,
+html.jellyflix body .amb-nfp-src .countIndicator,
+html.jellyflix body .amb-nfp-src .amb-played,
+html.jellyflix body .amb-nfp-src .nf-ribbon,
+html.jellyflix body .amb-nfp-src .amb-newbadge {
+  visibility: hidden !important;
 }
 /* Section title links (My List: Movies >, Shows >): chevron centred on the text. */
 html.jellyflix body .sectionTitleTextButton {

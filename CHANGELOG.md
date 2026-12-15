@@ -5,7 +5,7 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 ## [Unreleased]
 
 ### Fixed
-- Hover preview: the card under it is hidden, so its edge and badges no longer peek out like a cut white line.
+- Hover preview: the badges of the card under it (watched check, counts, ribbons) are hidden while it is open, so they no longer peek out above it.
 - Section title links (My List: Movies >, Shows >): chevron centred on the text.
 
 ## [1.3.0.5] - 2026-12-15
