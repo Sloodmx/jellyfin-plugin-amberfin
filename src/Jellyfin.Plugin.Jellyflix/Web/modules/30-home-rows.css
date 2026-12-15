@@ -437,3 +437,17 @@ html.jellyflix .amb-played .material-icons {
     touch-action: pan-x pan-y;
   }
 }
+
+/* Home end: no big empty band after the last row (desktop). */
+@media (min-width: 800px) {
+  html.jellyflix .homePage .nf-rows {
+    padding-bottom: 32px !important;
+  }
+  html.jellyflix .homePage .nf-rows > .nf-row:last-of-type {
+    margin-bottom: 0;
+  }
+  html.jellyflix .homePage:has(.nf-rows),
+  html.jellyflix .homePage .tabContent:has(.nf-rows) {
+    padding-bottom: 0 !important;
+  }
+}

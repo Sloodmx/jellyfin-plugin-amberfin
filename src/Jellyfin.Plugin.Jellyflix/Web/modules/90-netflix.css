@@ -1990,15 +1990,17 @@ html.jellyflix .nf-card.is-leaving {
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-/* Hover card watched button: white disc when watched. */
+/* Hover card watched and My List buttons: white disc when on. */
 html.jellyflix .amb-nfp .amb-nfp-watched .material-icons {
   color: rgba(255, 255, 255, 0.55);
 }
-html.jellyflix .amb-nfp .amb-nfp-watched.is-on {
+html.jellyflix .amb-nfp .amb-nfp-watched.is-on,
+html.jellyflix .amb-nfp .amb-nfp-list.is-on {
   background: #fff !important;
   border-color: #fff !important;
 }
-html.jellyflix .amb-nfp .amb-nfp-watched.is-on .material-icons {
+html.jellyflix .amb-nfp .amb-nfp-watched.is-on .material-icons,
+html.jellyflix .amb-nfp .amb-nfp-list.is-on .material-icons {
   color: #141414 !important;
 }
 html.jellyflix .amb-nfp .amb-nfp-name {

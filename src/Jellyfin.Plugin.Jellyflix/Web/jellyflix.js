@@ -809,6 +809,14 @@
 
   /* The libraries shown as top links: movies first, then TV shows, then
      "My List", then the rest (collections excluded). */
+  function customTabs() {
+    return Array.prototype.map.call(document.querySelectorAll('[id^="customTabButton_"]'), function (a) {
+      return { href: a.getAttribute('href') || '#/home', label: (a.textContent || '').trim(), key: a.id };
+    }).filter(function (c) {
+      return c.label;
+    });
+  }
+
   function navEntries() {
     var views = viewsCache.views;
     var order = ['movies', 'tvshows'];
@@ -821,6 +829,11 @@
       });
     });
     out.push({ href: '#/home?tab=1', label: t('myList'), key: 'favorites' });
+    // Tabs added by the Custom Tabs plugin (anchors it puts in the stock
+    // toolbar, which Jellyflix hides): list them in the nav too.
+    customTabs().forEach(function (c) {
+      out.push(c);
+    });
     // Collections are left out of the navigation on every device.
     views.filter(function (v) {
       return order.indexOf(v.CollectionType) < 0 && v.CollectionType !== 'boxsets';
@@ -899,13 +912,14 @@
     }
     back.hidden = isHomeTab0();
     var nav = tb.querySelector(':scope > .nf-nav');
-    if (!nav || nav.getAttribute('data-key') !== key) {
+    var navKey = key + '|' + customTabs().map(function (c) { return c.key + ':' + c.label; }).join(',');
+    if (!nav || nav.getAttribute('data-key') !== navKey) {
       if (nav) {
         nav.remove();
       }
       nav = el('nav', 'nf-nav');
       nav.setAttribute('aria-label', t('libraries'));
-      nav.setAttribute('data-key', key);
+      nav.setAttribute('data-key', navKey);
       navEntries().forEach(function (e) {
         // The logo is the home button: no separate "Home" link in the bar.
         if (e.key === 'home') {
@@ -921,7 +935,7 @@
       brand.insertAdjacentElement('afterend', nav);
     }
     buildProfileButton(tb);
-    buildChips(tb.parentNode, key);
+    buildChips(tb.parentNode, navKey);
   }
 
   /* Phone: "Series / Films / My List" chips under the bar, like the app. */
@@ -938,7 +952,7 @@
     chips.setAttribute('aria-label', t('libraries'));
     var seen = {};
     navEntries().forEach(function (e) {
-      var label = e.ct === 'tvshows' ? t('series') : e.ct === 'movies' ? t('movies') : e.key === 'favorites' ? t('myList') : null;
+      var label = e.ct === 'tvshows' ? t('series') : e.ct === 'movies' ? t('movies') : e.key === 'favorites' ? t('myList') : /^customTabButton_/.test(e.key) ? e.label : null;
       if (!label || seen[e.ct || e.key]) {
         return;
       }
@@ -1012,7 +1026,8 @@
     if (parent) {
       key = parent;
     } else if (/^\/home/.test(r) || r === '/') {
-      key = params.get('tab') === '1' ? 'favorites' : 'home';
+      var tabN = parseInt(params.get('tab') || '0', 10) || 0;
+      key = tabN === 1 ? 'favorites' : tabN >= 2 ? 'customTabButton_' + (tabN - 2) : 'home';
     } else if (/^\/search/.test(r)) {
       key = 'search';
     }

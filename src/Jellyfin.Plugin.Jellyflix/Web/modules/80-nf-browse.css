@@ -348,15 +348,7 @@ html.jellyflix .amb-nfb-libbar > .MuiButton-root:first-child .MuiTypography-h2 {
   color: #fff;
 }
 html.jellyflix .amb-nfb-libbar > .MuiButton-root:first-child .MuiButton-endIcon {
-  margin-left: 14px;
-  padding: 2px 6px;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 2px;
-  background: #000;
-}
-html.jellyflix .amb-nfb-libbar > .MuiButton-root:first-child:hover .MuiButton-endIcon,
-html.jellyflix .amb-nfb-libbar > .MuiButton-root:first-child.Mui-focusVisible .MuiButton-endIcon {
-  background: rgba(255, 255, 255, 0.1);
+  margin-left: 10px;
 }
 html.jellyflix .amb-nfb-libbar > .MuiButton-root:first-child.Mui-focusVisible {
   outline: 2px solid #fff;
@@ -1148,4 +1140,46 @@ html.jellyflix .homePage .tabContent.amb-mylist .itemsContainer {
   html.jellyflix .homePage .tabContent.amb-mylist {
     padding-top: 20px !important;
   }
+}
+
+/* Library title menu (Movies / Suggestions / Genres...): the title itself is
+   the button, with a small chevron instead of a boxed arrow; the menu opens
+   right under the title. */
+html.jellyflix body .MuiAppBar-root button[aria-controls="library-view-menu"] {
+  padding: 2px 6px 2px 0 !important;
+  min-width: 0 !important;
+  gap: 4px;
+  border-radius: 8px !important;
+  background: none !important;
+}
+html.jellyflix body .MuiAppBar-root button[aria-controls="library-view-menu"] .MuiButton-endIcon {
+  margin: 0 0 0 2px !important;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0 !important;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08) !important;
+  transition: background 0.15s ease, transform 0.2s ease;
+}
+html.jellyflix body .MuiAppBar-root button[aria-controls="library-view-menu"] .MuiButton-endIcon svg {
+  font-size: 20px !important;
+  color: #fff;
+}
+html.jellyflix body .MuiAppBar-root button[aria-controls="library-view-menu"]:hover .MuiButton-endIcon,
+html.jellyflix body .MuiAppBar-root button[aria-controls="library-view-menu"][aria-expanded="true"] .MuiButton-endIcon {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+html.jellyflix body .MuiAppBar-root button[aria-controls="library-view-menu"][aria-expanded="true"] .MuiButton-endIcon {
+  transform: rotate(180deg);
+}
+html.jellyflix #library-view-menu .MuiMenu-paper {
+  margin-top: 6px;
+  min-width: 180px;
+  border-radius: 10px !important;
+  background: rgba(20, 20, 20, 0.97) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6) !important;
 }

@@ -5,7 +5,10 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 ## [Unreleased]
 
 ### Changed
-- Navigation: Movies before TV Shows, Collections no longer listed (every device).
+- Navigation: Movies before TV Shows, Collections no longer listed (every device); tabs added by the Custom Tabs plugin are listed too.
+- Library title menu (Movies / Suggestions / Genres...): small round chevron next to the title, menu opens under it.
+- Home (desktop): no big empty band after the last row.
+- Hover preview: My List button keeps its + and fills white when the title is in the list, like the watched button.
 - Top 10: the 10th poster has the same size as the others on desktop; on phones it covers the right half of the 0.
 
 ## [1.3.0.3] - 2026-12-15

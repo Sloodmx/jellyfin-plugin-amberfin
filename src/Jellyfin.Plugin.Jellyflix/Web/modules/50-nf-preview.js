@@ -225,7 +225,9 @@
 
       /* Round list button */
       var fav = !!ud.IsFavorite;
-      var list = roundBtn(fav ? 'check' : 'add', fav ? A.t('unlist') : A.t('list'));
+      // Always a +: a white disc means the title is in My List (same
+      // language as the watched button next to it).
+      var list = roundBtn('add', fav ? A.t('unlist') : A.t('list'), 'amb-nfp-list' + (fav ? ' is-on' : ''));
       list.addEventListener('click', function (e) {
         e.preventDefault();
         var c = A.api();
@@ -236,7 +238,7 @@
           A.forgetItem(item.Id);
           list.title = next ? A.t('unlist') : A.t('list');
           list.setAttribute('aria-label', list.title);
-          list.querySelector('.material-icons').className = 'material-icons ' + (next ? 'check' : 'add');
+          list.classList.toggle('is-on', next);
         }).catch(function () { /* unchanged */ });
       });
       row.appendChild(list);
