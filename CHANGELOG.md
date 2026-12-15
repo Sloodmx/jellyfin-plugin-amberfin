@@ -2,7 +2,7 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
-## [Unreleased]
+## [1.3.0.7] - 2026-12-15
 
 ### Changed
 - My List is now a real list page (favorite movies and series) like the Movies / TV Shows pages: big title with count, Play All, Shuffle, sort and filter, poster grid with titles and years, movies and TV shows under their own headings. Old links to the home My List tab redirect to it.
