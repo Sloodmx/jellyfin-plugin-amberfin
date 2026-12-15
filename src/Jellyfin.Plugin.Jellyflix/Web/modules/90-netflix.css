@@ -811,17 +811,17 @@ html.jellyflix.nf-home .homePage:not(.amb-with-hero) .nf-rows {
 
 /* ---------- Top 10 ---------- */
 html.jellyflix .amb-top10 {
-  --sf-per: 6;
+  --sf-per: 7;
   --sf-gap: 0.4vw;
   position: relative;
   z-index: 3;
   margin: 0 0 clamp(26px, 3vw, 40px);
 }
 @media (max-width: 1399px) {
-  html.jellyflix .amb-top10 { --sf-per: 5; }
+  html.jellyflix .amb-top10 { --sf-per: 6; }
 }
 @media (max-width: 1099px) {
-  html.jellyflix .amb-top10 { --sf-per: 4; }
+  html.jellyflix .amb-top10 { --sf-per: 5; }
 }
 @media (max-width: 799px) {
   html.jellyflix .amb-top10 { --sf-per: 3; }
@@ -1890,16 +1890,16 @@ html.jellyflix .nf-card:has(.nf-card-sub) .nf-card-title {
   }
 }
 
-/* Smaller posters: about 9 per row on a large screen. */
+/* Smaller posters: about 11 per row on a large screen. */
 html.jellyflix .nf-rows {
-  --nf-per: 9.3;
+  --nf-per: 10.8;
   --nf-gap: 8px;
 }
 @media (max-width: 1399px) {
-  html.jellyflix .nf-rows { --nf-per: 8.3; }
+  html.jellyflix .nf-rows { --nf-per: 9.6; }
 }
 @media (max-width: 1099px) {
-  html.jellyflix .nf-rows { --nf-per: 6.3; }
+  html.jellyflix .nf-rows { --nf-per: 7.3; }
 }
 @media (max-width: 799px) {
   html.jellyflix .nf-rows { --nf-per: 2.8; --nf-gap: 8px; }

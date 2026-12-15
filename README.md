@@ -75,7 +75,7 @@ Dashboard > Plugins > Jellyflix. Changes apply at the next page load (F5), no re
 | My List row | on | Your Jellyfin favorites. |
 | Because you watched row | on | Titles similar to the last movie or series you played. |
 | New episodes row | on | Recently added episodes you have not watched. |
-| Seasonal row | on | Themed row around holidays (Halloween in October, Christmas in December, Valentine's Day, Easter, New Year, summer, ...), picked from tags (TMDb keywords) with a genre fallback. |
+| Seasonal row | on | Themed row around holidays (Halloween in October, Christmas in December, Valentine's Day, Easter, summer), picked from tags (TMDb keywords) with a genre fallback. |
 | Genre rows | on | One row per popular genre. |
 | Number of genre rows | `3` | How many genre rows to show. |
 | Hand-picked row tag | `jellyflix-featured` | Tag movies or series with this (Edit metadata, Tags) to show them in a row. Empty hides the row. |

@@ -5,10 +5,13 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 ## [Unreleased]
 
 ### Added
-- Seasonal home row (setting, on by default): Halloween all October, Christmas in December, New Year, Valentine's Day, St. Patrick's Day, Easter, summer and Thanksgiving. Titles come from tags (TMDb keywords), with a genre fallback for Halloween and Valentine's Day.
+- Seasonal home row (setting, on by default): Halloween all October, Christmas in December, Valentine's Day, Easter and summer. Titles come from tags (TMDb keywords), with a genre fallback for Halloween and Valentine's Day.
 
 ### Fixed
 - Top 10 row: paging arrows like the other rows (it could only be scrolled with a trackpad or Shift+wheel).
+
+### Changed
+- Desktop: smaller posters in the home rows (about 11 per row on a large screen) and in the Top 10 (7).
 
 ## [1.2.0.0] - 2026-12-14
 
