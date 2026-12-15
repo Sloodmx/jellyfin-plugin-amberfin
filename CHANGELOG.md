@@ -8,10 +8,13 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 - Seasonal home row (setting, on by default): Halloween all October, Christmas in December, Valentine's Day, Easter and summer. Titles come from tags (TMDb keywords), with a genre fallback for Halloween and Valentine's Day.
 
 ### Fixed
+- Header search: typing no longer stops when the search page opens after the first letters.
+- Desktop profile menu: no more horizontal scrollbar.
 - Top 10 row: paging arrows like the other rows (it could only be scrolled with a trackpad or Shift+wheel).
 
 ### Changed
 - Desktop: smaller posters in the home rows (about 11 per row on a large screen); the whole Top 10 fits on one line, no scrolling.
+- Desktop sign-in card: dark glass (translucent, blurred, thin border and shadow) instead of a flat black block.
 - Hover preview opens faster on row cards (220 ms instead of 400 ms; the Top 10 keeps 400 ms).
 
 ## [1.2.0.0] - 2026-12-14

@@ -283,6 +283,8 @@ html.jellyflix .nf-profile-menu {
   right: 14px;
   width: 316px;
   max-height: calc(100vh - 72px);
+  box-sizing: border-box;
+  overflow-x: hidden;
   overflow-y: auto;
   padding: 6px;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -308,6 +310,7 @@ html.jellyflix .nf-menu-item {
   display: flex;
   align-items: center;
   gap: 11px;
+  box-sizing: border-box;
   width: 100%;
   padding: 7px 11px;
   border: 0;
@@ -2139,5 +2142,43 @@ html.jellyflix .nf-back .material-icons {
   }
   html.jellyflix:not(.layout-tv) body .amb-top10-item:nth-child(10) .amb-top10-poster {
     width: 60% !important;
+  }
+}
+
+/* Sign-in card on desktop: dark glass over the poster wall instead of a
+   flat black block, soft edge and depth. Phones keep the plain black page. */
+@media (min-width: 741px) {
+  html.jellyflix body .amb-login-card {
+    position: relative;
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  }
+  /* Blur on a layer behind the card: a backdrop-filter on the card itself
+     would capture the fixed brand logo inside it. */
+  html.jellyflix body .amb-login-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(14, 14, 16, 0.86) 0%, rgba(8, 8, 10, 0.94) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    backdrop-filter: blur(18px) saturate(1.3);
+    pointer-events: none;
+  }
+  html.jellyflix body .amb-login-card > :not(.amb-login-brand) {
+    position: relative;
+    z-index: 1;
+  }
+  html.jellyflix body .amb-login-card .emby-input {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+  }
+  html.jellyflix body .amb-login-card .button-submit {
+    border-radius: 6px !important;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(229, 9, 20, 0.28);
   }
 }
