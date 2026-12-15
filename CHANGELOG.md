@@ -2,6 +2,11 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
+## [Unreleased]
+
+### Changed
+- Player quality menu shows the resolution with the bitrate ("1080p · 8 Mbps"), capped at the source resolution.
+
 ## [1.3.0.1] - 2026-12-15
 
 ### Fixed

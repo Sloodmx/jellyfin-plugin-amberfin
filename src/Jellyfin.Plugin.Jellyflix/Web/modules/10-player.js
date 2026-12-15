@@ -407,6 +407,55 @@
 
   /* ---------------- wiring ---------------- */
 
+  /* Quality menu: Jellyfin lists bare bitrates ("8 Mbps"). Prefix each with
+     the resolution it targets (Jellyfin's own bitrate ladder), capped at the
+     source height, e.g. "1080p - 8 Mbps". */
+  var LADDER = [[20000000, 2160], [10000000, 1440], [6000000, 1080], [1500000, 720], [720000, 480], [0, 360]];
+
+  /* Source class from the width, so letterboxed films (1920x800) still
+     count as 1080p. Returns a height on the ladder, 0 when unknown. */
+  function sourceHeight() {
+    var it = state.item;
+    if (!it) { return 0; }
+    var w = it.Width || 0;
+    var h = it.Height || 0;
+    (it.MediaStreams || (it.MediaSources && it.MediaSources[0] && it.MediaSources[0].MediaStreams) || []).forEach(function (m) {
+      if (m.Type === 'Video' && m.Width) { w = Math.max(w, m.Width); h = Math.max(h, m.Height || 0); }
+    });
+    if (!w && !h) { return 0; }
+    if (w >= 3200 || h >= 2000) { return 2160; }
+    if (w >= 2200 || h >= 1300) { return 1440; }
+    if (w >= 1700 || h >= 1000) { return 1080; }
+    if (w >= 1100 || h >= 700) { return 720; }
+    if (w >= 700 || h >= 470) { return 480; }
+    return 360;
+  }
+
+  function resLabel(h) {
+    return h >= 2160 ? '4K' : h + 'p';
+  }
+
+  function labelQualityMenu() {
+    var sheet = document.querySelector('.actionSheet.opened:not([data-amb-q])');
+    if (!sheet) { return; }
+    var texts = Array.prototype.slice.call(sheet.querySelectorAll('.actionSheetItemText'));
+    var rx = /^\s*(\d+(?:\.\d+)?)\s*(Mbps|kbps)\s*$/;
+    var hits = texts.filter(function (t) { return rx.test(t.textContent); });
+    if (hits.length < 2) { return; }
+    sheet.setAttribute('data-amb-q', '1');
+    var src = sourceHeight();
+    hits.forEach(function (t) {
+      var m = rx.exec(t.textContent);
+      var bps = parseFloat(m[1]) * (m[2] === 'Mbps' ? 1000000 : 1000);
+      var h = 360;
+      for (var i = 0; i < LADDER.length; i++) {
+        if (bps >= LADDER[i][0]) { h = LADDER[i][1]; break; }
+      }
+      if (src) { h = Math.min(h, src); }
+      t.textContent = resLabel(h) + ' \u00b7 ' + m[1] + ' ' + m[2];
+    });
+  }
+
   A.module('player', {
     route: function () {
       root.classList.toggle('amb-in-player', inPlayer());
@@ -417,6 +466,7 @@
       }
     },
     run: function () {
+      if (inPlayer()) { labelQualityMenu(); }
       var c = cfg();
       root.classList.toggle('amb-player-skin', on(c.PlayerSkin));
       root.classList.toggle('amb-pause-screen', on(c.PauseScreen));
