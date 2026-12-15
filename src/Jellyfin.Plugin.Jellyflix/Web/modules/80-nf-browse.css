@@ -1305,3 +1305,7 @@ html.jellyflix .amb-mylist-page .itemsContainer > .amb-ml-group {
 html.jellyflix .amb-mylist-page .itemsContainer > .amb-ml-group:first-child {
   margin-top: 0;
 }
+/* My List page: the "Recently added" ribbon collided with the episode count. */
+html.jellyflix .amb-mylist-page .nf-ribbon {
+  display: none !important;
+}

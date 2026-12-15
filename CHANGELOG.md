@@ -2,6 +2,14 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
+## [Unreleased]
+
+### Changed
+- README rewritten for the current features, screenshots retaken (hover preview and My List added).
+
+### Fixed
+- My List page: the "Recently added" ribbon no longer covers the episode count.
+
 ## [1.3.1.1] - 2026-12-15
 
 ### Fixed

@@ -1,12 +1,16 @@
 # Jellyflix
 
-A streaming-service style skin for the Jellyfin web client, shipped as a server plugin. Install it once on the server and every browser gets the new look: nothing to install on the clients. The visual language is adapted from StreamFlix, without its glass and motion effects.
+**A Netflix-style skin for the Jellyfin web client, shipped as a server plugin.** Install it once on the server and every browser, plus the official apps that load the web client from the server, gets the new look. Nothing to install on the clients, nothing written to disk: disable the plugin and the stock interface is back at the next page load.
 
 ![Home](assets/home.png)
 
-| Top 10 and seasonal row | Details |
+| Hover preview | Top 10 |
 |---|---|
-| ![Top 10](assets/top10.png) | ![Details](assets/details.png) |
+| ![Hover preview](assets/preview.png) | ![Top 10](assets/top10.png) |
+
+| Details | My List |
+|---|---|
+| ![Details](assets/details.png) | ![My List](assets/mylist.png) |
 
 | Library | Sign-in |
 |---|---|
@@ -23,29 +27,34 @@ A streaming-service style skin for the Jellyfin web client, shipped as a server 
 ## Features
 
 ### Look and navigation
-- Netflix-style layout: top navigation bar (bottom tab bar on phones), dark palette, one accent color (Netflix red by default), bundled Inter font.
+- Netflix layout: top navigation bar (bottom tab bar on phones), dark palette, one accent color (Netflix red by default), bundled Inter font.
+- Navigation order: Movies, TV Shows, My List, then any tab added by the Custom Tabs plugin. Collections are left out.
 - Branding: your own name or logo in the top-left corner and on the sign-in page.
 - Back button in the top bar, edge swipe to go back on phones, logo as the home button.
-- Header search that keeps the focus while you type, even when the search page opens.
-- Skeleton placeholders while My List and details pages load.
+- Header search that keeps the focus while you type.
 
 ### Home
 - Billboard with the title logo, Play, More info and My List, optional muted trailer (poster card on phones).
-- Full-width poster rows: Continue Watching, New Movies, New TV Shows, Top 10, seasonal row, My List, Because You Watched, New Episodes, a hand-picked row and genre rows.
-- **Row order**: tick the rows you want and order them with arrows in the settings.
-- **Top 10**: this week's TMDb trends that are in your library (most trending first, refreshed every 6 hours), topped up with the most played titles. Shown on one line on desktop, with giant outlined numerals.
-- **Seasonal row**: Christmas in December, Halloween in October, Valentine's Day, Easter and summer. Titles are picked from their TMDb keywords (two matching keywords or the holiday in the title, so a film with a single Christmas scene stays out), with a Horror / Romance genre fallback for Halloween and Valentine's Day.
-- **Hand-picked row**: put a tag of your choice on movies or series (Edit metadata > Tags) and they get their own row.
-- Row arrows, Shift+wheel and trackpad scrolling on desktop, free momentum swiping on phones.
-- Badges: "Recently added" ribbons, a watched check mark, time left on Continue Watching.
+- Full-width poster rows: Continue Watching, New Movies, New TV Shows, Top 10, seasonal row, My List, Because You Watched, New Episodes, a hand-picked row and genre rows. Tick and order them in the settings.
+- **Row arrows like Netflix**: the last poster shown becomes the first one after a click, with an eased glide. Shift+wheel and trackpad scrolling on desktop, free momentum swiping on phones.
+- **Top 10**: this week's TMDb trends that are in your library (refreshed every 6 hours), topped up with the most played titles. One line on desktop, giant outlined numerals.
+- **Seasonal row**: Christmas in December, Halloween in October, Valentine's Day, Easter and summer, picked from TMDb keywords (two matching keywords or the holiday in the title, so a film with a single Christmas scene stays out).
+- **Hand-picked row**: tag movies or series (Edit metadata > Tags) to give them their own row.
+- Badges: "Recently added" ribbon, a watched check mark, time left on Continue Watching.
 
 ### Hover preview (desktop)
-- Hovering a card opens a preview with the backdrop, title logo, year, rating, runtime, "Ends at" time and quality.
-- Quick actions: Play / Resume, My List, watched, and an options button that opens Jellyfin's own item menu (its entries follow each user's rights).
-- Library and search grids show no buttons over the posters: the preview has them.
+- Hovering a poster opens a card with the backdrop, title logo, year, rating, runtime, "Ends at" time and quality.
+- Quick actions: Play / Resume, My List (+, white when in the list), watched (check, white when watched), Remove from Continue Watching, Jellyfin's item menu and More info.
+- Opens even when the pointer was already on the poster (after a scroll or a reload).
+
+### My List
+- A real list page like Movies and TV Shows: big title with the count, Play All, Shuffle, sort and filter, movies and TV shows under their own headings.
+
+### Libraries
+- Movies and TV Shows pages with a clean poster grid, the view menu (Movies, Suggestions, Genres...) as a chevron next to the title, no buttons over the posters (the hover preview has them).
 
 ### Details page
-- Title logo over the backdrop (the localized and original titles are hidden when a logo exists), quality chips (4K, HDR, Dolby Vision, Atmos, 5.1, CC), "Ends at" time.
+- Title logo over the backdrop (localized and original titles hidden when a logo exists), quality chips (4K, HDR, Dolby Vision, Atmos, 5.1, CC), "Ends at" time.
 - "Play S1:E4" on series, redesigned episode list with optional spoiler blur.
 
 ### Player
@@ -54,20 +63,22 @@ A streaming-service style skin for the Jellyfin web client, shipped as a server 
 - Pause screen with the title logo, summary and end time.
 
 ### Sign-in page
-- Centered dark glass card over Jellyfin's splash screen (or an optional poster wall).
-- Works with password managers (named, autofill-friendly fields), optional external "Forgot password" link.
+- Centered dark card over Jellyfin's splash screen (or an optional poster wall).
+- Works with password managers, optional external "Forgot password" link.
+
+### Works with other plugins
+- **Jellyfin Enhanced (Seerr)**: the Recommendations page fits the skin (no extra title, readable filter pills, no sticky band), and studio, network and genre pages open correctly from a Custom Tabs tab.
+- **Custom Tabs**: its tabs are listed in the Jellyflix navigation.
 
 ### Phones and TVs
-- Phones: stacked details, full-width Play, round cast avatars, Netflix-style profile pages, bottom tab bar.
+- Phones: stacked details, full-width Play, bottom tab bar, readable Top 10 numerals.
 - TV layout in the browser: bigger cards and remote-friendly focus.
-- TV apps that ship their own web client (Samsung Tizen, LG webOS): see [TV apps](#tv-apps-samsung-tizen-lg-webos).
+- Samsung (Tizen) and LG (webOS) apps: CSS-only build, see [TV apps](#tv-apps-samsung-tizen-lg-webos).
 - Honours reduced motion.
 
 ### Privacy and permissions
-- An optional setting stops non-administrators from changing their profile picture (button hidden and the upload refused by the server).
+- Optional: stop non-administrators from changing their profile picture (button hidden and upload refused by the server).
 - The account list on the sign-in page is hidden by default.
-
-The plugin never edits files on disk: disabling or uninstalling it gives the stock web client back at the next page load.
 
 ## Compatibility
 
