@@ -1027,7 +1027,9 @@ html.jellyflix .itemDetailPage .amb-detail-logo {
   object-position: left bottom;
   filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.6));
 }
-html.jellyflix .itemDetailPage.amb-has-logo .nameContainer .itemName:not(.originalTitle),
+/* The logo replaces the title, original title included (shown by Jellyfin
+   when it differs from the localized name). */
+html.jellyflix .itemDetailPage.amb-has-logo .nameContainer .itemName,
 html.jellyflix .itemDetailPage.amb-has-logo .nameContainer .parentName {
   position: absolute !important;
   width: 1px;
