@@ -2,13 +2,18 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
-## [Unreleased]
+## [1.3.0.3] - 2026-12-15
 
 ### Added
 - `GET /Jellyflix/tv.css`: CSS-only build of the skin for TV apps that ship their own web client (Samsung Tizen, LG webOS), to import from Jellyfin's custom CSS. Scoped to the TV layout. The script-built parts (billboard, rows, Top 10, hover preview) need the browser version.
 - "Ends at 22:45" next to the runtime on details pages, the billboard, the hover preview and the pause screen, as in stock Jellyfin.
 
+### Changed
+- README rewritten for the current features, all screenshots retaken in English.
+- Watched titles no longer get a "Recently added" ribbon.
+
 ### Fixed
+- Pause screen: no stray dot when the runtime is under a minute.
 - Phones: Top 10 numerals redrawn (solid fill, outline, laid out next to the poster) so no number is cut, "10" included.
 - Seasonal row: a title needs two of the season's tags or the holiday in its name, so films with a single Christmas scene (Harry Potter, Iron Man 3, Superman) stay out.
 

@@ -140,7 +140,9 @@
     }
     remember(item);
     // A title wears the ribbon once per page, at most twice per row.
-    if (isNew(item.Id) && !opts.progress && !opts.noRibbon && state.ribbons < MAX_RIBBONS && !ribboned.has(item.Id)) {
+    // Already watched: the check badge says more than "new".
+    var watchedAlready = !!(item.UserData && item.UserData.Played);
+    if (isNew(item.Id) && !watchedAlready && !opts.progress && !opts.noRibbon && state.ribbons < MAX_RIBBONS && !ribboned.has(item.Id)) {
       state.ribbons++;
       ribboned.add(item.Id);
       var label = item.Type === 'Episode' ? A.t('hrNewEp')
@@ -763,7 +765,7 @@
   function applyBadge(cardNode) {
     var id = cardNode.getAttribute('data-id');
     var scal = cardNode.querySelector('.cardScalable');
-    if (!scal || scal.querySelector('.nf-ribbon')) {
+    if (!scal || scal.querySelector('.nf-ribbon') || cardNode.querySelector('.playedIndicator, .amb-played')) {
       return;
     }
     var box = cardNode.closest('.itemsContainer, .scrollSlider') || cardNode.parentNode;

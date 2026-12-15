@@ -2140,12 +2140,12 @@ html.jellyflix .nf-back .material-icons {
     font-size: calc(var(--t10-slot) * 0.7);
   }
   html.jellyflix:not(.layout-tv) body .amb-top10-item:nth-child(10) .amb-top10-num {
-    font-size: calc(var(--t10-slot) * 0.46);
-    letter-spacing: -0.12em;
+    font-size: calc(var(--t10-slot) * 0.4);
+    letter-spacing: -0.08em;
     bottom: -0.1em;
   }
   html.jellyflix:not(.layout-tv) body .amb-top10-item:nth-child(10) .amb-top10-poster {
-    width: 60% !important;
+    width: 52% !important;
   }
 }
 

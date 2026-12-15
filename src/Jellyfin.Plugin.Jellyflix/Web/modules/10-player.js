@@ -336,7 +336,8 @@
     var parts = [];
     if (item.ProductionYear) { parts.push(String(item.ProductionYear)); }
     if (item.OfficialRating) { parts.push(item.OfficialRating); }
-    if (item.RunTimeTicks) { parts.push(A.duration(item.RunTimeTicks)); }
+    var dur = A.duration(item.RunTimeTicks);
+    if (dur) { parts.push(dur); }
     var v = state.video;
     var ends = v && v.duration && isFinite(v.duration) ? A.endsAt(item, (v.duration - v.currentTime) * 10000000) : A.endsAt(item);
     if (ends) { parts.push(ends); }
