@@ -2,6 +2,12 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
+## [Unreleased]
+
+### Fixed
+- Seerr Recommendations opened from a Custom Tabs tab: studio, network and genre tiles (Pixar...) open their page instead of seeming to jump to the top (Custom Tabs hid it).
+- Seerr cards: no zoom on hover and the white ring drawn inside, so nothing is clipped.
+
 ## [1.3.0.7] - 2026-12-15
 
 ### Changed

@@ -2332,3 +2332,27 @@ html.jellyflix body .je-reco-tools .jellyseerr-filter-btn.emby-tab-button-active
   background: #fff !important;
   color: #141414 !important;
 }
+
+/* Custom Tabs hides every page but its own while its tab is active, so a
+   Seerr category opened from the Recommendations tab (studio, network, genre:
+   Pixar...) was drawn hidden and the click seemed to scroll to the top. Show
+   the category page over the tab while it is open. */
+html.jellyflix body main.customTabActive:has(#je-recommendations-category-page:not(.hide)) > .mainAnimatedPages {
+  display: block !important;
+}
+html.jellyflix body main.customTabActive:has(#je-recommendations-category-page:not(.hide)) > [id^="customTab_"] {
+  display: none !important;
+}
+
+/* Seerr cards (Recommendations): no zoom and an inside ring on hover, the
+   row clipped the zoomed card and its white ring. */
+html.jellyflix body .jellyseerr-card .cardBox,
+html.jellyflix body .je-recommendations-tile .cardBox,
+html.jellyflix body .jellyseerr-card:hover .cardBox,
+html.jellyflix body .je-recommendations-tile:hover .cardBox {
+  transform: none !important;
+}
+html.jellyflix body .jellyseerr-card .cardScalable,
+html.jellyflix body .je-recommendations-tile .cardScalable {
+  outline-offset: -2px !important;
+}
