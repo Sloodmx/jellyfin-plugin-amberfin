@@ -21,6 +21,8 @@ public class PluginConfigurationTests
         Assert.Equal(7, c.NewBadgeDays);
         Assert.Equal("Medium", c.CardSize);
         Assert.Equal(HeroSource.Latest, c.HeroSource);
+        Assert.Equal("Trending", c.Top10Source);
+        Assert.True(c.RowSeasonal);
         Assert.False(c.HeroOnPhone);
         Assert.True(c.StreamingHome);
     }

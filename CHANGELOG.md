@@ -5,6 +5,7 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 ## [Unreleased]
 
 ### Added
+- Top 10 source setting, "Trending" by default: this week's TMDb trends found in the library (most trending first, refreshed every 6 hours, using Jellyfin's built-in TMDb access), topped up with the most played titles. "Local" keeps the old ranking.
 - Small watched badge on home row posters and the Top 10, on every device.
 - Seasonal home row (setting, on by default): Halloween all October, Christmas in December, Valentine's Day, Easter and summer. Titles come from tags (TMDb keywords), with a genre fallback for Halloween and Valentine's Day.
 

@@ -28,6 +28,7 @@
     HeroSource: 'Latest',
     HeroTrailers: true,
     ShowTop10: true,
+    Top10Source: 'Trending',
     HoverPreview: true,
     UnwatchedDots: false,
     HideMyMediaRow: true,
@@ -1678,20 +1679,64 @@
     return b;
   }
 
-  function loadTop10(row) {
+  /* Top 10 titles: this week's TMDb trends found in the library (server
+     side, cached), in trend order, topped up with the most played titles.
+     The ids are fetched with the user's token, so access rules apply. */
+  function top10Items() {
     var client = api();
-    client.getItems(client.getCurrentUserId(), {
+    var uid = client.getCurrentUserId();
+    var base = {
       IncludeItemTypes: 'Movie,Series',
       Recursive: true,
-      Limit: 10,
-      SortBy: 'PlayCount,CommunityRating,SortName',
-      SortOrder: 'Descending',
       ImageTypes: 'Primary',
       Fields: 'PrimaryImageAspectRatio',
       EnableImageTypes: 'Primary',
       EnableTotalRecordCount: false
-    }).then(function (res) {
-      var items = (res && res.Items) || [];
+    };
+    var local = function (n) {
+      return client.getItems(uid, Object.assign({ Limit: n, SortBy: 'PlayCount,CommunityRating,SortName', SortOrder: 'Descending' }, base))
+        .then(function (r) {
+          return (r && r.Items) || [];
+        });
+    };
+    if (cfg.Top10Source !== 'Trending') {
+      return local(10);
+    }
+    return client.getJSON(client.getUrl('Jellyflix/Top10')).then(function (ids) {
+      ids = Array.isArray(ids) ? ids : [];
+      if (!ids.length) {
+        return [];
+      }
+      return client.getItems(uid, Object.assign({ Ids: ids.join(',') }, base)).then(function (r) {
+        var byId = {};
+        ((r && r.Items) || []).forEach(function (it) {
+          byId[it.Id] = it;
+        });
+        return ids.map(function (id) {
+          return byId[id];
+        }).filter(Boolean).slice(0, 10);
+      });
+    }).catch(function () {
+      return [];
+    }).then(function (trend) {
+      if (trend.length >= 10) {
+        return trend;
+      }
+      return local(30).then(function (more) {
+        var seen = {};
+        trend.forEach(function (it) {
+          seen[it.Id] = 1;
+        });
+        return trend.concat(more.filter(function (it) {
+          return !seen[it.Id];
+        })).slice(0, 10);
+      });
+    });
+  }
+
+  function loadTop10(row) {
+    top10Items().then(function (items) {
+      items = items || [];
       if (items.length < 5) {
         row.remove();
         return;

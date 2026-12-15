@@ -92,7 +92,11 @@
                                 <input id="ShowTop10" name="ShowTop10" type="checkbox" is="emby-checkbox" />
                                 <span>Top 10 row</span>
                             </label>
-                            <div class="fieldDescription checkboxFieldDescription">Most played titles, then the best rated ones.</div>
+                            <div class="fieldDescription checkboxFieldDescription">The ten titles picked by the source below.</div>
+                        </div>
+                        <div class="selectContainer">
+                            <select is="emby-select" id="Top10Source" name="Top10Source" label="Top 10 source"><option value="Trending">Trending this week (TMDb)</option><option value="Local">Most played on this server</option></select>
+                            <div class="fieldDescription">Trending: this week's most popular movies and shows on TMDb that are in your library, refreshed every 6 hours, topped up with the most played titles. Uses Jellyfin's built-in TMDb access, nothing to configure.</div>
                         </div>
                         <div class="checkboxContainer checkboxContainer-withDescription">
                             <label class="emby-checkbox-label">
@@ -280,7 +284,7 @@
                 bools: ["ShowHero", "HeroOnPhone", "HeroTrailers", "StreamingHome", "ShowTop10", "RowMyList", "RowBecauseYouWatched", "RowNewEpisodes", "RowSeasonal", "RowGenres", "HideMyMediaRow", "HoverPreview", "MyListButton", "UnwatchedDots", "EpisodeList", "SpoilerBlur", "SpoilerBlurText", "PlayerSkin", "PauseScreen", "ShowProfilePicker", "HideAvatarChange", "Enabled", "ShowSearchBox"],
                 ints: ["HeroItemCount", "HeroIntervalSeconds", "GenreRowCount", "BrandLogoSize", "NewBadgeDays", "PauseScreenDelay"],
                 texts: ["BrandName", "BrandLogoUrl", "FeaturedTag", "FeaturedTitle", "ForgotPasswordUrl"],
-                selects: ["CardSize", "HeroSource", "LoginBackground"]
+                selects: ["CardSize", "HeroSource", "LoginBackground", "Top10Source"]
             };
 
             document.querySelector('#JellyflixConfigPage').addEventListener('pageshow', function () {

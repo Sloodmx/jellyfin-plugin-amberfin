@@ -152,6 +152,12 @@ public class PluginConfiguration : BasePluginConfiguration
     public bool RowSeasonal { get; set; } = true;
 
     /// <summary>
+    /// Gets or sets what ranks the Top 10: "Trending" (this week's TMDb trends
+    /// found in the library, topped up with local plays) or "Local" (most played).
+    /// </summary>
+    public string Top10Source { get; set; } = "Trending";
+
+    /// <summary>
     /// Gets or sets a value indicating whether the home page shows genre rows.
     /// </summary>
     public bool RowGenres { get; set; } = true;
