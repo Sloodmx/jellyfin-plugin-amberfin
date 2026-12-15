@@ -4,6 +4,9 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 
 ## [Unreleased]
 
+### Fixed
+- Hover preview sometimes did not open until the mouse left the card and came back (pointer already on the card after a scroll, a re-render or before the first mouse move): a light mousemove check now catches up.
+
 ### Changed
 - Navigation: Movies before TV Shows, Collections no longer listed (every device); tabs added by the Custom Tabs plugin are listed too.
 - Library title menu (Movies / Suggestions / Genres...): small round chevron next to the title, menu opens under it.

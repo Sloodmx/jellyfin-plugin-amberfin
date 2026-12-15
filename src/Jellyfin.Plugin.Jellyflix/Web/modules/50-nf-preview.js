@@ -33,7 +33,7 @@
   function onOver(e) {
     if (!enabled()) { return; }
     var card = cardOf(e.target);
-    if (!card || card === st.card) { return; }
+    if (!card || (card === st.card && card.isConnected)) { return; }
     if (e.target.closest && e.target.closest('.nf-card-remove')) { return; }
     if (card.closest('.amb-nfp, .amb-nf-more, .detailImageContainer, .dialog, .amb-login-card, .itemDetailPage .personCard')) { return; }
     var type = card.getAttribute('data-type');
@@ -43,7 +43,7 @@
     st.card = card;
     var quick = st.node && st.node.classList.contains('is-open');
     if (quick) { close(true); st.card = card; }
-    st.enter = setTimeout(function () { open(card); }, quick ? 120 : (card.classList.contains('amb-top10-item') ? OPEN_DELAY : OPEN_DELAY_CARD));
+    st.enter = setTimeout(function () { st.enter = null; open(card); }, quick ? 120 : (card.classList.contains('amb-top10-item') ? OPEN_DELAY : OPEN_DELAY_CARD));
   }
 
   function scheduleClose() {
@@ -61,6 +61,7 @@
 
   function close() {
     clearTimeout(st.enter);
+    st.enter = null;
     clearTimeout(st.leave);
     st.card = null;
     st.id = null;
@@ -370,6 +371,29 @@
   }
 
   document.addEventListener('mouseover', onOver, true);
+  /* mouseover only fires when the pointer enters an element, so the preview
+     was missed when the pointer was already on a card: before the first
+     mouse move set amb-mouse, after a scroll closed it, or when the card was
+     re-rendered under a still pointer. A light mousemove check catches up. */
+  var moveQueued = false;
+  var lastMove = null;
+  document.addEventListener('mousemove', function (e) {
+    lastMove = e;
+    if (moveQueued) { return; }
+    moveQueued = true;
+    window.requestAnimationFrame(function () {
+      moveQueued = false;
+      var ev = lastMove;
+      if (!ev || !enabled()) { return; }
+      var open = st.node && st.node.classList.contains('is-open');
+      if (open && st.card && st.card.isConnected) { return; }
+      if (st.node && st.node.contains(ev.target)) { return; }
+      var card = cardOf(ev.target);
+      if (card && card !== st.card) {
+        onOver(ev);
+      }
+    });
+  }, { passive: true, capture: true });
   document.addEventListener('mouseout', onOut, true);
   window.addEventListener('scroll', function () { close(); }, true);
   window.addEventListener('blur', function () { close(); });
