@@ -121,6 +121,9 @@
     }
     if (item.UserData && item.UserData.Played && item.Type !== 'Episode') {
       scal.appendChild(A.played());
+    } else if (item.Type === 'Series' && item.UserData && item.UserData.PlayedPercentage > 0 && item.UserData.UnplayedItemCount > 0) {
+      /* Started series: episodes left, same bubble as library grids */
+      scal.appendChild(A.el('div', 'countIndicator indicator nf-count', String(item.UserData.UnplayedItemCount)));
     }
     var logo = null;
     var label = item.Type === 'Episode' ? (item.SeriesName || item.Name) : item.Name;

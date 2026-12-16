@@ -2062,7 +2062,14 @@
       DisableFirstEpisode: false
     })).then(function (res) {
       var ep = res && res.Items && res.Items[0];
-      if (!ep || page.getAttribute('data-amb-id') !== item.Id) {
+      if (page.getAttribute('data-amb-id') !== item.Id) {
+        return;
+      }
+      if (!ep) {
+        /* Nothing left (all watched): back to the plain label. */
+        page.querySelectorAll('.mainDetailButtons .btnPlay .amb-label, .mainDetailButtons .btnResume .amb-label').forEach(function (lbl) {
+          lbl.textContent = lbl.closest('.btnResume') ? t('resume') : t('play');
+        });
         return;
       }
       var code = 'S' + (ep.ParentIndexNumber || 1) + ':' + t('episode', ep.IndexNumber || 1);
@@ -2387,6 +2394,7 @@
       itemCache.delete(id);
     },
     playVia: playVia,
+    smartPlayLabel: smartPlayLabel,
     schedule: function () {
       schedule();
     },

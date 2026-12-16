@@ -7,10 +7,10 @@
   if (!A) { return; }
 
   A.addStrings({
-    en: { epTitle: 'Episodes', epLabel: 'Episode {0}', epSpecial: 'Special', epCount: '{0} episodes', epCount1: '1 episode', epLeft: '{0} left', epSeen: 'Watched' },
-    fr: { epTitle: '\u00c9pisodes', epLabel: 'Épisode {0}', epSpecial: 'Spécial', epCount: '{0} épisodes', epCount1: '1 épisode', epLeft: '{0} \u00e0 voir', epSeen: 'Vu' },
-    de: { epTitle: 'Folgen', epLabel: 'Folge {0}', epSpecial: 'Special', epCount: '{0} Folgen', epCount1: '1 Folge', epLeft: 'noch {0}', epSeen: 'Gesehen' },
-    es: { epTitle: 'Episodios', epLabel: 'Episodio {0}', epSpecial: 'Especial', epCount: '{0} episodios', epCount1: '1 episodio', epLeft: 'quedan {0}', epSeen: 'Visto' }
+    en: { epTitle: 'Episodes', epLabel: 'Episode {0}', epSpecial: 'Special', epCount: '{0} episodes', epCount1: '1 episode', epLeft: '{0} left', epSeen: 'Watched', epSeasonSeen: 'Mark season as watched' },
+    fr: { epTitle: '\u00c9pisodes', epLabel: 'Épisode {0}', epSpecial: 'Spécial', epCount: '{0} épisodes', epCount1: '1 épisode', epLeft: '{0} \u00e0 voir', epSeen: 'Vu', epSeasonSeen: 'Marquer la saison comme vue' },
+    de: { epTitle: 'Folgen', epLabel: 'Folge {0}', epSpecial: 'Special', epCount: '{0} Folgen', epCount1: '1 Folge', epLeft: 'noch {0}', epSeen: 'Gesehen', epSeasonSeen: 'Staffel als gesehen markieren' },
+    es: { epTitle: 'Episodios', epLabel: 'Episodio {0}', epSpecial: 'Especial', epCount: '{0} episodios', epCount1: '1 episodio', epLeft: 'quedan {0}', epSeen: 'Visto', epSeasonSeen: 'Marcar temporada como vista' }
   });
 
   var root = document.documentElement;
@@ -309,7 +309,7 @@
     } else if (bar) { bar.remove(); }
   }
 
-  function watchBtn(ep, row, th) {
+  function watchBtn(ep, row, th, show) {
     var b = A.el('button', 'amb-eps-seen focusable');
     b.type = 'button';
     b.title = A.t('epSeen');
@@ -332,6 +332,62 @@
         ud.Played = want;
         ud.PlayedPercentage = 0;
         setPlayedUi(row, th, b, want);
+        afterChange(show);
+      }).catch(function () { /* silent */ }).then(function () { b.disabled = false; });
+    });
+    return b;
+  }
+
+  /* After a watched change: move the Next Up highlight, relabel the hero
+     Play button and refresh the season toggle, without re-rendering rows. */
+  function afterChange(show) {
+    var st = series;
+    var box = st.node;
+    if (box) { syncSeasonBtn(box); }
+    nextUp(show).then(function (nu) {
+      if (series !== st) { return; }
+      st.nextId = nu ? nu.Id : null;
+      if (box) {
+        box.querySelectorAll('.amb-eps-row').forEach(function (r) {
+          r.classList.toggle('is-next', r.getAttribute('data-id') === st.nextId);
+        });
+      }
+      var p = page();
+      if (p && A.smartPlayLabel) { A.smartPlayLabel(p, show); }
+    });
+  }
+
+  /* Season toggle: marks every episode of the shown season. ON when all are watched. */
+  function syncSeasonBtn(box) {
+    var b = box.querySelector('.amb-eps-season-seen');
+    if (!b) { return; }
+    var rows = box.querySelectorAll('.amb-eps-row');
+    var all = rows.length > 0 && box.querySelectorAll('.amb-eps-row.is-played').length === rows.length;
+    b.classList.toggle('is-on', all);
+    b.setAttribute('aria-pressed', all ? 'true' : 'false');
+    b.hidden = !rows.length;
+  }
+
+  function seasonBtn(box, show) {
+    var b = A.el('button', 'amb-eps-season-seen focusable');
+    b.type = 'button';
+    b.title = A.t('epSeasonSeen');
+    b.setAttribute('aria-label', A.t('epSeasonSeen'));
+    b.appendChild(A.icon('done_all'));
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var api = A.api();
+      var sid = series.cur;
+      if (!api || !sid || b.disabled) { return; }
+      var want = !b.classList.contains('is-on');
+      var uid = api.getCurrentUserId();
+      b.disabled = true;
+      var p = want ? api.markPlayed(uid, sid, new Date()) : api.markUnplayed(uid, sid);
+      Promise.resolve(p).then(function () {
+        delete series.reqs[sid];
+        showSeason(box, show, sid);
+        afterChange(show);
       }).catch(function () { /* silent */ }).then(function () { b.disabled = false; });
     });
     return b;
@@ -359,7 +415,7 @@
     pl.appendChild(A.icon('play_arrow'));
     th.appendChild(pl);
     if (ud.Played) { row.classList.add('is-played'); }
-    th.appendChild(watchBtn(ep, row, th));
+    th.appendChild(watchBtn(ep, row, th, show));
     var pct = ud.Played ? 100 : (ud.PlayedPercentage || 0);
     if (pct > 0) {
       var bar = A.el('div', 'amb-eps-bar');
@@ -413,6 +469,7 @@
       list.textContent = '';
       ((r && r.Items) || []).forEach(function (ep) { list.appendChild(epRow(ep, show)); });
       list.removeAttribute('aria-busy');
+      syncSeasonBtn(box);
     }, function () {
       delete series.reqs[seasonId];
       list.removeAttribute('aria-busy');
@@ -441,6 +498,7 @@
       var nu = res[1];
       st.nextId = nu ? nu.Id : null;
       head.appendChild(buildSelect(box, show));
+      head.appendChild(seasonBtn(box, show));
       var first = st.seasons.filter(function (s) { return s.IndexNumber !== 0; })[0] || st.seasons[0];
       var start = nu && st.seasons.some(function (s) { return s.Id === nu.SeasonId; }) ? nu.SeasonId : first.Id;
       showSeason(box, show, start);

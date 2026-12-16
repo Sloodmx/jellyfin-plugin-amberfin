@@ -481,3 +481,17 @@ html.jellyflix body .amb-je-row .emby-scroller {
   scroll-snap-type: none !important;
   scroll-behavior: auto !important;
 }
+
+/* Started series on home rows: episodes left (library-style count bubble) */
+html.jellyflix .nf-card .nf-count {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  padding: 0 6px;
+  box-sizing: border-box;
+}

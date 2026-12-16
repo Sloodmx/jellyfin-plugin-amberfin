@@ -2,6 +2,15 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
+## [Unreleased]
+
+### Added
+- Series page Episodes list: whole-season watched toggle next to the season picker.
+- Home rows: started series show the number of episodes left (library-style bubble).
+
+### Fixed
+- Series page: toggling an episode's watched state updates the hero Play label (S1:E2) and the Next Up highlight without a reload; a fully watched series shows a plain Play label.
+
 ## [1.3.1.4] - 2026-12-16
 
 ### Added
