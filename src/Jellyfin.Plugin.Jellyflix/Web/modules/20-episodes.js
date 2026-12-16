@@ -298,12 +298,6 @@
     row.classList.toggle('is-played', played);
     btn.classList.toggle('is-on', played);
     btn.setAttribute('aria-pressed', played ? 'true' : 'false');
-    var ok = th.querySelector('.amb-eps-watched');
-    if (played && !ok) {
-      ok = A.el('span', 'amb-eps-watched');
-      ok.appendChild(A.icon('check'));
-      th.appendChild(ok);
-    } else if (!played && ok) { ok.remove(); }
     var bar = th.querySelector('.amb-eps-bar');
     if (played) {
       if (!bar) {
@@ -364,12 +358,8 @@
     var pl = A.el('span', 'amb-eps-play');
     pl.appendChild(A.icon('play_arrow'));
     th.appendChild(pl);
-    if (ud.Played) {
-      row.classList.add('is-played');
-      var ok = A.el('span', 'amb-eps-watched');
-      ok.appendChild(A.icon('check'));
-      th.appendChild(ok);
-    }
+    if (ud.Played) { row.classList.add('is-played'); }
+    th.appendChild(watchBtn(ep, row, th));
     var pct = ud.Played ? 100 : (ud.PlayedPercentage || 0);
     if (pct > 0) {
       var bar = A.el('div', 'amb-eps-bar');
@@ -387,7 +377,6 @@
     var side = A.el('span', 'amb-eps-side');
     var d = A.duration(ep.RunTimeTicks);
     if (d) { side.appendChild(A.el('span', 'amb-eps-dur', d)); }
-    side.appendChild(watchBtn(ep, row, th));
     top.appendChild(side);
     body.appendChild(top);
     if (ep.Overview) { body.appendChild(A.el('p', 'amb-eps-ov', ep.Overview)); }
