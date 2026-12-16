@@ -552,6 +552,22 @@ html.jellyflix .amb-eps-seen:hover,
 html.jellyflix .amb-eps-seen:focus-visible {
   border-color: #fff;
 }
+/* Mouse users: unwatched toggle appears only while the row is hovered */
+html.jellyflix.amb-mouse .amb-eps-seen:not(.is-on) {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+html.jellyflix.amb-mouse .amb-eps-row:hover .amb-eps-seen,
+html.jellyflix.amb-mouse .amb-eps-row:focus-within .amb-eps-seen,
+html.jellyflix.amb-mouse .amb-eps-seen:focus-visible {
+  opacity: 1;
+}
+/* Touch: always there but discreet */
+html.jellyflix:not(.amb-mouse) .amb-eps-seen:not(.is-on) {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+}
 html.jellyflix .amb-eps-seen.is-on {
   background: #fff;
   border-color: #fff;

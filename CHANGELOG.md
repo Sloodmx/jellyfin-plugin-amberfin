@@ -6,7 +6,7 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 
 ### Added
 - Series page Episodes list: watched episodes show a check badge, a full red bar and a dimmed still.
-- Series page Episodes list: per-episode watched toggle (check button), no need to open the episode.
+- Series page Episodes list: per-episode watched toggle (check button, shown on row hover for mouse users, always on once watched), no need to open the episode.
 
 ## [1.3.1.3] - 2026-12-16
 
