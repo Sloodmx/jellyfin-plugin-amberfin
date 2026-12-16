@@ -2362,8 +2362,10 @@ html.jellyflix body .je-recommendations-category-header::after {
   display: none !important;
 }
 
-/* Library cards: a wide "99+" bubble would sit on the "Recently Added"
-   ribbon; drop it just below the ribbon instead (class set by capCounts). */
-html.jellyflix body .card.amb-count-wide:has(.nf-ribbon) .cardIndicators {
-  top: 30px !important;
+/* Library cards with an episodes-left bubble (3, 99+...): the bubble stays
+   in its corner and the "Recently Added" ribbon moves to the bottom of the
+   poster, so they never overlap (phones) and nothing is cut or pushed. */
+html.jellyflix body .card:has(.countIndicator) .nf-ribbon {
+  top: auto !important;
+  bottom: 10px !important;
 }

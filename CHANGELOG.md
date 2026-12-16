@@ -2,6 +2,11 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
+## [Unreleased]
+
+### Fixed
+- Library cards with an episodes-left bubble: the bubble (3, 99+...) stays in its corner and the Recently Added ribbon moves to the bottom of the poster (the 99+ used to drop below the ribbon, and on phones the ribbon covered single-digit bubbles).
+
 ## [1.3.2.1] - 2026-12-16
 
 ### Changed
