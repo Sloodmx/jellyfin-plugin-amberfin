@@ -2,6 +2,11 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
+## [1.3.1.8] - 2026-12-16
+
+### Changed
+- TV apps (tv.css, Samsung Tizen / LG webOS): header with the logo and tabs on one line on the left (no back button, clock or sync icon), Netflix-size home rows without poster titles, white focus outline without zoom, title logo on details pages, no tag cloud, 9-poster library grids.
+
 ## [1.3.1.7] - 2026-12-16
 
 ### Changed

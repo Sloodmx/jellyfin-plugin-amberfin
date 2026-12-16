@@ -235,6 +235,17 @@ public class JellyflixController : ControllerBase
 
         // Scope to the TV layout (set by the web client itself, no script needed).
         css = css.Replace("html.jellyflix", "html.layout-tv", StringComparison.Ordinal);
+
+        // TV-app-only layout tweaks for the stock screens (header, rows, details, grids).
+        using (var extra = WebAssets.Open("tv-extra.css"))
+        {
+            if (extra is not null)
+            {
+                using var er = new System.IO.StreamReader(extra);
+                css += "\n" + er.ReadToEnd();
+            }
+        }
+
         return "/* Jellyflix " + typeof(JellyflixController).Assembly.GetName().Version + " - CSS-only build for TV apps */\n" + css;
     }
 
