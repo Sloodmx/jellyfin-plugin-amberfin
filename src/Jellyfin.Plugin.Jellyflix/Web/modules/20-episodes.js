@@ -476,6 +476,41 @@
     });
   }
 
+  /* Warm-up from the hover preview: seasons, Next Up and the start season's
+     episodes are fetched while the user still looks at the preview, then
+     reused by seriesBlock (kept 60 s, so watched state stays fresh). */
+  var pre = {};
+  function prefetchSeries(show) {
+    var api = A.api();
+    if (!api || !show || show.Type !== 'Series') { return null; }
+    var hit = pre[show.Id];
+    if (hit && Date.now() - hit.at < 60000) { return hit; }
+    var uid = api.getCurrentUserId();
+    hit = pre[show.Id] = { at: Date.now() };
+    hit.seasons = api.getSeasons(show.Id, { userId: uid, fields: 'ChildCount,RecursiveItemCount' });
+    hit.next = nextUp(show);
+    hit.eps = Promise.all([hit.seasons, hit.next]).then(function (res) {
+      var ss = (res[0] && res[0].Items) || [];
+      if (!ss.length) { return null; }
+      var nu = res[1];
+      var first = ss.filter(function (s) { return s.IndexNumber !== 0; })[0] || ss[0];
+      var sid = nu && ss.some(function (s) { return s.Id === nu.SeasonId; }) ? nu.SeasonId : first.Id;
+      return { seasonId: sid, req: api.getEpisodes(show.Id, { seasonId: sid, userId: uid, fields: EP_FIELDS }) };
+    });
+    hit.eps.catch(function () { delete pre[show.Id]; });
+    return hit;
+  }
+  A.prefetchSeries = prefetchSeries;
+  document.addEventListener('jellyflix:played', function (e) {
+    if (e.detail && e.detail.id) { delete pre[e.detail.id]; }
+  });
+
+  function takePrefetch(id) {
+    var hit = pre[id];
+    delete pre[id];
+    return hit && Date.now() - hit.at < 60000 ? hit : null;
+  }
+
   function seriesBlock(p, show) {
     var api = A.api();
     var id = show.Id;
@@ -488,9 +523,14 @@
     box.appendChild(head);
     box.appendChild(A.el('div', 'amb-eps-list'));
     var uid = api.getCurrentUserId();
+    var warm = takePrefetch(id);
+    if (warm) {
+      warm.eps.then(function (e) { if (e && series === st) { st.reqs[e.seasonId] = e.req; } }, function () { /* refetch */ });
+    }
     Promise.all([
-      api.getSeasons(id, { userId: uid, fields: 'ChildCount,RecursiveItemCount' }),
-      nextUp(show)
+      warm ? warm.seasons : api.getSeasons(id, { userId: uid, fields: 'ChildCount,RecursiveItemCount' }),
+      warm ? warm.next : nextUp(show),
+      warm ? warm.eps.catch(function () { return null; }) : null
     ]).then(function (res) {
       if (series !== st) { return; }
       st.seasons = (res[0] && res[0].Items) || [];

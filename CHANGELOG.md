@@ -4,6 +4,10 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 
 ## [Unreleased]
 
+### Changed
+- Series hover preview: seasons, Next Up and the start season's episodes are fetched while the preview is open, so the series page shows its Episodes list sooner (kept 60 s, dropped when the watched state changes).
+- Hover preview watched button on a series: the episodes-left bubble on its home cards goes away with the check.
+
 ### Fixed
 - Library cards with an episodes-left bubble: the bubble (3, 99+...) stays in its corner and the Recently Added ribbon moves to the bottom of the poster (the 99+ used to drop below the ribbon, and on phones the ribbon covered single-digit bubbles).
 

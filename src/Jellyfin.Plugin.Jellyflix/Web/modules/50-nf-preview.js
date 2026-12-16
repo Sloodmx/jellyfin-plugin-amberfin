@@ -199,6 +199,7 @@
       Array.prototype.forEach.call(document.querySelectorAll('.amb-nfp-src'), function (c) { c.classList.remove('amb-nfp-src'); });
       card.classList.add('amb-nfp-src');
       n.setAttribute('aria-label', item.Name);
+      if (item.Type === 'Series' && A.prefetchSeries) { A.prefetchSeries(item); }
 
       var media = A.el('a', 'amb-nfp-media');
       media.href = A.detailsHref(item);

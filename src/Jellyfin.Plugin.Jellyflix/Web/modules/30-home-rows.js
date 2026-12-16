@@ -452,6 +452,8 @@
     var d = e.detail || {};
     Array.prototype.forEach.call(document.querySelectorAll('.nf-card[data-id="' + d.id + '"] .nf-card-art, .amb-top10-item[data-id="' + d.id + '"] .amb-top10-poster'), function (art) {
       var b = art.querySelector('.amb-played');
+      var cnt = art.querySelector('.nf-count');
+      if (d.played && cnt) { cnt.remove(); }
       if (d.played && !b) {
         art.appendChild(A.played());
       } else if (!d.played && b) {
