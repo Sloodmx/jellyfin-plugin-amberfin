@@ -2,6 +2,14 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
+## [1.3.1.9] - 2026-12-16
+
+### Added
+- Recommendations tab (Jellyfin Enhanced Seerr, via Custom Tabs): warmed in the background a few seconds after the home page loads (script bundle, discover lists, first posters), so the tab opens with its posters already there. At most once every 10 minutes.
+
+### Fixed
+- Hover preview: every card's badges (watched check, episodes left, Recently Added) hide while a preview is open; the neighbours' badges peeked out beside it.
+
 ## [1.3.1.8] - 2026-12-16
 
 ### Changed
