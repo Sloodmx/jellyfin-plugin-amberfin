@@ -2,7 +2,7 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
-## [Unreleased]
+## [1.3.1.3] - 2026-12-16
 
 ### Fixed
 - Edit images and image search dialogs: even grid of readable cards (no cut "2000 x 3000 • en"), images on a dark tile, rounded cards.
