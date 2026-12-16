@@ -2,6 +2,11 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
+## [1.3.2.0] - 2026-12-16
+
+### Changed
+- Hover preview: card badges (watched check, episodes left, Recently Added, New) stay visible while a preview is open, on the hovered card and its neighbours.
+
 ## [1.3.1.9] - 2026-12-16
 
 ### Added

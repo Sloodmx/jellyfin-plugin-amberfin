@@ -2269,25 +2269,6 @@ html.jellyflix body .amb-nfp .amb-nfp-actions.is-crowded .amb-nfp-play > span:no
   display: none;
 }
 
-/* Card under an open hover preview stays visible; only its badges (watched
-   check, counts, ribbons) are hidden, they peeked above the preview like a
-   cut white circle. */
-html.jellyflix body .amb-nfp-src .indicators,
-html.jellyflix body .amb-nfp-src .playedIndicator,
-html.jellyflix body .amb-nfp-src .countIndicator,
-html.jellyflix body .amb-nfp-src .amb-played,
-html.jellyflix body .amb-nfp-src .nf-ribbon,
-html.jellyflix body .amb-nfp-src .amb-newbadge,
-html.jellyflix body:has(.amb-nfp.is-open) .indicators:not(.amb-nfp *),
-html.jellyflix body:has(.amb-nfp.is-open) .playedIndicator:not(.amb-nfp *),
-html.jellyflix body:has(.amb-nfp.is-open) .countIndicator:not(.amb-nfp *),
-html.jellyflix body:has(.amb-nfp.is-open) .amb-played:not(.amb-nfp *),
-html.jellyflix body:has(.amb-nfp.is-open) .nf-ribbon:not(.amb-nfp *),
-html.jellyflix body:has(.amb-nfp.is-open) .amb-newbadge:not(.amb-nfp *) {
-  /* While a preview is open, every card's badges hide: the neighbours'
-     peeked out beside the preview. */
-  visibility: hidden !important;
-}
 /* Section title links (My List: Movies >, Shows >): chevron centred on the text. */
 html.jellyflix body .sectionTitleTextButton {
   display: inline-flex !important;
