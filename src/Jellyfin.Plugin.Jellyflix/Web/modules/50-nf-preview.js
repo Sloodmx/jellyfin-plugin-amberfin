@@ -185,6 +185,23 @@
     setTimeout(function () { proxy.remove(); }, 5000);
   }
 
+  /* Series watched from the preview: episodes that were already watched
+     before, per series id (only for this page session). */
+  var undo = {};
+
+  /* Fresh episodes-left numbers after a series changed; home rows and
+     library cards redraw their bubble from them. */
+  function refreshCounts(id) {
+    var c = A.api();
+    if (!c) { return; }
+    c.getItem(c.getCurrentUserId(), id).then(function (it) {
+      var u = (it && it.UserData) || {};
+      document.dispatchEvent(new CustomEvent('jellyflix:counts', { detail: {
+        id: id, played: !!u.Played, unplayed: u.UnplayedItemCount || 0, pct: u.PlayedPercentage || 0
+      } }));
+    }, function () { /* keep what is shown */ });
+  }
+
   function open(card) {
     var id = card.getAttribute('data-id');
     if (!A.api() || !id || !card.isConnected) { return; }
@@ -275,8 +292,26 @@
           }
           watched.disabled = true;
           apply(next);
-          (next ? c.markPlayed(uid, item.Id, new Date()) : c.markUnplayed(uid, item.Id)).then(function () {
+          var isShow = item.Type === 'Series' || item.Type === 'Season';
+          var job;
+          if (isShow && next) {
+            /* Remember which episodes were already watched, so un-checking
+               right after puts the series back as it was (history kept). */
+            job = c.getItems(uid, { ParentId: item.Id, Recursive: true, IncludeItemTypes: 'Episode', IsPlayed: true, Fields: 'UserData', EnableImages: false })
+              .then(function (res) { undo[item.Id] = ((res && res.Items) || []).map(function (x) { return x.Id; }); }, function () { /* no undo */ })
+              .then(function () { return c.markPlayed(uid, item.Id, new Date()); });
+          } else if (isShow && !next && undo[item.Id]) {
+            var keep = undo[item.Id];
+            delete undo[item.Id];
+            job = c.markUnplayed(uid, item.Id).then(function () {
+              return Promise.all(keep.map(function (eid) { return c.markPlayed(uid, eid, new Date()); }));
+            });
+          } else {
+            job = next ? c.markPlayed(uid, item.Id, new Date()) : c.markUnplayed(uid, item.Id);
+          }
+          job.then(function () {
             A.forgetItem(item.Id);
+            if (isShow) { refreshCounts(item.Id); }
           }).catch(function () {
             apply(!next);
           }).then(function () {

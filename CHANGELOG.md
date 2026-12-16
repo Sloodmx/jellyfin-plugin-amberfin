@@ -5,6 +5,7 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 ## [Unreleased]
 
 ### Fixed
+- Hover preview: un-checking a series you just checked puts it back as it was (episodes watched before stay watched) and the episodes-left bubble comes back on home and library cards.
 - Hover preview watched button: the check shows at once (optimistic, rolled back if the server fails). Marking a long series could take seconds, so the button and card looked unchanged until a refresh. Library cards (native) now get the check and lose the episodes-left bubble immediately too.
 
 ### Changed

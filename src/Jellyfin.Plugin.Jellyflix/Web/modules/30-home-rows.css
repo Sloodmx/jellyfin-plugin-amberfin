@@ -496,3 +496,17 @@ html.jellyflix .nf-card .nf-count {
   padding: 0 6px;
   box-sizing: border-box;
 }
+/* Library card bubble re-added by the script (no native .cardIndicators left) */
+html.jellyflix .card .cardScalable > .amb-count-own {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  border-radius: 11px;
+  padding: 0 6px;
+  box-sizing: border-box;
+}

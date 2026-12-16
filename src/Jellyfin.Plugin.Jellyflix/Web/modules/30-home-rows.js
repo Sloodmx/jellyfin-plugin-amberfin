@@ -461,6 +461,31 @@
       }
     });
   });
+  /* New episode counts after a series changed (preview watched button):
+     home cards follow the home rule (started series only), library cards
+     the native one (any series with unwatched episodes). */
+  document.addEventListener('jellyflix:counts', function (e) {
+    var d = e.detail || {};
+    var txt = d.unplayed > 99 ? '99+' : String(d.unplayed);
+    document.querySelectorAll('.nf-card[data-id="' + d.id + '"] .nf-card-art').forEach(function (art) {
+      var b = art.querySelector('.nf-count');
+      var want = !d.played && d.unplayed > 0 && d.pct > 0;
+      if (want && !b) { b = A.el('div', 'countIndicator indicator nf-count'); art.appendChild(b); }
+      if (want) { b.textContent = txt; } else if (b) { b.remove(); }
+    });
+    document.querySelectorAll('.card[data-id="' + d.id + '"]:not(.nf-card) .cardScalable').forEach(function (sc) {
+      var b = sc.querySelector('.countIndicator');
+      var want = !d.played && d.unplayed > 0;
+      if (want && !b) {
+        b = A.el('div', 'countIndicator indicator amb-count-own');
+        (sc.querySelector('.cardIndicators') || sc).appendChild(b);
+      }
+      if (want) { b.textContent = txt; } else if (b) { b.remove(); }
+      var card = sc.closest('.card');
+      if (card) { card.classList.toggle('amb-count-wide', want && txt === '99+'); }
+    });
+  });
+
   /* Native library cards: Jellyfin redraws them only when its websocket
      says so (late on big series), so mirror the change right away. */
   document.addEventListener('jellyflix:played', function (e) {
