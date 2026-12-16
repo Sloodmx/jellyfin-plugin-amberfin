@@ -2,7 +2,7 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
-## [Unreleased]
+## [1.3.2.1] - 2026-12-16
 
 ### Changed
 - Recommendations tab: instead of only warming the network cache, the whole tab is now built off screen by Jellyfin Enhanced once the home page is idle, then handed to the tab when it opens (first cards in about 0.1 s instead of 0.6 s; filters, rows and More info keep working).
