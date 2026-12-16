@@ -2372,3 +2372,9 @@ html.jellyflix body .je-recommendations-category-header::before,
 html.jellyflix body .je-recommendations-category-header::after {
   display: none !important;
 }
+
+/* Library cards: a wide "99+" bubble would sit on the "Recently Added"
+   ribbon; drop it just below the ribbon instead (class set by capCounts). */
+html.jellyflix body .card.amb-count-wide:has(.nf-ribbon) .cardIndicators {
+  top: 30px !important;
+}

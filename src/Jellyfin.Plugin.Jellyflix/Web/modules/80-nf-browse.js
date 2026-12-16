@@ -523,6 +523,18 @@
   }
 
   var lastSearchQ = null;
+  /* Native unplayed-count bubbles (library grids): 99+ above 99, like home rows. */
+  function capCounts() {
+    var scope = document.querySelector('.page:not(.hide)');
+    if (!scope) { return; }
+    scope.querySelectorAll('.countIndicator:not(.nf-count)').forEach(function (c) {
+      var n = parseInt(c.textContent, 10);
+      if (n > 99 && c.textContent !== '99+') { c.textContent = '99+'; }
+      var card = c.closest('.card');
+      if (card) { card.classList.toggle('amb-count-wide', c.textContent === '99+'); }
+    });
+  }
+
   A.module('nf-browse', {
     route: function (route) {
       setRouteClasses(route);
@@ -540,6 +552,7 @@
         lastSearchQ = '';
       }
       runLibrary();
+      capCounts();
       if (route === '/details') {
         runDetail();
       } else if (route === '/search') {
