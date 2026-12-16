@@ -1309,3 +1309,82 @@ html.jellyflix .amb-mylist-page .itemsContainer > .amb-ml-group:first-child {
 html.jellyflix .amb-mylist-page .nf-ribbon {
   display: none !important;
 }
+
+/* Image editor and image search dialogs: an even grid of readable cards
+   (the stock cards shrank to ~110px and cut "2000 x 3000 • en"), the image
+   on a dark tile, compact text, actions in a row. */
+html.jellyflix body .dialog .availableImagesList,
+html.jellyflix body .dialog .imagesContainer,
+html.jellyflix body .dialog #images,
+html.jellyflix body .dialog #backdrops,
+html.jellyflix body .dialog #screenshots {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+  justify-content: stretch;
+}
+html.jellyflix body .dialog .availableImagesList.vertical-wrap {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+html.jellyflix body .dialog .imageEditorCard {
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+html.jellyflix body .dialog .imageEditorCard .cardBox {
+  margin: 0 !important;
+  border-radius: 8px;
+  background: #1f1f1f;
+  overflow: hidden;
+  transform: none !important;
+}
+html.jellyflix body .dialog .imageEditorCard .cardScalable {
+  background: #141414 !important;
+  border-radius: 0;
+  outline: 0 !important;
+}
+html.jellyflix body .dialog .imageEditorCard .cardImageContainer {
+  background-color: #141414 !important;
+}
+html.jellyflix body .dialog .imageEditorCard .cardText {
+  white-space: normal !important;
+  text-align: left !important;
+  padding: 0 10px !important;
+  line-height: 1.35;
+}
+html.jellyflix body .dialog .imageEditorCard .cardText:first-of-type {
+  padding-top: 8px !important;
+  font-weight: 600;
+}
+html.jellyflix body .dialog .imageEditorCard .cardText-secondary {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+html.jellyflix body .dialog .imageEditorCard .cardText:empty {
+  display: none;
+}
+html.jellyflix body .dialog .imageEditorCard .cardFooter {
+  padding: 0 0 6px !important;
+}
+html.jellyflix body .dialog .imageEditorCard .cardFooter > div:last-child,
+html.jellyflix body .dialog .imageEditorCard .cardText:has(button) {
+  display: flex;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 4px 6px 0 !important;
+}
+html.jellyflix body .dialog .imageEditorCard button.paper-icon-button-light,
+html.jellyflix body .dialog .imageEditorCard .btnDownloadRemoteImage,
+html.jellyflix body .dialog .imageEditorCard .btnDeleteImage,
+html.jellyflix body .dialog .imageEditorCard .btnSearchImages {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+html.jellyflix body .dialog .imageEditorCard button.paper-icon-button-light:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+html.jellyflix body .dialog .imageEditor-buttons,
+html.jellyflix body .dialog .imageEditor-buttons + * {
+  display: flex !important;
+}
