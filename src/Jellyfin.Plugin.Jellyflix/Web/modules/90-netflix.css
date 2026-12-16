@@ -2370,10 +2370,18 @@ html.jellyflix body .je-recommendations-category-header::after {
   display: none !important;
 }
 
-/* Library cards with an episodes-left bubble (3, 99+...): the bubble stays
-   in its corner and the "Recently Added" ribbon moves to the bottom of the
-   poster, so they never overlap (phones) and nothing is cut or pushed. */
-html.jellyflix body .card:has(.countIndicator) .nf-ribbon {
+/* "Recently Added" / "New Episode" ribbons sit at the bottom left of every
+   poster (home rows, libraries, search...), clear of the watched check and
+   the episodes-left bubble in the top right corner. */
+html.jellyflix body .nf-ribbon {
   top: auto !important;
   bottom: 10px !important;
+  left: 10px !important;
+  transform: none !important;
+}
+@media (max-width: 799px) {
+  html.jellyflix body .nf-ribbon {
+    bottom: 6px !important;
+    left: 6px !important;
+  }
 }

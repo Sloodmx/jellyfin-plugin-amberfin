@@ -121,8 +121,8 @@
     }
     if (item.UserData && item.UserData.Played && item.Type !== 'Episode') {
       scal.appendChild(A.played());
-    } else if (item.Type === 'Series' && item.UserData && item.UserData.PlayedPercentage > 0 && item.UserData.UnplayedItemCount > 0) {
-      /* Started series: episodes left, same bubble as library grids */
+    } else if (item.Type === 'Series' && item.UserData && item.UserData.UnplayedItemCount > 0) {
+      /* Series: episodes left to watch, same bubble as library grids */
       scal.appendChild(A.el('div', 'countIndicator indicator nf-count', item.UserData.UnplayedItemCount > 99 ? '99+' : String(item.UserData.UnplayedItemCount)));
     }
     var logo = null;
@@ -469,7 +469,7 @@
     var txt = d.unplayed > 99 ? '99+' : String(d.unplayed);
     document.querySelectorAll('.nf-card[data-id="' + d.id + '"] .nf-card-art').forEach(function (art) {
       var b = art.querySelector('.nf-count');
-      var want = !d.played && d.unplayed > 0 && d.pct > 0;
+      var want = !d.played && d.unplayed > 0;
       if (want && !b) { b = A.el('div', 'countIndicator indicator nf-count'); art.appendChild(b); }
       if (want) { b.textContent = txt; } else if (b) { b.remove(); }
     });
