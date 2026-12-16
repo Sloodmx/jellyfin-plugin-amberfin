@@ -373,7 +373,7 @@
     b.type = 'button';
     b.title = A.t('epSeasonSeen');
     b.setAttribute('aria-label', A.t('epSeasonSeen'));
-    b.appendChild(A.icon('done_all'));
+    b.appendChild(A.icon('check'));
     b.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
