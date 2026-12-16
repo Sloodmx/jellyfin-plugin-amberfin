@@ -2142,10 +2142,18 @@ html.jellyflix .nf-back .material-icons {
   html.jellyflix:not(.layout-tv) body .amb-top10-num {
     font-size: calc(var(--t10-slot) * 0.7);
   }
+  /* "10" at the same size as the other numerals: it starts at the slot's
+     left edge and the poster covers the right part of the 0 (as on phones). */
   html.jellyflix:not(.layout-tv) body .amb-top10-item:nth-child(10) .amb-top10-num {
-    font-size: calc(var(--t10-slot) * 0.4);
-    letter-spacing: -0.08em;
-    bottom: -0.1em;
+    font-size: calc(var(--t10-slot) * 0.7);
+    letter-spacing: -0.3em;
+    left: -0.08em;
+    right: auto;
+    white-space: nowrap;
+  }
+  html.jellyflix:not(.layout-tv) body .amb-top10-item:nth-child(10) .amb-top10-poster {
+    position: relative;
+    z-index: 2;
   }
 
 }
