@@ -314,7 +314,13 @@
     var pl = A.el('span', 'amb-eps-play');
     pl.appendChild(A.icon('play_arrow'));
     th.appendChild(pl);
-    var pct = ud.Played ? 0 : (ud.PlayedPercentage || 0);
+    if (ud.Played) {
+      row.classList.add('is-played');
+      var ok = A.el('span', 'amb-eps-watched');
+      ok.appendChild(A.icon('check'));
+      th.appendChild(ok);
+    }
+    var pct = ud.Played ? 100 : (ud.PlayedPercentage || 0);
     if (pct > 0) {
       var bar = A.el('div', 'amb-eps-bar');
       var fill = A.el('div', 'amb-eps-bar-fill');

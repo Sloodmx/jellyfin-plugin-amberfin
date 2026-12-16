@@ -485,6 +485,24 @@ html.jellyflix .amb-eps-bar {
   height: 3px;
   background: rgba(128, 128, 128, 0.6);
 }
+/* Watched episode: small dark disc with white check (same as library grids) */
+html.jellyflix .amb-eps-watched {
+  position: absolute;
+  top: 6px; right: 6px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.85);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+html.jellyflix .amb-eps-watched .material-icons {
+  font-size: 15px;
+}
+html.jellyflix .amb-eps-row.is-played .amb-eps-thumb img {
+  filter: brightness(0.7);
+}
 html.jellyflix .amb-eps-bar-fill {
   height: 100%;
   background: #e50914;
