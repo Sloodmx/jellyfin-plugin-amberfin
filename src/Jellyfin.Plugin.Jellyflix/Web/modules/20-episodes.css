@@ -527,6 +527,36 @@ html.jellyflix .amb-eps-dur {
   color: #fff;
   font-size: 16px;
 }
+html.jellyflix .amb-eps-side {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+html.jellyflix .amb-eps-seen {
+  width: 28px; height: 28px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(30, 30, 30, 0.6);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+html.jellyflix .amb-eps-seen .material-icons {
+  font-size: 18px;
+}
+html.jellyflix .amb-eps-seen:hover,
+html.jellyflix .amb-eps-seen:focus-visible {
+  border-color: #fff;
+}
+html.jellyflix .amb-eps-seen.is-on {
+  background: #fff;
+  border-color: #fff;
+  color: #141414;
+}
 html.jellyflix .amb-eps-ov {
   margin: 0;
   color: #d2d2d2;

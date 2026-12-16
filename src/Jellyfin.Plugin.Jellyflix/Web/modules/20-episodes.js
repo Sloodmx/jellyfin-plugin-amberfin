@@ -7,10 +7,10 @@
   if (!A) { return; }
 
   A.addStrings({
-    en: { epTitle: 'Episodes', epLabel: 'Episode {0}', epSpecial: 'Special', epCount: '{0} episodes', epCount1: '1 episode', epLeft: '{0} left' },
-    fr: { epTitle: '\u00c9pisodes', epLabel: 'Épisode {0}', epSpecial: 'Spécial', epCount: '{0} épisodes', epCount1: '1 épisode', epLeft: '{0} \u00e0 voir' },
-    de: { epTitle: 'Folgen', epLabel: 'Folge {0}', epSpecial: 'Special', epCount: '{0} Folgen', epCount1: '1 Folge', epLeft: 'noch {0}' },
-    es: { epTitle: 'Episodios', epLabel: 'Episodio {0}', epSpecial: 'Especial', epCount: '{0} episodios', epCount1: '1 episodio', epLeft: 'quedan {0}' }
+    en: { epTitle: 'Episodes', epLabel: 'Episode {0}', epSpecial: 'Special', epCount: '{0} episodes', epCount1: '1 episode', epLeft: '{0} left', epSeen: 'Watched' },
+    fr: { epTitle: '\u00c9pisodes', epLabel: 'Épisode {0}', epSpecial: 'Spécial', epCount: '{0} épisodes', epCount1: '1 épisode', epLeft: '{0} \u00e0 voir', epSeen: 'Vu' },
+    de: { epTitle: 'Folgen', epLabel: 'Folge {0}', epSpecial: 'Special', epCount: '{0} Folgen', epCount1: '1 Folge', epLeft: 'noch {0}', epSeen: 'Gesehen' },
+    es: { epTitle: 'Episodios', epLabel: 'Episodio {0}', epSpecial: 'Especial', epCount: '{0} episodios', epCount1: '1 episodio', epLeft: 'quedan {0}', epSeen: 'Visto' }
   });
 
   var root = document.documentElement;
@@ -293,6 +293,56 @@
     return wrap;
   }
 
+  /* Watched toggle: same check icon in both states (ON = white disc). */
+  function setPlayedUi(row, th, btn, played) {
+    row.classList.toggle('is-played', played);
+    btn.classList.toggle('is-on', played);
+    btn.setAttribute('aria-pressed', played ? 'true' : 'false');
+    var ok = th.querySelector('.amb-eps-watched');
+    if (played && !ok) {
+      ok = A.el('span', 'amb-eps-watched');
+      ok.appendChild(A.icon('check'));
+      th.appendChild(ok);
+    } else if (!played && ok) { ok.remove(); }
+    var bar = th.querySelector('.amb-eps-bar');
+    if (played) {
+      if (!bar) {
+        bar = A.el('div', 'amb-eps-bar');
+        bar.appendChild(A.el('div', 'amb-eps-bar-fill'));
+        th.appendChild(bar);
+      }
+      bar.firstChild.style.width = '100%';
+    } else if (bar) { bar.remove(); }
+  }
+
+  function watchBtn(ep, row, th) {
+    var b = A.el('button', 'amb-eps-seen focusable');
+    b.type = 'button';
+    b.title = A.t('epSeen');
+    b.setAttribute('aria-label', A.t('epSeen'));
+    b.appendChild(A.icon('check'));
+    var ud = ep.UserData || (ep.UserData = {});
+    b.classList.toggle('is-on', !!ud.Played);
+    b.setAttribute('aria-pressed', ud.Played ? 'true' : 'false');
+    function stop(e) { e.stopPropagation(); }
+    b.addEventListener('keydown', stop);
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var api = A.api();
+      if (!api || b.disabled) { return; }
+      var want = !ud.Played;
+      b.disabled = true;
+      var p = want ? api.markPlayed(api.getCurrentUserId(), ep.Id, new Date()) : api.markUnplayed(api.getCurrentUserId(), ep.Id);
+      Promise.resolve(p).then(function () {
+        ud.Played = want;
+        ud.PlayedPercentage = 0;
+        setPlayedUi(row, th, b, want);
+      }).catch(function () { /* silent */ }).then(function () { b.disabled = false; });
+    });
+    return b;
+  }
+
   function epRow(ep, show) {
     var row = A.el('div', 'amb-eps-row focusable');
     row.tabIndex = 0;
@@ -334,8 +384,11 @@
     var tt = A.el('span', 'amb-eps-title', ep.Name || '');
     if (ep.IndexNumber != null) { tt.setAttribute('data-n', ep.IndexNumber + '. '); }
     top.appendChild(tt);
+    var side = A.el('span', 'amb-eps-side');
     var d = A.duration(ep.RunTimeTicks);
-    if (d) { top.appendChild(A.el('span', 'amb-eps-dur', d)); }
+    if (d) { side.appendChild(A.el('span', 'amb-eps-dur', d)); }
+    side.appendChild(watchBtn(ep, row, th));
+    top.appendChild(side);
     body.appendChild(top);
     if (ep.Overview) { body.appendChild(A.el('p', 'amb-eps-ov', ep.Overview)); }
     row.appendChild(body);
