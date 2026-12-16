@@ -2,7 +2,7 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
-## [Unreleased]
+## [1.3.1.5] - 2026-12-16
 
 ### Added
 - Series page Episodes list: whole-season watched toggle next to the season picker.
