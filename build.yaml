@@ -1,7 +1,7 @@
 ---
 name: "Jellyflix"
 guid: "4f3b7a52-8f0e-4c7a-9a8e-5b1d2c3e4f60"
-version: "1.3.1.3"
+version: "1.3.1.4"
 targetAbi: "12.4.0.0"
 framework: "net10.0"
 overview: "Streaming-style skin for the Jellyfin web client, adapted from StreamFlix"
@@ -16,6 +16,7 @@ owner: "Sloodmx"
 artifacts:
   - "Jellyfin.Plugin.Jellyflix.dll"
 changelog: >
+  1.3.1.4: Series Episodes list shows watched episodes and a per-episode watched toggle on the still.
   1.3.1.3: Readable image editor and image search dialogs.
   1.3.1.2: Seerr rows with a single Jellyflix arrow per side and aligned paging; My List ribbon fix; README and screenshots refreshed.
   1.3.1.1: Seerr rows keep only Jellyfin Enhanced's round buttons (no doubled arrows, no misaligned cards).
