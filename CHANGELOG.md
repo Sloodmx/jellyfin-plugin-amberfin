@@ -2,7 +2,7 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
-## [Unreleased]
+## [1.3.1.7] - 2026-12-16
 
 ### Changed
 - Library grids (TV Shows): the native episodes-left bubble shows 99+ above 99, widens to fit, and drops below the Recently Added ribbon when it would overlap.
