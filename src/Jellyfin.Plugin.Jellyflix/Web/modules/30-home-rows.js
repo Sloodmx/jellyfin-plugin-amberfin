@@ -461,6 +461,23 @@
       }
     });
   });
+  /* Native library cards: Jellyfin redraws them only when its websocket
+     says so (late on big series), so mirror the change right away. */
+  document.addEventListener('jellyflix:played', function (e) {
+    var d = e.detail || {};
+    document.querySelectorAll('.card[data-id="' + d.id + '"]:not(.nf-card) .cardScalable').forEach(function (sc) {
+      var own = sc.querySelector('.amb-played');
+      var nat = sc.querySelector('.playedIndicator');
+      var cnt = sc.querySelector('.countIndicator');
+      if (d.played) {
+        if (cnt) { cnt.remove(); }
+        if (!own && !nat) { sc.appendChild(A.played()); }
+      } else {
+        if (own) { own.remove(); }
+        if (nat) { nat.remove(); }
+      }
+    });
+  });
   document.addEventListener('jellyflix:played', function (e) {
     var d = e.detail || {};
     if (!d.played) { return; }

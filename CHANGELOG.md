@@ -4,6 +4,9 @@ All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.
 
 ## [Unreleased]
 
+### Fixed
+- Hover preview watched button: the check shows at once (optimistic, rolled back if the server fails). Marking a long series could take seconds, so the button and card looked unchanged until a refresh. Library cards (native) now get the check and lose the episodes-left bubble immediately too.
+
 ### Changed
 - Desktop Top 10: the "10" numeral has the same size as the others; the poster covers part of its 0, as on phones.
 - Series hover preview: seasons, Next Up and the start season's episodes are fetched while the preview is open, so the series page shows its Episodes list sooner (kept 60 s, dropped when the watched state changes).

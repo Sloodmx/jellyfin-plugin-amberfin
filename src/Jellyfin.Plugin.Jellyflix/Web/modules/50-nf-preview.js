@@ -260,19 +260,27 @@
           var c = A.api();
           var uid = c.getCurrentUserId();
           var next = !seen;
-          watched.disabled = true;
-          (next ? c.markPlayed(uid, item.Id, new Date()) : c.markUnplayed(uid, item.Id)).then(function () {
-            seen = next;
+          /* Optimistic: a series with many episodes can take seconds to mark,
+             so show the result at once and roll back only if the server fails. */
+          function apply(v) {
+            seen = v;
             if (item.UserData) {
-              item.UserData.Played = next;
-              if (next) { item.UserData.PlaybackPositionTicks = 0; item.UserData.PlayedPercentage = 0; }
+              item.UserData.Played = v;
+              if (v) { item.UserData.PlaybackPositionTicks = 0; item.UserData.PlayedPercentage = 0; }
             }
-            A.forgetItem(item.Id);
-            watched.classList.toggle('is-on', next);
-            watched.title = next ? A.t('unplayed') : A.t('played');
+            watched.classList.toggle('is-on', v);
+            watched.title = v ? A.t('unplayed') : A.t('played');
             watched.setAttribute('aria-label', watched.title);
-            document.dispatchEvent(new CustomEvent('jellyflix:played', { detail: { id: item.Id, played: next } }));
-          }).catch(function () { /* unchanged */ }).then(function () {
+            document.dispatchEvent(new CustomEvent('jellyflix:played', { detail: { id: item.Id, played: v } }));
+          }
+          watched.disabled = true;
+          apply(next);
+          (next ? c.markPlayed(uid, item.Id, new Date()) : c.markUnplayed(uid, item.Id)).then(function () {
+            A.forgetItem(item.Id);
+          }).catch(function () {
+            apply(!next);
+          }).then(function () {
+            A.forgetItem(item.Id);
             watched.disabled = false;
           });
         });
