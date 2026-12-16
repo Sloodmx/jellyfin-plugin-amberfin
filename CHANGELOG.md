@@ -2,7 +2,7 @@
 
 All notable changes to Jellyflix. Versions follow the Jellyfin plugin format `X.Y.Z.W`.
 
-## [Unreleased]
+## [1.3.2.2] - 2026-12-16
 
 ### Changed
 - Recently Added / New Episodes ribbons sit at the bottom left of every poster, on every page (phone and desktop).
