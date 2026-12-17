@@ -438,13 +438,20 @@
     if (ep.Overview) { body.appendChild(A.el('p', 'amb-eps-ov', ep.Overview)); }
     row.appendChild(body);
     row.title = ep.Name || '';
-    function go(e) {
+    /* Still = play (like Netflix); anywhere else on the row = episode page. */
+    th.addEventListener('click', function (e) {
+      if (e.target.closest('.amb-eps-seen')) { return; }
       e.preventDefault();
+      e.stopPropagation();
       A.playVia(ep);
+    });
+    function open(e) {
+      e.preventDefault();
+      window.location.hash = A.detailsHref(ep).replace(/^.*#/, '#');
     }
-    row.addEventListener('click', go);
+    row.addEventListener('click', open);
     row.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { go(e); }
+      if (e.key === 'Enter' || e.key === ' ') { open(e); }
     });
     return row;
   }
