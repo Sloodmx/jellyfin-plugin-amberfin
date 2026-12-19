@@ -68,6 +68,7 @@ async function login(page) {
 
 // Time until the first home row has a loaded poster, and until every row is filled.
 async function timeHome(page) {
+  await page.goto('about:blank');
   const t0 = Date.now();
   await page.goto(JF + '/web/#/home');
   await page.waitForSelector('.nf-row:not(.is-loading) .nf-card', { timeout: 30000 });
@@ -80,6 +81,7 @@ async function timeHome(page) {
 }
 
 async function timeLibrary(page, href) {
+  await page.goto('about:blank');
   const t0 = Date.now();
   await page.goto(JF + '/web/' + href);
   await page.waitForFunction(() => [...document.querySelectorAll('.page:not(.hide) .card img, .page:not(.hide) .card .cardImageContainer[style*="url"]')]

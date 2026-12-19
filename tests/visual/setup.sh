@@ -40,7 +40,7 @@ while IFS='|' read -r title year genre; do
   img "$d/poster.jpg" 400x600 "$c" "$title"
   img "$d/fanart.jpg" 1280x720 "$c" "$title"
   cat > "$ROOT/media/$d/movie.nfo" <<EOF
-<movie><title>$title</title><year>$year</year><genre>$genre</genre><plot>Test plot for $title.</plot><mpaa>PG-13</mpaa><rating>7.$i</rating></movie>
+<movie><title>$title</title><year>$year</year><genre>$genre</genre><plot>Test plot for $title.</plot><mpaa>PG-13</mpaa><rating>7.$i</rating><dateadded>2026-02-$(printf %02d $((i + 1))) 10:00:00</dateadded></movie>
 EOF
   i=$((i + 1))
 done < tests/visual/movies.txt
@@ -50,7 +50,7 @@ for s in "Alpha Station" "Bright Harbor" "Cold Signal"; do
   mkdir -p "$ROOT/media/$d/Season 01" "$ROOT/media/$d/Season 02"
   img "$d/poster.jpg" 400x600 "$c" "$s"
   img "$d/fanart.jpg" 1280x720 "$c" "$s"
-  echo "<tvshow><title>$s</title><genre>Drama</genre><plot>Test series $s.</plot></tvshow>" > "$ROOT/media/$d/tvshow.nfo"
+  echo "<tvshow><title>$s</title><genre>Drama</genre><plot>Test series $s.</plot><dateadded>2026-01-$(printf %02d $i) 10:00:00</dateadded></tvshow>" > "$ROOT/media/$d/tvshow.nfo"
   for se in 1 2; do for ep in 1 2 3 4; do
     cp "$ROOT/media/clip.mp4" "$ROOT/media/$d/Season 0$se/$s S0${se}E0$ep.mp4"
   done; done
@@ -84,6 +84,11 @@ OPTS='{"LibraryOptions":{"EnableRealtimeMonitor":false,"EnableInternetProviders"
 curl -sSf -X POST -H "$H" -H "$A" "$URL/Library/VirtualFolders?name=Movies&collectionType=movies&paths=/media/movies&refreshLibrary=false" -d "$OPTS"
 curl -sSf -X POST -H "$H" -H "$A" "$URL/Library/VirtualFolders?name=TV%20Shows&collectionType=tvshows&paths=/media/shows&refreshLibrary=false" -d "$OPTS"
 curl -sSf -X POST -H "$A" "$URL/Library/Refresh"
+
+# Billboard: never rotate during a capture.
+curl -sSf -H "$A" "$URL/Plugins/$GUID/Configuration" \
+  | python3 -c 'import sys,json;c=json.load(sys.stdin);c["HeroIntervalSeconds"]=3600;print(json.dumps(c))' \
+  | curl -sSf -X POST -H "$H" -H "$A" "$URL/Plugins/$GUID/Configuration" -d @-
 
 # Wait for the scan to finish (all movies and episodes visible).
 for _ in $(seq 1 90); do
