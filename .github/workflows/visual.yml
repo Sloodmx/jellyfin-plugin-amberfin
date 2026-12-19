@@ -1,0 +1,69 @@
+name: Visual
+
+# Builds Jellyflix, starts a throwaway Jellyfin with a local test library,
+# screenshots every page (desktop + phone) and compares them with
+# tests/visual/baseline. Also records load timings in the job summary.
+# Run manually with "update baseline" to accept the current screenshots.
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      update:
+        description: "Accept current screenshots as the new baseline"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: visual-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Build
+        run: dotnet build src/Jellyfin.Plugin.Jellyflix -c Release -o out
+      - name: Start Jellyfin with test library
+        run: bash tests/visual/setup.sh out/Jellyfin.Plugin.Jellyflix.dll
+      - name: Install Playwright
+        working-directory: tests/visual
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Screenshots and compare
+        id: shoot
+        working-directory: tests/visual
+        run: node shoot.mjs ${{ inputs.update && '--update' || '' }}
+      - name: Job summary
+        if: always()
+        run: cat tests/visual/out/summary.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+      - name: Server log on failure
+        if: failure()
+        run: docker logs jf-vt 2>&1 | tail -80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-${{ github.sha }}
+          path: |
+            tests/visual/out
+            tests/visual/baseline
+      - name: Commit new baseline
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/visual/baseline
+          git diff --cached --quiet || git commit -m "Update visual baseline"
+          git push
