@@ -2,7 +2,7 @@
 # Start a throwaway Jellyfin with the freshly built Jellyflix dll and a small,
 # fully local test library (no internet metadata, so screenshots are stable).
 # Usage: tests/visual/setup.sh <path-to-dll>
-set -euxo pipefail
+set -euo pipefail
 
 DLL=${1:?dll path}
 IMAGE=${JF_IMAGE:-jellyfin/jellyfin:12.4.20261026-211555}

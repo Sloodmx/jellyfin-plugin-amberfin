@@ -72,8 +72,10 @@ async function timeHome(page) {
   await page.goto(JF + '/web/#/home');
   await page.waitForSelector('.nf-row:not(.is-loading) .nf-card', { timeout: 30000 });
   const first = Date.now() - t0;
-  await page.waitForFunction(() => document.querySelectorAll('.nf-row.is-loading').length === 0
-    && document.querySelectorAll('.nf-row .nf-card').length > 0, null, { timeout: 30000 });
+  // Rows below the fold load lazily: "screen full" = every row in view is filled.
+  await page.waitForFunction(() => [...document.querySelectorAll('.nf-row')]
+    .filter((r) => r.getBoundingClientRect().top < innerHeight)
+    .every((r) => !r.classList.contains('is-loading')), null, { timeout: 30000 });
   return { firstRowMs: first, allRowsMs: Date.now() - t0 };
 }
 
@@ -187,7 +189,7 @@ fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify({ results, timing
 const md = ['## Jellyflix visual check', '',
   ...results.map((r) => `- ${r.status === 'fail' ? 'FAIL' : r.status} ${r.name}: ${(r.diff * 100).toFixed(2)}%${r.note ? ' (' + r.note + ')' : ''}`),
   '', '## Load timing (CI runner, small library)', '',
-  ...Object.entries(timings).map(([s, t]) => `- ${s}: first row ${t.firstRowMs} ms, all rows ${t.allRowsMs} ms, Movies page ${t.moviesLibraryMs} ms`)];
+  ...Object.entries(timings).map(([s, t]) => `- ${s}: first row ${t.firstRowMs} ms, screen full ${t.allRowsMs} ms, Movies page ${t.moviesLibraryMs} ms`)];
 fs.writeFileSync(path.join(OUT, 'summary.md'), md.join('\n') + '\n');
 console.log(md.join('\n'));
 process.exit(failed.length ? 1 : 0);
