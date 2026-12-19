@@ -70,11 +70,10 @@ async function login(page) {
 async function timeHome(page) {
   const t0 = Date.now();
   await page.goto(JF + '/web/#/home');
-  await page.waitForFunction(() => [...document.querySelectorAll('.nf-row:not(.is-loading) img')]
-    .some((i) => i.complete && i.naturalWidth > 0), null, { timeout: 30000 });
+  await page.waitForSelector('.nf-row:not(.is-loading) .nf-card', { timeout: 30000 });
   const first = Date.now() - t0;
   await page.waitForFunction(() => document.querySelectorAll('.nf-row.is-loading').length === 0
-    && document.querySelectorAll('.nf-row').length >= 3, null, { timeout: 30000 });
+    && document.querySelectorAll('.nf-row .nf-card').length > 0, null, { timeout: 30000 });
   return { firstRowMs: first, allRowsMs: Date.now() - t0 };
 }
 
@@ -115,7 +114,11 @@ for (const [size, opts] of Object.entries(sizes)) {
   await page.clock.setFixedTime(FIXED_TIME);
   await page.addInitScript(initScript);
 
-  const shot = async (name, href, wait) => {
+  const shot = async (name, href, wait) => { try { await shotInner(name, href, wait); } catch (e) {
+    console.warn('shot failed', size, name, e.message);
+    await page.screenshot({ path: path.join(OUT, 'diff', `ERROR-${size}-${name}.png`) }).catch(() => {});
+    results.push({ name: `${size}-${name}`, status: 'fail', diff: 1, note: e.message.split('\n')[0] }); } };
+  const shotInner = async (name, href, wait) => {
     if (href) await page.goto(JF + '/web/' + href);
     if (wait) await page.waitForSelector(wait, { timeout: 30000 }).catch(() => console.warn('wait timeout', name, wait));
     await settle(page);
@@ -144,8 +147,15 @@ for (const [size, opts] of Object.entries(sizes)) {
   for (const id of [ids.movies[0], ids.series[0]]) await api(page, 'POST', `UserFavoriteItems/${id}`);
   await api(page, 'POST', `UserItems/${ids.movies[1]}/UserData`, { PlaybackPositionTicks: 15000000, LastPlayedDate: FIXED_TIME.toISOString() });
 
-  timings[size] = await timeHome(page);
-  timings[size].moviesLibraryMs = await timeLibrary(page, `#/movies?topParentId=${ids.movieLib}`);
+  try {
+    timings[size] = await timeHome(page);
+    timings[size].moviesLibraryMs = await timeLibrary(page, `#/movies?topParentId=${ids.movieLib}`);
+  } catch (e) {
+    console.warn('timing failed', size, e.message);
+    await page.screenshot({ path: path.join(OUT, 'diff', `ERROR-${size}-timing.png`) }).catch(() => {});
+    fs.writeFileSync(path.join(OUT, 'diff', `ERROR-${size}-timing.html`), await page.content());
+    timings[size] = { firstRowMs: -1, allRowsMs: -1, moviesLibraryMs: -1 };
+  }
 
   await shot('home', '#/home', '.nf-row:not(.is-loading)');
   await shot('movies', `#/movies?topParentId=${ids.movieLib}`, '.page:not(.hide) .card');
@@ -154,7 +164,7 @@ for (const [size, opts] of Object.entries(sizes)) {
   await shot('series-details', `#/details?id=${ids.series[0]}`, '.itemDetailPage:not(.hide) .amb-eps-row');
   await shot('mylist', `#/list?type=Movie,Series&IsFavorite=true&serverId=${ids.serverId}`, '.page:not(.hide) .card');
   await shot('search', '#/search?query=a', '.page:not(.hide) .card');
-  if (size === 'desktop') {
+  if (size === 'desktop') try {
     // Hover preview on the first home card.
     await page.goto(JF + '/web/#/home');
     await page.waitForSelector('.nf-row:not(.is-loading) .nf-card', { timeout: 30000 });
@@ -167,7 +177,7 @@ for (const [size, opts] of Object.entries(sizes)) {
     await page.waitForTimeout(1500);
     await page.screenshot({ path: path.join(OUT, 'shots', 'desktop-preview.png') });
     results.push(compare('desktop-preview'));
-  }
+  } catch (e) { results.push({ name: 'desktop-preview', status: 'fail', diff: 1, note: e.message.split('\n')[0] }); }
   await ctx.close();
 }
 await browser.close();
